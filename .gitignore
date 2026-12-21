@@ -97,3 +97,8 @@ experiments/_*.py
 
 # Server logs from detached runs
 logs/
+
+# Runtime logs of the local servers (not measurements)
+experiments/app_server.log
+experiments/llama_server.log
+experiments/prompt_probe.log

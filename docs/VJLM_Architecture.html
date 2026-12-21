@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VJLM architecture</title>
+<style>
+@page { size: A4 landscape; margin: 10mm; }
+html, body { margin: 0; padding: 0; background: #fff; }
+body { font-family: "Segoe UI", Arial, sans-serif; color: #2C2C2A; }
+h1 { font-size: 18px; font-weight: 500; margin: 0 0 2px; }
+p.sub { font-size: 11px; color: #5F5E5A; margin: 0 0 6px; }
+svg { display: block; width: 100%; max-height: 168mm; }
+.th { font-size: 14px; font-weight: 500; }
+.ts { font-size: 12px; }
+.gray rect { fill: #F1EFE8; stroke: #5F5E5A; }
+.gray .th { fill: #444441; } .gray .ts { fill: #5F5E5A; }
+.teal rect { fill: #E1F5EE; stroke: #0F6E56; }
+.teal .th { fill: #085041; } .teal .ts { fill: #0F6E56; }
+.coral rect { fill: #FAECE7; stroke: #993C1D; }
+.coral .th { fill: #712B13; } .coral .ts { fill: #993C1D; }
+.purple rect { fill: #EEEDFE; stroke: #534AB7; }
+.purple .th { fill: #3C3489; } .purple .ts { fill: #534AB7; }
+.arr { stroke: #5F5E5A; stroke-width: 1.5; fill: none; }
+.zone { fill: none; stroke: #B4B2A9; stroke-width: 0.8; stroke-dasharray: 4 4; }
+.zt { font-size: 14px; font-weight: 500; fill: #2C2C2A; }
+.cap { fill: #5F5E5A; }
+</style>
+</head>
+<body>
+<h1>VJLM architecture</h1>
+<p class="sub">Local, role-aware assistant for VNRVJIET. No external LLM API at runtime. Three parts: the data pipeline, the model build, and the serving path.</p>
+<svg viewBox="0 0 1010 640" role="img">
+<title>VJLM architecture</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+
+<rect class="zone" x="20" y="10" width="475" height="210" rx="12"/>
+<text class="zt" x="40" y="34">1 · Data pipeline (auto-refreshes in background)</text>
+
+<g class="gray"><rect x="40" y="48" width="135" height="56" rx="8" stroke-width="0.8"/>
+<text class="th" x="107" y="67" text-anchor="middle" dominant-baseline="central">College sites</text>
+<text class="ts" x="107" y="86" text-anchor="middle" dominant-baseline="central">www + docs</text></g>
+<g class="teal"><rect x="195" y="48" width="135" height="56" rx="8" stroke-width="0.8"/>
+<text class="th" x="262" y="67" text-anchor="middle" dominant-baseline="central">Crawler</text>
+<text class="ts" x="262" y="86" text-anchor="middle" dominant-baseline="central">discover + fetch</text></g>
+<g class="teal"><rect x="350" y="48" width="135" height="56" rx="8" stroke-width="0.8"/>
+<text class="th" x="417" y="67" text-anchor="middle" dominant-baseline="central">Extract</text>
+<text class="ts" x="417" y="86" text-anchor="middle" dominant-baseline="central">OCR + chunking</text></g>
+<line class="arr" x1="177" y1="76" x2="193" y2="76" marker-end="url(#arrow)"/>
+<line class="arr" x1="332" y1="76" x2="348" y2="76" marker-end="url(#arrow)"/>
+
+<path class="arr" d="M417 106 L417 122 L107 122 L107 138" marker-end="url(#arrow)"/>
+
+<g class="teal"><rect x="40" y="140" width="135" height="56" rx="8" stroke-width="0.8"/>
+<text class="th" x="107" y="159" text-anchor="middle" dominant-baseline="central">Enrich</text>
+<text class="ts" x="107" y="178" text-anchor="middle" dominant-baseline="central">tags, dedupe</text></g>
+<g class="teal"><rect x="195" y="140" width="135" height="56" rx="8" stroke-width="0.8"/>
+<text class="th" x="262" y="159" text-anchor="middle" dominant-baseline="central">Knowledge base</text>
+<text class="ts" x="262" y="178" text-anchor="middle" dominant-baseline="central">105K passages</text></g>
+<g class="teal"><rect x="350" y="140" width="135" height="56" rx="8" stroke-width="0.8"/>
+<text class="th" x="417" y="159" text-anchor="middle" dominant-baseline="central">Search index</text>
+<text class="ts" x="417" y="178" text-anchor="middle" dominant-baseline="central">BM25 + vectors</text></g>
+<line class="arr" x1="177" y1="168" x2="193" y2="168" marker-end="url(#arrow)"/>
+<line class="arr" x1="332" y1="168" x2="348" y2="168" marker-end="url(#arrow)"/>
+
+<rect class="zone" x="515" y="10" width="475" height="210" rx="12"/>
+<text class="zt" x="535" y="34">2 · Model build (offline, GPU)</text>
+
+<g class="gray"><rect x="535" y="48" width="135" height="56" rx="8" stroke-width="0.8"/>
+<text class="th" x="602" y="67" text-anchor="middle" dominant-baseline="central">Base model</text>
+<text class="ts" x="602" y="86" text-anchor="middle" dominant-baseline="central">Llama-3.2-3B</text></g>
+<g class="coral"><rect x="690" y="48" width="135" height="56" rx="8" stroke-width="0.8"/>
+<text class="th" x="757" y="67" text-anchor="middle" dominant-baseline="central">Training data</text>
+<text class="ts" x="757" y="86" text-anchor="middle" dominant-baseline="central">Q&amp;A + context</text></g>
+<g class="coral"><rect x="845" y="48" width="135" height="56" rx="8" stroke-width="0.8"/>
+<text class="th" x="912" y="67" text-anchor="middle" dominant-baseline="central">Fine-tune</text>
+<text class="ts" x="912" y="86" text-anchor="middle" dominant-baseline="central">LoRA / QLoRA</text></g>
+<line class="arr" x1="672" y1="76" x2="688" y2="76" marker-end="url(#arrow)"/>
+<line class="arr" x1="827" y1="76" x2="843" y2="76" marker-end="url(#arrow)"/>
+
+<path class="arr" d="M912 106 L912 122 L602 122 L602 138" marker-end="url(#arrow)"/>
+
+<g class="coral"><rect x="535" y="140" width="135" height="56" rx="8" stroke-width="0.8"/>
+<text class="th" x="602" y="159" text-anchor="middle" dominant-baseline="central">Merge adapter</text>
+<text class="ts" x="602" y="178" text-anchor="middle" dominant-baseline="central">into base model</text></g>
+<g class="coral"><rect x="690" y="140" width="135" height="56" rx="8" stroke-width="0.8"/>
+<text class="th" x="757" y="159" text-anchor="middle" dominant-baseline="central">Quantize</text>
+<text class="ts" x="757" y="178" text-anchor="middle" dominant-baseline="central">GGUF, imatrix</text></g>
+<g class="coral"><rect x="845" y="140" width="135" height="56" rx="8" stroke-width="0.8"/>
+<text class="th" x="912" y="159" text-anchor="middle" dominant-baseline="central">Model file</text>
+<text class="ts" x="912" y="178" text-anchor="middle" dominant-baseline="central">Q6_K, 2.5 GB</text></g>
+<line class="arr" x1="672" y1="168" x2="688" y2="168" marker-end="url(#arrow)"/>
+<line class="arr" x1="827" y1="168" x2="843" y2="168" marker-end="url(#arrow)"/>
+
+<rect class="zone" x="20" y="262" width="970" height="330" rx="12"/>
+<text class="zt" x="40" y="286">3 · Serving (all local, CPU only)</text>
+
+<g class="gray"><rect x="40" y="308" width="130" height="56" rx="8" stroke-width="0.8"/>
+<text class="th" x="105" y="327" text-anchor="middle" dominant-baseline="central">Chat UI</text>
+<text class="ts" x="105" y="346" text-anchor="middle" dominant-baseline="central">browser</text></g>
+<g class="purple"><rect x="200" y="308" width="130" height="56" rx="8" stroke-width="0.8"/>
+<text class="th" x="265" y="327" text-anchor="middle" dominant-baseline="central">Flask API</text>
+<text class="ts" x="265" y="346" text-anchor="middle" dominant-baseline="central">port 7860</text></g>
+<g class="purple"><rect x="360" y="308" width="130" height="56" rx="8" stroke-width="0.8"/>
+<text class="th" x="425" y="327" text-anchor="middle" dominant-baseline="central">Retriever</text>
+<text class="ts" x="425" y="346" text-anchor="middle" dominant-baseline="central">fusion + scope</text></g>
+<g class="purple"><rect x="520" y="308" width="130" height="56" rx="8" stroke-width="0.8"/>
+<text class="th" x="585" y="327" text-anchor="middle" dominant-baseline="central">Prompt builder</text>
+<text class="ts" x="585" y="346" text-anchor="middle" dominant-baseline="central">5 passages</text></g>
+<g class="purple"><rect x="680" y="308" width="130" height="56" rx="8" stroke-width="0.8"/>
+<text class="th" x="745" y="327" text-anchor="middle" dominant-baseline="central">llama-server</text>
+<text class="ts" x="745" y="346" text-anchor="middle" dominant-baseline="central">port 8080</text></g>
+<g class="purple"><rect x="840" y="308" width="130" height="56" rx="8" stroke-width="0.8"/>
+<text class="th" x="905" y="327" text-anchor="middle" dominant-baseline="central">Post-process</text>
+<text class="ts" x="905" y="346" text-anchor="middle" dominant-baseline="central">cite + rescue</text></g>
+<line class="arr" x1="172" y1="336" x2="198" y2="336" marker-end="url(#arrow)"/>
+<line class="arr" x1="332" y1="336" x2="358" y2="336" marker-end="url(#arrow)"/>
+<line class="arr" x1="492" y1="336" x2="518" y2="336" marker-end="url(#arrow)"/>
+<line class="arr" x1="652" y1="336" x2="678" y2="336" marker-end="url(#arrow)"/>
+<line class="arr" x1="812" y1="336" x2="838" y2="336" marker-end="url(#arrow)"/>
+
+<line class="arr" x1="420" y1="198" x2="420" y2="306" marker-end="url(#arrow)"/>
+<path class="arr" d="M912 198 L912 240 L745 240 L745 306" marker-end="url(#arrow)"/>
+
+<rect class="zone" x="185" y="410" width="480" height="108" rx="10"/>
+<text class="th" x="425" y="432" text-anchor="middle" style="fill:#3C3489">Retriever: three non-zero signals fused</text>
+<g class="purple"><rect x="200" y="448" width="140" height="56" rx="8" stroke-width="0.8"/>
+<text class="th" x="270" y="467" text-anchor="middle" dominant-baseline="central">Keyword</text>
+<text class="ts" x="270" y="486" text-anchor="middle" dominant-baseline="central">BM25 coverage</text></g>
+<g class="purple"><rect x="355" y="448" width="140" height="56" rx="8" stroke-width="0.8"/>
+<text class="th" x="425" y="467" text-anchor="middle" dominant-baseline="central">Synonyms</text>
+<text class="ts" x="425" y="486" text-anchor="middle" dominant-baseline="central">WordNet + domain</text></g>
+<g class="purple"><rect x="510" y="448" width="140" height="56" rx="8" stroke-width="0.8"/>
+<text class="th" x="580" y="467" text-anchor="middle" dominant-baseline="central">Semantic</text>
+<text class="ts" x="580" y="486" text-anchor="middle" dominant-baseline="central">bge-small cosine</text></g>
+<line class="arr" x1="425" y1="366" x2="425" y2="408" marker-end="url(#arrow)"/>
+
+<path class="arr" d="M905 366 L905 556 L105 556 L105 366" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text class="ts cap" x="500" y="547" text-anchor="middle">answer + sources, streamed token by token (SSE)</text>
+
+<text class="ts cap" x="20" y="614">Not built: login and role-based access. Every indexed document is public, so student and faculty roles change ranking only.</text>
+<text class="ts cap" x="20" y="632">Offline evaluation (question sets, hit@k, answer accuracy) feeds DECISIONS.md and is not part of the running system.</text>
+</svg>
+</body>
+</html>

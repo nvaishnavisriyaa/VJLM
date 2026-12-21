@@ -1,5 +1,11 @@
 # VJLM — Handoff
 
+> **Update 2026-12-21: the model is being rebuilt; the RAG is not.** The v1 fine-tune's weakness was its
+> dataset. A v2 dataset is ready in `training/data_v2/` (`FT-V2-001`), serving already handles a model
+> that writes its own citations (`APP-004`), and the next steps are fine-tune -> merge -> quantize
+> (Q6_K + new imatrix) -> gate -> serve, listed in the README section "Where things stand".
+> Retrieval, the app and ingestion do not change.
+
 **Read this first.** Rewritten **2026-09-21** for a second machine move: off the
 RTX 2000 Ada workstation, which has to be vacated. Phases 8 and 9 are finished
 on it, and everything that cannot be recreated is already on GitHub.

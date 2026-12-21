@@ -1591,3 +1591,33 @@ The general lesson, which cost most of a day: measure the configuration the
 system actually serves. A recall curve and a prompt are different questions, and
 six cap measurements agreed with each other only because none of them exercised
 the cap.
+
+## FT-V2-001: v2 fine-tuning answers written by Claude, at the owner's choice
+
+- **Status:** decided by the project owner, 2026-12-21. Exception to Tier 1 of the API-free constraint above, for this one dataset only.
+- **Context:** the v1 fine-tune underperformed because of its data, not its algorithm: 1,493 rows whose answers mostly copied the first sentence of passage [1], with no partial answers, almost no faculty-style answers and no training on when to refuse. The owner asked for a top-quality replacement and, offered the choice of who writes the answers, chose "Claude writes, I review".
+- **Decision:** the 241 answers in `training/v2/answers/` were written by Claude (claude-opus-5-5) against the exact prompts serving builds (`rag/retrieve.py` system prompt, role note, five fusion passages, 5,000-character budget). Every row carries `meta.author = "claude-opus-5-5"` and `meta.reviewed = false`. Tier 1 is unchanged for everything else: nothing at runtime or in the ingestion pipeline calls a hosted LLM, and the dataset is a fixed file, not a service dependency.
+- **Why this is defensible where the Tier 1 concern applies:** the concern was a model whose behaviour derives from a service VJLM cannot reproduce or defend. Here every answer is mechanically checked against its own prompt by `training/v2/validate.py`, which needs no network: each sentence must cite an existing passage and reach a lexical support of 0.55 with it; every number must appear in the prompt; abstentions use the exact serving phrase and carry no citations. So each fact can be traced to a VNRVJIET document, whoever typed the sentence. The remaining dependency is on style, and the owner reviews that.
+- **Conditions:**
+  1. No row is used for a release model until the owner has reviewed it and `meta.reviewed` is set to true.
+  2. The release must pass the gates in `training/v2/README.md`: no worse on the v1 test split (abstain_recall 1.000, false_abstain 0, F1 at least 0.7567), on the 98 student questions end to end, and on attribution, with the same Q6_K quantization and latency.
+  3. The exception does not extend to later datasets. A v3 needs its own decision.
+- **Dropped:** s050, whose only relevant passage was OCR text with the spaces between words lost; no answer could be grounded in it.
+
+## FOCUS-001: headings that answer the question are kept; two text repairs (2026-10-24)
+
+- **Status:** done, measured 2026-10-24.
+- **Focus (`rag/focus.py`).** `scored_units` dropped every heading-like unit. A syllabus page names its course only in a heading ("(22PC2AM402) DEVOPS LABORATORY"), so with that line gone no unit of the DevOps Lab page scored, the page went to the model unfocused, and the model answered from the DevOps theory page instead. Now a heading is dropped only when it scores zero against the question; the institute banner still goes. ALL-CAPS lead-ins such as "COURSE OBJECTIVES:" now attach to the sentence they introduce, like any other lead-in.
+- **OCR semester numerals (`preprocessing/ocr.py`).** On 2 of the 10 current academic calendars the recogniser read "III - SEMESTER" as "II-SEMESTER". The page states the year, and year n runs semesters 2n-1 and 2n, so exactly one disagreeing column is restored from the stated year. If both columns disagree, nothing changes, because the year itself is probably misread. The repair is applied when reading the OCR cache, so cached documents benefit without being re-read.
+- **Ordinals (`rag/synonyms.py`).** "IIIrd", "3rd", "Ist" and similar arrived as tokens such as `iiird` that occur nowhere in the corpus, so a question's most specific term contributed nothing. They now map to the Roman numeral and the word the documents use.
+
+## APP-004: the model may cite; serving verifies instead of doubling (2026-12-21)
+
+- **Status:** done. Revises APP-002, which assumed the model never writes [n].
+- **Problem.** The v2 data (`FT-V2-001`) teaches the model to cite [n] itself, and `attribute()` appended its own [n] after every supported sentence. Run over the v2 gold answers, the old code produced 18 doubled citations ("... [2] [2]") and flagged 189 sentences as "Not backed by any retrieved passage", most of them honest statements such as "The passages do not say ..." and list lead-ins.
+- **Decision.** A model-written [n] is removed and re-added only if that passage supports the sentence (`_support >= 0.55`), or if the cited passages together do when the sentence combines several. Otherwise the code's own best match is used, as before. A sentence ends with exactly one set of markers either way. Sentences that make no factual claim are no longer flagged unsupported: a bare "Yes.", a short lead-in ending in ":", a statement of what the sources lack, or a note to the reader. They stay flagged if they name anything absent from both the passages and the question, so "the sources do not say, but the X Cell handles it" cannot slip through. Sentence splitting no longer breaks at "Dr.", "Rs.", "i.e." or name initials.
+- **One source of truth.** `training/v2/validate.py` imports these rules (`META`, `ABSENT`, `split_sentences`, `names_known`, `reader_note`) from `rag/answer.py`, so the data is checked by the same code that serves it. The name rule caught three v2 answers that pointed to offices not in their prompt; they were rewritten.
+- **Measured.**
+  - `evaluation/attribution_check.py` on all 241 v2 answers: 0 doubled, 0 unsupported.
+  - On the 294 v1 val/test answers: 283 come out identical. The 11 that change all lose a bad split, e.g. "Dr. [1] T. Sunil Kumar" becomes "Dr. T. Sunil Kumar".
+  - The live app with the v1 model answers normally.

@@ -81,9 +81,74 @@ Three gates that are easy to violate:
 2. **No fine-tuning until baseline RAG retrieves correctly.** Most factual errors are retrieval errors; tuning the generator will not fix them.
 3. **Base-model scores are recorded before training**, or fine-tuning gains cannot be measured.
 
-## Status
+## Where things stand (2026-12-21): the model is rebuilt next, the RAG is not
 
-Last updated 2026-09-18. Full detail in [`HANDOFF.md`](HANDOFF.md).
+**The retrieval side is finished and stays as it is.** Three-signal fusion
+retrieval, query-term recovery, sentence-level focus, citations written by code,
+the chat UI and the dynamic ingestion pipeline are all unchanged by what comes
+next. Only the generator model is being replaced.
+
+**Why the model is being redone.** The v1 fine-tune scores well on its own test
+split (grounded F1 0.7567) but answers poorly in the app, and the cause is the
+v1 dataset, not the training method: 1,493 rows whose targets mostly copy the
+first sentence of passage [1] of a one-passage context. In the app the model
+sees five passages, so it learned to quote, not to answer: no partial answers,
+no conditions or exceptions, little faculty-style detail, and refusals that
+`rag/answer.rescue()` has to override.
+
+**What has been built: the v2 dataset** - [`training/data_v2/`](training/data_v2/),
+dataset card [`training/v2/README.md`](training/v2/README.md), decision
+`FT-V2-001` in [`DECISIONS.md`](DECISIONS.md).
+
+| | |
+|---|---|
+| Questions | 241 (196 student, 45 faculty): 213 answered, 28 refusals |
+| Splits | train 316 rows (194 questions + 122 passage-rotated copies), val 24, test 23; a student question and its faculty twin never straddle splits |
+| Prompts | the exact serving prompt: system rules, role note, 5 fusion passages, 5,000-character budget |
+| New behaviours | partial answers ("the sources do not say ..."), conditions and exceptions as cited bullets, personal-record questions, out-of-domain refusals, sensitive questions, clause-level faculty answers |
+| Checks | every row passes [`training/v2/validate.py`](training/v2/validate.py): each sentence cites a passage that supports it, every number is in the prompt, no names the prompt does not contain, refusals use the serving phrase |
+| Provenance | answers written by Claude at the owner's choice (`FT-V2-001`); every row `meta.reviewed = false` until the owner has reviewed it |
+
+**Serving is already ready for it.** `rag/answer.attribute()` now keeps a
+citation the model writes when that passage supports the sentence and replaces
+it otherwise, so a v2 answer is never cited twice (`APP-004`).
+[`evaluation/attribution_check.py`](evaluation/attribution_check.py) on the
+gold answers: 0 doubled citations, 0 unsupported sentences (the old code gave
+18 and 189). v1 answers are unaffected apart from no longer splitting at
+"Dr." or "Rs.".
+
+### Next: fine-tune again, then quantize again
+
+Same base, same LoRA method and pipeline as Phase 8/9 - only the data changes.
+
+1. **Review** the v2 rows and set `meta.reviewed` to true (`FT-V2-001` condition 1).
+2. **Fine-tune** Llama-3.2-3B with LoRA on v2. `--max-length 3072` is required:
+   rows reach 2,643 tokens, and 2048 would cut ten answers off. Give it a new
+   `--name` so the v1 adapter is kept for comparison.
+   ```
+   set VJLM_TRAIN_DATA=training\data_v2
+   python training/train_local.py --base meta-llama/Llama-3.2-3B-Instruct --max-length 3072 --epochs 3 --eval-steps 10 --save-steps 10 --name vjlm-lora-llama-3.2-3b-v2
+   ```
+   v1 over-fitted after its first third, so keep the checkpoint with the lowest
+   validation loss, not just the last one.
+3. **Merge** the adapter into BF16: `python training/merge_adapter.py --adapter vjlm-lora-llama-3.2-3b-v2`.
+4. **Quantize again** exactly as `QUANT-001` did: BF16 GGUF, a new imatrix from
+   the v2 model (`quantization/make_imatrix_corpus.py`, then `llama-imatrix
+   --parse-special`), then `quantization/build_gguf.py --merged <v2 merged dir>
+   --name vjlm-llama3b-v2 --imatrix <v2 imatrix>`. Ship Q6_K + imatrix as
+   before, and check KLD against the v2 BF16 GGUF with `quantization/eval_quant.py`.
+   The imatrix must be rebuilt: it records which weights the *model* activates,
+   and the weights are new.
+5. **Gate** before replacing anything (all in `training/v2/README.md`): no worse
+   on the v1 test split (abstain_recall 1.000, false_abstain 0, F1 >= 0.7567),
+   on the 98 student questions end to end, on `evaluation/attribution_check.py`
+   for the v2 test split, and on size and latency. If any gate fails, keep v1.
+6. **Serve** by pointing `runtime/start_llama.cmd` at the new file
+   (`set VJLM_MODEL=vjlm-llama3b-v2-Q6_K-imat.gguf`). No RAG or app change.
+
+## Status (phases, as of 2026-09-18)
+
+Full detail in [`HANDOFF.md`](HANDOFF.md).
 
 | Phase | State |
 |---|---|
