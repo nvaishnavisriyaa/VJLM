@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VJLM Complete Project Record</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  :root { --ink:#1b1f24; --muted:#5b6470; --rule:#d4d9e0; --accent:#1f4e8c; --soft:#f2f5f9; --warn:#8a4b00; --warnbg:#fff6e8; --ok:#1d6b3a; --okbg:#eaf6ee; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); font-size: 10.2pt; line-height: 1.5; margin: 0; background: #fff; }
+  h1, h2, h3, h4 { font-family: Georgia, "Times New Roman", serif; color: var(--accent); line-height: 1.25; }
+  h1 { font-size: 20pt; margin: 0 0 6pt; padding-bottom: 4pt; border-bottom: 2px solid var(--accent); page-break-before: always; }
+  h2 { font-size: 13.5pt; margin: 16pt 0 5pt; }
+  h3 { font-size: 11.2pt; margin: 12pt 0 4pt; color: #2a3f5f; }
+  h4 { font-size: 10.4pt; margin: 9pt 0 3pt; color: #2a3f5f; }
+  p { margin: 0 0 6pt; }
+  ul, ol { margin: 0 0 6pt; padding-left: 18pt; }
+  li { margin-bottom: 2pt; }
+  code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 8.9pt; background: var(--soft); padding: 0 2pt; border-radius: 2px; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 8.6pt; background: var(--soft); border-left: 3px solid var(--accent); padding: 6pt 8pt; margin: 4pt 0 8pt; white-space: pre-wrap; page-break-inside: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 9pt; font-size: 8.9pt; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  th, td { border: 1px solid var(--rule); padding: 3pt 5pt; text-align: left; vertical-align: top; }
+  th { background: #e6ecf4; font-weight: 600; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  tr.sel td { background: var(--okbg); font-weight: 600; }
+  .note { background: var(--soft); border-left: 3px solid var(--accent); padding: 5pt 8pt; margin: 5pt 0 9pt; page-break-inside: avoid; }
+  .warn { background: var(--warnbg); border-left: 3px solid var(--warn); padding: 5pt 8pt; margin: 5pt 0 9pt; page-break-inside: avoid; }
+  .ok { background: var(--okbg); border-left: 3px solid var(--ok); padding: 5pt 8pt; margin: 5pt 0 9pt; page-break-inside: avoid; }
+  .gk { color: var(--warn); font-size: 8.4pt; font-weight: 600; }
+  .small { font-size: 8.6pt; color: var(--muted); }
+  .cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; }
+  .cover h1 { page-break-before: avoid; border: none; font-size: 30pt; margin-bottom: 4pt; }
+  .cover .sub { font-size: 14pt; color: #2a3f5f; font-family: Georgia, serif; margin-bottom: 18pt; }
+  .cover .meta { font-size: 10pt; color: var(--muted); line-height: 1.7; }
+  .cover .box { margin-top: 26pt; border-top: 1px solid var(--rule); padding-top: 10pt; font-size: 9.5pt; color: var(--muted); }
+  .toc { columns: 2; column-gap: 22pt; font-size: 9.6pt; }
+  .toc div { break-inside: avoid; margin-bottom: 2pt; }
+  .toc .s { padding-left: 12pt; color: var(--muted); font-size: 8.9pt; }
+  .eq { font-family: Cambria, "Cambria Math", Georgia, serif; font-size: 10.4pt; background: #fafbfd; border: 1px solid var(--rule); padding: 6pt 10pt; margin: 4pt 0 8pt; page-break-inside: avoid; }
+  .eq .w { display:block; color: var(--muted); font-size: 9pt; font-family: "Segoe UI", Arial, sans-serif; margin-top: 3pt; }
+  .flow { display: flex; flex-wrap: wrap; gap: 4pt; align-items: center; margin: 4pt 0 9pt; font-size: 8.8pt; }
+  .flow span.b { border: 1px solid var(--accent); border-radius: 3px; padding: 2pt 5pt; background: #eef3fa; }
+  .flow span.a { color: var(--accent); font-weight: 700; }
+  .nobreak { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ============================== COVER ============================== -->
+<div class="cover">
+  <h1>VJLM: Complete Project Record</h1>
+  <div class="sub">Vignana Jyothi Language Model, a local, role-aware assistant for VNRVJIET.<br>Everything done from the first commit to today, in order, with the measured numbers.</div>
+  <div class="meta">
+    Project owner: Vaishnavi Sriyaa N<br>
+    Repository: <span class="mono">C:\VJLM</span> (GitHub: nvaishnavisriyaa/VJLM)<br>
+    Record date: 21 December 2026 (first edition 13 November 2026)<br>
+    Period covered: 16 September 2026 (Phase 0) to 21 December 2026: the v2 fine-tuning dataset for Llama-3.2-3B, the citation fix, and the plan to fine-tune and quantize Llama again on a separate GPU machine
+  </div>
+  <div class="box">
+    <b>How to read this document.</b> Every number in it comes from the repository: <span class="mono">DECISIONS.md</span> (the decision log),
+    the commit history, <span class="mono">HANDOFF.md</span>, <span class="mono">docs/</span>, the configuration files and the code. Where a value comes from
+    general knowledge rather than from the repo (for example Llama-3.2's layer count), it is marked
+    <span class="gk">[general knowledge]</span>. Decision-log IDs (e.g. <span class="mono">INGEST-004</span>) are given so any claim can be checked at its source.
+  </div>
+</div>
+
+<!-- ============================== CONTENTS ============================== -->
+<h1 style="page-break-before: always;">Contents</h1>
+<div class="toc">
+  <div>1. Project summary</div>
+  <div class="s">1.1 What VJLM is · 1.2 Hard constraints · 1.3 Three jobs, three mechanisms · 1.4 Results at a glance</div>
+  <div>2. Timeline, start to end</div>
+  <div>3. Phase 0: foundation</div>
+  <div class="s">Repository, hardware, decision-log rules, where training runs</div>
+  <div>4. Phase 1: site reconnaissance</div>
+  <div>5. Phase 2: fine-tuning vs RAG classification</div>
+  <div>6. Dynamic data pipeline (Phases 3 and 4)</div>
+  <div class="s">Rules · driver · cycle · discovery · fetch · render · extract · chunk · OCR · enrich · index · safety · incidents · corpus · known issues</div>
+  <div>7. Fine-tuning (Phases 7 and 8)</div>
+  <div class="s">Candidates · dataset · masking · measurement design · arms · runs · failures · results · v2 dataset for Llama-3.2-3B</div>
+  <div>8. Quantization and CPU runtime (Phase 9)</div>
+  <div class="s">Merge · GGUF · KLD gate · ladders · imatrix · Mistral vs Llama · runtime</div>
+  <div>9. Retrieval-augmented generation (Phases 6, 11, 12)</div>
+  <div class="s">How retrieval evolved · the current pipeline · prompt · answer path · rejected ideas</div>
+  <div>10. Role-based access</div>
+  <div>11. Application and user interface (Phase 13)</div>
+  <div>12. Evaluation: every measured number, honestly read</div>
+  <div>13. Documentation, report and diagrams</div>
+  <div>14. Changes since 24 October 2026</div>
+  <div>15. Phase status, open problems, next steps</div>
+  <div>Appendix A. Equations with VJLM's own values</div>
+  <div>Appendix B. File map</div>
+  <div>Appendix C. Glossary</div>
+</div>
+
+<!-- ============================== 1 SUMMARY ============================== -->
+<h1>1. Project summary</h1>
+
+<h2>1.1 What VJLM is</h2>
+<p>VJLM (Vignana Jyothi Language Model) is an assistant that answers questions about VNR Vignana Jyothi Institute of Engineering and Technology
+using the college's own public website and documents. It runs entirely on a local machine: no hosted language-model API is called at any point,
+at build time or at run time. A student or faculty member types a question; VJLM finds the relevant passages in its knowledge base,
+a small fine-tuned language model writes an answer from those passages only, and code attaches numbered citations to the source documents.</p>
+
+<p>At run time there are three local pieces:</p>
+<table>
+  <tr><th>Piece</th><th>What it is</th><th>Where</th></tr>
+  <tr><td>Web app</td><td>Flask server with the chat UI and the retrieval code</td><td><span class="mono">app/server.py</span>, 127.0.0.1:7860</td></tr>
+  <tr><td>Language model</td><td><span class="mono">llama-server</span> (llama.cpp b11050) serving <span class="mono">vjlm-llama3b-Q6_K-imat.gguf</span>, CPU only, 20 threads, context 4096</td><td>127.0.0.1:8080, started by <span class="mono">runtime/start_llama.cmd</span></td></tr>
+  <tr><td>Refresh worker</td><td>Background thread that keeps the knowledge base current with the live website</td><td><span class="mono">ingestion/refresh.py</span>, started by the app at boot</td></tr>
+</table>
+<p>The knowledge base currently holds about <b>104,981 passages ("chunks")</b> extracted from roughly 2,167 web pages and documents.</p>
+
+<h2>1.2 Hard constraints (set before any code)</h2>
+<ul>
+  <li><b>No hosted LLM API, anywhere, at any price</b> (INGEST-001, Tier 1). This also rules out using a hosted LLM to generate training data.</li>
+  <li><b>No hosted embedding or reranking API at run time</b> (Tier 2): the embedder runs on every user question, so a hosted one would make VJLM stop working when the internet or a free tier does.</li>
+  <li>Free third-party helpers only at build time, only as accelerators, and the pipeline must still complete without them (Tier 3). None are in use (<span class="mono">helpers_in_use: []</span>).</li>
+  <li><b>Public data only</b> in Phase 1. Login areas are never crawled; <span class="mono">/api/</span> and <span class="mono">/admin</span> are always excluded.</li>
+  <li><b>Automatic</b>: the knowledge base refreshes itself with no human step, and a failure never deletes the last good knowledge.</li>
+  <li><b>Measured, not assumed</b>: every choice is recorded in <span class="mono">DECISIONS.md</span> with evidence, the rejected options and a revisit trigger.</li>
+</ul>
+
+<h2>1.3 Three jobs, three mechanisms</h2>
+<table>
+  <tr><th>Mechanism</th><th>Job</th><th>Why this split</th></tr>
+  <tr><td><b>Fine-tuning</b> (LoRA adapter)</td><td>Behaviour: answer only from given passages, cite, refuse what is not there, careful tone on grievance topics, VNR vocabulary, student vs faculty framing</td><td>Facts in weights cannot be updated or deleted and go stale (a memorised 2026-27 date becomes a confident lie in 2027).</td></tr>
+  <tr><td><b>RAG</b> (retrieval)</td><td>Facts: every number, date, rule and name comes from a retrieved passage</td><td>The knowledge base refreshes automatically; weights do not.</td></tr>
+  <tr><td><b>Role filter</b> (code)</td><td>Access: which passages a role may see</td><td>The model is never the security boundary.</td></tr>
+</table>
+
+<h2>1.4 Results at a glance</h2>
+<table>
+  <tr><th>Area</th><th>Headline result</th><th>Source</th></tr>
+  <tr><td>Fine-tuning</td><td>Llama-3.2-3B: grounded F1 0.2369 → <b>0.7567</b>; correct refusals 28% → <b>100%</b>; false refusals 12 → <b>0</b>. Matches the tuned Mistral-7B (0.7654) within noise.</td><td>SLM-001</td></tr>
+  <tr><td>Quantization</td><td>5.992 GB → <b>2.462 GB</b> (Q6_K + importance matrix), mean KLD 0.009661 (gate 0.01), behaviour identical to full precision, <b>14.70 tokens/s</b> on CPU</td><td>QUANT-001</td></tr>
+  <tr><td>Retrieval</td><td>Fusion retrieval puts the right passage in the top 5 for <b>86%</b> (84/98) of 98 questions after the 22 October fixes (83% on 18 October; 72% on the 36 never-tuned questions), top 10 for 88-89%, top 50 for 95%</td><td>RAG-EVAL-004, project report §15</td></tr>
+  <tr><td>End-to-end answers</td><td><b>23/26 = 88%</b> on the tuned 26-question set; <b>56/98 = 57% strict, about 64% hand-graded</b> on the broad 98-question set; 39% strict on 36 never-tuned questions</td><td>RAG-EVAL-004, RAG-EVAL-005</td></tr>
+  <tr><td>Pipeline</td><td>Self-refreshing, 872 → 2,167 sources once <span class="mono">docs.*</span> links were included; scanned PDFs read by local OCR</td><td>INGEST-002..008</td></tr>
+</table>
+<div class="warn"><b>The most important caveat.</b> The Phase 5 human-written benchmark does not exist yet (<span class="mono">evaluation/questions.jsonl</span> is empty).
+Every number above was measured on templated or corpus-derived questions. They rank options against each other fairly; they do not prove how well VJLM answers real students.</div>
+
+<!-- ============================== 2 TIMELINE ============================== -->
+<h1>2. Timeline, start to end</h1>
+<p>Thirty-eight commits on <span class="mono">main</span>, plus uncommitted work. Dates are commit dates.</p>
+<table>
+  <tr><th style="width:62pt">Date</th><th style="width:52pt">Commit</th><th>What happened</th></tr>
+  <tr><td>2026-09-16</td><td>6c7c22b</td><td><b>Phase 0.</b> Repository skeleton, decision-log rules and template, FOUND-001..004, hardware profile, <span class="mono">configs/models.yaml</span> left null so no model is chosen before measurement.</td></tr>
+  <tr><td>2026-09-16</td><td>33bcbd6</td><td>INGEST-001: the three-tier external-dependency policy; Colab operating arrangement.</td></tr>
+  <tr><td>2026-09-16</td><td>ab8ddfd</td><td><b>Phase 1.</b> Site reconnaissance: the site is a client-rendered single-page app; 1,923 PDFs referenced; <span class="mono">docs.*</span> robots.txt blocks all crawlers (INGEST-002 raised).</td></tr>
+  <tr><td>2026-09-16</td><td>e4a02d1</td><td><b>Phase 2.</b> Fine-tune vs RAG classification of the 14 public website categories. Faculty data excluded from training.</td></tr>
+  <tr><td>2026-09-16</td><td>d7461a9</td><td>First working pipeline: discover (777 sources) → fetch (652 PDFs, 965 MB) → extract (12,650 chunks) → BM25 index → retrieval with RBAC → Flask app with llama.cpp. FT-001 recorded; 1,586-example training set.</td></tr>
+  <tr><td>2026-09-16</td><td>0408f2d</td><td>Fixed a <b>39× inference regression</b> (llama-cpp-python wheel 0.5 tok/s → official llama.cpp 19.4 tok/s). Layer-1 enrichment: departments, years, regulations, PII flags, 1,609 duplicates.</td></tr>
+  <tr><td>2026-09-16</td><td>86fc35f</td><td>Self-contained Colab pipeline and the generation evaluation harness (<span class="mono">eval_generation.py</span>).</td></tr>
+  <tr><td>2026-09-17</td><td>d085088</td><td>HANDOFF.md for the move to a GPU machine.</td></tr>
+  <tr><td>2026-09-17</td><td>605dd33</td><td>Master plan (15 phases), the source .docx and the architecture figures added.</td></tr>
+  <tr><td>2026-09-17</td><td>1f9835b</td><td><b>Fixed train/test leakage</b> (32% of test answers appeared in train). Split by document group before augmentation; answer-quality gates. Train 1,586 → 1,199.</td></tr>
+  <tr><td>2026-09-17</td><td>d304482</td><td><b>Self-maintaining pipeline</b>: app-driven refresh worker, headless page rendering, bundle-hash pre-check, incremental extraction and embedding, two data-loss bugs fixed.</td></tr>
+  <tr><td>2026-09-17</td><td>d6d8e40</td><td>First unattended end-to-end cycle: 776/777 sources, 13,051 chunks, first dense index (13,051 × 384).</td></tr>
+  <tr><td>2026-09-17</td><td>ceefbd7</td><td>Stale-vector bug fixed (RAG-CACHE-001); hydration-safe rendering; shrink guard implemented.</td></tr>
+  <tr><td>2026-09-17</td><td>b6b6a81, 478183a</td><td>Deploy signal triggers re-renders (floored at one per 6 h); discovery gated on the deploy signal with a 24 h backstop; transient render retries.</td></tr>
+  <tr><td>2026-09-18</td><td>9929c78</td><td><b>Phase 8 begins.</b> Mistral-7B QLoRA (arm B) trained and scored. Training durability fixes (FT-004). Hardware records corrected: the work now runs on an RTX 2000 Ada workstation.</td></tr>
+  <tr><td>2026-09-18</td><td>acfcc1f</td><td>Arm A (Llama-3.2-3B LoRA) scored: the 3B model matches the 7B one.</td></tr>
+  <tr><td>2026-09-19</td><td>8ba385e → 8158aa0</td><td>Arm C (Llama-3B QLoRA) fails to fit in 16 GB; three diagnoses; real cause is allocator fragmentation; fixed with <span class="mono">--alloc-guard</span>; arm C lands. Phase 8 complete.</td></tr>
+  <tr><td>2026-09-19</td><td>468581f</td><td>Lowest-loss checkpoint is not the better model (step 75: 0.7389 vs step 150: 0.7654).</td></tr>
+  <tr><td>2026-09-21</td><td>1874e4c, 27bc9b7</td><td><b>Phase 9.</b> Llama → Q6_K + imatrix (2.462 GB); Mistral → Q5_K_M (4.783 GB). Adapters published via Git LFS (362 MB).</td></tr>
+  <tr><td>2026-09-21</td><td>bf5dbdd, ff1540a</td><td>HANDOFF rewritten for vacating the GPU machine. GGUF builds published on Hugging Face.</td></tr>
+  <tr><td>2026-09-26 → 30</td><td>(log entries)</td><td>RAG-SIM-001 (coverage measure chosen); CORPUS-001 (corpus lacks policy content); INGEST-002 update (docs.* linked documents included); INGEST-003 OCR; RAG-IDX-001; INGEST-004..008; APP-001.</td></tr>
+  <tr><td>2026-10-12</td><td>8e50fab</td><td>RAG-SCOPE-001, APP-002, RAG-EVAL-002, DATA-003: scoped retrieval, code-computed citations, identifier rescue, answer rescue, deterministic measurement. End-to-end 81% → 92% on 26 questions.</td></tr>
+  <tr><td>2026-10-18</td><td>(log entries)</td><td>RAG-EVAL-003..005: coverage default, then three-signal fusion; nine re-ranking ideas rejected; the 88% shown to be optimistic (57% strict / ~64% graded on 98).</td></tr>
+  <tr><td>2026-10-24</td><td>af3c93c</td><td>Structure-aware chunker; corpus shipped gzipped; document dates.</td></tr>
+  <tr><td>2026-10-24</td><td>1b03acd</td><td>Fusion retrieval committed; identifier, branch and cap changes; focus improvements.</td></tr>
+  <tr><td>2026-10-24</td><td>9bc38d0</td><td>New chat UI (no login, no saved history, role selector).</td></tr>
+  <tr><td>2026-10-24</td><td>554e159, 4be51d5, fc2b67f</td><td>Runtime script fixed; all evaluation scripts and run records committed; project report (HTML/PDF).</td></tr>
+  <tr><td>2026-12-21</td><td>9967eac</td><td>FOCUS-001 heading fix, OCR semester-numeral repair, ordinal/Roman synonyms, catalog refresh (committed).</td></tr>
+  <tr><td>2026-12-21</td><td>46f55ac</td><td><b>APP-004</b>: serving verifies citations the model writes instead of adding a second one; <span class="mono">evaluation/attribution_check.py</span>.</td></tr>
+  <tr><td>2026-12-21</td><td>416956b</td><td><b>FT-V2-001</b>: v2 fine-tuning dataset for Llama-3.2-3B (241 questions written to the serving prompt).</td></tr>
+  <tr><td>2026-12-21</td><td>f33b950 and later</td><td>Docs brought up to date: README, HANDOFF, decision log, model cards, this record; architecture document and 14 diagrams committed. Next: fine-tune and quantize Llama-3.2-3B again on a separate CUDA machine.</td></tr>
+</table>
+
+<!-- ============================== 3 PHASE 0 ============================== -->
+<h1>3. Phase 0: foundation</h1>
+
+<h2>3.1 The master plan</h2>
+<p><span class="mono">docs/MASTER_PLAN.md</span> (original: <span class="mono">docs/VJLM_End_to_End_Implementation_Decision_Plan.docx</span>) defines 15 phases with gates between them:</p>
+<table>
+  <tr><th>#</th><th>Phase</th><th>#</th><th>Phase</th></tr>
+  <tr><td>0</td><td>Repository, reproducibility, hardware profile, decision log</td><td>8</td><td>Fine-tuning dataset and method selection</td></tr>
+  <tr><td>1</td><td>Scope, stakeholders, question taxonomy, access matrix</td><td>9</td><td>Quantization and local inference runtime</td></tr>
+  <tr><td>2</td><td>Data inventory; fine-tuning vs RAG classification</td><td>10</td><td>Authentication and RBAC</td></tr>
+  <tr><td>3</td><td>Dynamic website acquisition and synchronisation</td><td>11</td><td>Role-aware retrieval</td></tr>
+  <tr><td>4</td><td>Data preprocessing</td><td>12</td><td>Prompt builder and response policy</td></tr>
+  <tr><td>5</td><td>Benchmark / evaluation set creation</td><td>13</td><td>UI and end-to-end integration</td></tr>
+  <tr><td>6</td><td>Local RAG component selection and baseline</td><td>14</td><td>Final evaluation, ablation, security testing</td></tr>
+  <tr><td>7</td><td>Local base model selection</td><td>15</td><td>Maintenance, scheduled refresh, regression monitoring</td></tr>
+</table>
+<p>The architecture figure (<span class="mono">docs/figures/architecture.jpg</span>) has four layers; the data-sources figure has three columns, and Phase 1 uses only column 1 (public website data). The plan requires the RBAC architecture to exist now, so login-only data can be added later without redesigning retrieval.</p>
+
+<h2>3.2 Decision-log rules</h2>
+<ol>
+  <li>Define the requirement and hard constraints first.</li>
+  <li>Research primary sources (official model cards, docs, papers, the official VNRVJIET site), not blog comparisons.</li>
+  <li>Build the simplest correct baseline.</li>
+  <li>Change only the component under test, on the same benchmark and hardware.</li>
+  <li>Measure with component-specific metrics.</li>
+  <li>Record evidence, trade-offs, selected option, rejected options and why, and a revisit trigger.</li>
+  <li>Freeze the stage; do not change it without evidence of regression.</li>
+</ol>
+<p>Superseded entries are kept and annotated rather than deleted, because the log records what was believed and why.</p>
+
+<h2>3.3 Foundation decisions</h2>
+<table>
+  <tr><th>ID</th><th>Question</th><th>Decision</th><th>What happened later</th></tr>
+  <tr><td>FOUND-001</td><td>Where does the repo live?</td><td><span class="mono">C:\VJLM</span> (no D: drive existed; C: had 522.6 GB free)</td><td>Corrected 2026-09-18: on the GPU machine the repo was at <span class="mono">C:\Users\E028.10\code\VJLM</span> with only 43.6 GB free, so disk became a binding constraint.</td></tr>
+  <tr><td>FOUND-002</td><td>Target hardware</td><td>Laptop: Intel i7-12700H, 14 cores / 20 threads, 15.7 GB RAM, Iris Xe (no CUDA). CPU-only inference; RAM the binding constraint.</td><td>Superseded 2026-09-18: training machine was an Intel Core Ultra 7 265, 20 cores, 31.5 GB RAM, NVIDIA RTX 2000 Ada (16 GB VRAM, SM 8.9, native bf16). Binding constraints there: disk, and VRAM taken by logits rather than weights.</td></tr>
+  <tr><td>FOUND-003</td><td>Where does fine-tuning run?</td><td>Google Colab GPU for training only, never in the serving path; driven through the in-app browser with the owner signing in.</td><td>Superseded 2026-09-18: training ran locally on the RTX 2000 Ada via <span class="mono">training/train_local.py</span> and <span class="mono">run_matrix.py</span>. Colab notebooks kept as a record only.</td></tr>
+  <tr><td>FOUND-004</td><td>Base model family</td><td>Deliberately <b>not decided</b>: to be chosen after measurement, not by popularity.</td><td>Answered by SLM-001 (Phase 8).</td></tr>
+</table>
+<p>The GPU machine was vacated on 2026-09-21 after Phases 8 and 9. Serving now runs on a CPU machine with 20 physical cores (the thread count in <span class="mono">start_llama.cmd</span> was set from a sweep, because more threads is not always faster once memory bandwidth is saturated).</p>
+
+<!-- ============================== 4 PHASE 1 ============================== -->
+<h1>4. Phase 1: site reconnaissance</h1>
+<p>Done on 2026-09-16 with plain HTTPS, one rendered page in a local browser, and static analysis of the site's JavaScript bundle (<span class="mono">docs/phase1_site_recon.md</span>). No third-party service was used.</p>
+<table>
+  <tr><th>#</th><th>Finding</th><th>Consequence</th></tr>
+  <tr><td>1</td><td>The site is a client-rendered single-page app (Vite build). Every route returns the same 4,045-byte shell.</td><td>Plain HTTP retrieves zero page content. A headless browser is the primary fetch path for pages.</td></tr>
+  <tr><td>2</td><td><span class="mono">sitemap.xml</span> lists 83 navigation pages, zero documents, no <span class="mono">lastmod</span>.</td><td>The sitemap covers about 4% of the knowledge surface.</td></tr>
+  <tr><td>3</td><td>The bundle references 1,923 unique PDFs: 1,252 on <span class="mono">docs.vnrvjiet.ac.in</span>, 671 on <span class="mono">www</span>.</td><td>The real knowledge base is the PDF corpus, about 23× the sitemap.</td></tr>
+  <tr><td>4</td><td><span class="mono">docs.vnrvjiet.ac.in/robots.txt</span> = <span class="mono">Disallow: /</span></td><td>Blocker: 65% of documents behind a crawl prohibition (INGEST-002).</td></tr>
+  <tr><td>5</td><td>No ETag or Last-Modified on pages; <span class="mono">Cache-Control: no-cache</span>.</td><td>A content hash is the only usable change fingerprint.</td></tr>
+  <tr><td>6</td><td>The canonical link is hard-coded to the home page on every route.</td><td>The request URL is used as the canonical key.</td></tr>
+  <tr><td>7</td><td>Apex domain redirects to <span class="mono">www</span>; Cloudflare in front.</td><td>Normalise to <span class="mono">www</span>; crawl slowly and politely.</td></tr>
+  <tr><td>8</td><td>23 live routes are missing from the sitemap, including two whole departments (CSBS, RAI).</td><td>Scoped recursion over rendered pages is mandatory.</td></tr>
+  <tr><td>9</td><td>Content is baked into the bundle; there is no content API.</td><td>Content comes from the rendered page.</td></tr>
+</table>
+
+<h2>4.1 The <span class="mono">docs.*</span> blocker and how it was resolved (INGEST-002)</h2>
+<p>Three options were recorded: get written permission (recommended), restrict to <span class="mono">www</span> for now, or crawl anyway (not implemented without explicit instruction). The project built on <span class="mono">www</span> only while permission was sought.</p>
+<p><b>2026-09-30 update:</b> VNRVJIET IT reported that the <span class="mono">robots.txt</span> on <span class="mono">docs.*</span> is not in their control and cannot be changed. CORPUS-001 had shown what the block cost: the rulebooks (B.Tech R25/R22/A19/R19/R18, M.Tech R25/R22/A18/18, MCA R25), condonation forms and scholarship documents exist <i>only</i> there. The project decided to include them, with a narrow scope:</p>
+<ul>
+  <li>Only <b>document</b> URLs (.pdf, .docx, .xlsx) that the official <span class="mono">www</span> site itself links to. The host is never crawled, listed or walked.</li>
+  <li><span class="mono">/nirf2026patent</span> included on the same basis; <span class="mono">/api/</span> and <span class="mono">/admin</span> stay out.</li>
+  <li>Same politeness: honest user agent, rate-limited workers, content-hash change detection.</li>
+  <li>Reversible in one line: <span class="mono">ROBOTS_OVERRIDE = False</span> in <span class="mono">discover.py</span> (config: <span class="mono">respect_robots_txt: false</span>).</li>
+  <li>Measured: discovery went from <b>872 to 2,167 sources</b> (1,285 documents on <span class="mono">docs.*</span>), with 0 existing sources renamed or dropped.</li>
+  <li>Obligations: <span class="mono">docs.*</span> has 34+ more faculty CVs and lists with student names. Faculty documents stay RAG-only, never training data; PII is redacted at prompt-build time.</li>
+</ul>
+
+<!-- ============================== 5 PHASE 2 ============================== -->
+<h1>5. Phase 2: fine-tuning vs RAG classification</h1>
+<p>Each of the 14 public website categories was assigned to fine-tuning, RAG, or both (<span class="mono">data_catalog/classification.md</span>). The rule: facts that change go to RAG; stable behaviour and vocabulary may go into weights.</p>
+<table>
+  <tr><th>#</th><th>Category</th><th>Fine-tune</th><th>RAG</th><th>Reason</th></tr>
+  <tr><td>1</td><td>Academics (syllabus, credits, electives, Minor/Honors, MEME)</td><td>Terminology only</td><td>Full</td><td>Course lists change per regulation.</td></tr>
+  <tr><td>2</td><td>Academic calendar</td><td>No</td><td>Yes</td><td>Purely time-sensitive.</td></tr>
+  <tr><td>3</td><td>Academic regulations</td><td>Answer shape only</td><td>Full source</td><td>R18/R19/A19/R22/R25 coexist and differ.</td></tr>
+  <tr><td>4</td><td>Examinations</td><td>Malpractice rules as QA only</td><td>Yes</td><td>Timetables are the most perishable data.</td></tr>
+  <tr><td>5</td><td>Placements</td><td>No</td><td>Yes</td><td>A hallucinated CTC figure is the most damaging error.</td></tr>
+  <tr><td>6</td><td>Faculty information</td><td><b>Never</b></td><td>Yes</td><td>People change roles; weights have no deletion path for personal data.</td></tr>
+  <tr><td>7</td><td>Departments</td><td>Stable concepts only</td><td>Yes</td><td>PEO/PO/PSO is vocabulary; statements are documents.</td></tr>
+  <tr><td>8</td><td>Fees and scholarships</td><td>No</td><td>Yes</td><td>Money and deadlines.</td></tr>
+  <tr><td>9</td><td>Forms and procedures</td><td>Procedure shape</td><td>Yes</td><td>Which form and where is retrieval.</td></tr>
+  <tr><td>10</td><td>Clubs and chapters</td><td>No</td><td>Yes</td><td>Office-bearers rotate yearly.</td></tr>
+  <tr><td>11</td><td>Events</td><td>No</td><td>Yes</td><td>Time-bound.</td></tr>
+  <tr><td>12</td><td>Campus facilities</td><td>Stable descriptions only</td><td>Yes</td><td>Timings, fees and routes change.</td></tr>
+  <tr><td>13</td><td>Research and opportunities</td><td>What entities are</td><td>Yes</td><td>Current projects change.</td></tr>
+  <tr><td>14</td><td>Grievances and rights (anti-ragging, ICC, RTI, IQAC)</td><td><b>Yes, behaviour</b></td><td>Yes, procedure</td><td>A careful tone that always routes to the official channel must not depend on retrieval firing.</td></tr>
+</table>
+<p>Planned training mix: grounded answering ~35%, abstention ~20%, role differentiation ~20%, VNR terminology ~15%, sensitive-topic handling ~10%. At the time, 487 of 671 accessible PDFs were faculty CVs, and all faculty data was excluded from training. The training set had to be hand-built by code from the corpus, since INGEST-001 forbids generating it with a hosted LLM.</p>
+
+<!-- ============================== 6 PIPELINE ============================== -->
+<h1>6. Dynamic data pipeline (Phases 3 and 4)</h1>
+<p>This is how the knowledge base is built and kept current with the live website, automatically.</p>
+
+<div class="flow">
+  <span class="b">Bundle-hash check</span><span class="a">→</span><span class="b">Discovery</span><span class="a">→</span><span class="b">Due list</span><span class="a">→</span>
+  <span class="b">Fetch documents (HTTP)</span><span class="a">+</span><span class="b">Render pages (Chromium)</span><span class="a">→</span><span class="b">Change detection</span><span class="a">→</span>
+  <span class="b">Extract + chunk + OCR</span><span class="a">→</span><span class="b">Enrich</span><span class="a">→</span><span class="b">BM25 rebuild + hot-swap</span><span class="a">→</span><span class="b">Dense vectors (background)</span>
+</div>
+
+<h2>6.1 What drives it</h2>
+<p>No cron job and no Windows Task Scheduler entry. When <span class="mono">app/server.py</span> starts, it starts <span class="mono">ingestion/refresh.py</span> as a background worker, so opening VJLM is what keeps it current (<span class="mono">schedule.driver: app_background_worker</span>; <span class="mono">enabled: false</span> stops it). The UI shows the current phase and has a button that forces a cycle.</p>
+<table>
+  <tr><th>Timer / setting</th><th>Value</th><th>Purpose</th></tr>
+  <tr><td>Cycle check</td><td class="n">every 15 min (<span class="mono">CYCLE_SLEEP_S=900</span>)</td><td>Looks for due work; a cycle with nothing due takes 0.08 s</td></tr>
+  <tr><td>OCR backlog mode</td><td class="n">every 60 s</td><td>While scanned documents are queued</td></tr>
+  <tr><td>Discovery backstop</td><td class="n">every 24 h</td><td>In case the deploy signal is ever wrong</td></tr>
+  <tr><td>Deploy re-render floor</td><td class="n">at most once per 6 h</td><td>The site once shipped twice in 15 minutes with identical pages (22 min of wasted rendering)</td></tr>
+  <tr><td>Per-source interval: daily / weekly / monthly / yearly / unknown</td><td class="n">6 h / 1 d / 7 d / 30 d / 7 d</td><td>From each source's update frequency</td></tr>
+  <tr><td>Stay awake</td><td>SetThreadExecutionState(CONTINUOUS | SYSTEM_REQUIRED | DISPLAY_REQUIRED)</td><td>Held only while a cycle works (INGEST-008)</td></tr>
+</table>
+<p>Freshness for new content is bounded by discovery, not by the recheck interval: a new circular gets a new URL, so it arrives as a new source, which is always due. In the catalog at the time, 667 of 777 sources were "monthly", 61 yearly, 49 weekly and none daily (the "examinations" nav item is an external portal).</p>
+
+<h2>6.2 Step 1: has the site changed? (<span class="mono">site_version.py</span>)</h2>
+<p>All 106 page routes are served from one bundle, <span class="mono">/assets/index-&lt;hash&gt;.js</span>, whose name is a content hash of the app. The worker downloads only the ~4 KB home shell and reads that file name.</p>
+<ul>
+  <li>Same name as last time: no page can have changed, so 105 browser renders are replaced by one 4 KB request.</li>
+  <li>Different name: worth re-rendering and worth running discovery (every document URL is referenced from the bundle). A CSS-only deploy also changes it, so per-page text hashes make the final decision.</li>
+  <li>If the check fails: <b>fail open</b>, assume "changed".</li>
+  <li>When the 6 h floor suppresses a re-render, the new hash is deliberately not recorded, so the next eligible cycle still sees the deploy.</li>
+  <li>The hash was confirmed stable across 8 consecutive requests (no per-request cache-busting).</li>
+</ul>
+
+<h2>6.3 Step 2: discovery (<span class="mono">discover.py</span>)</h2>
+<p>Sources: the approved registry (authoritative), the sitemap (a hint), routes and assets in the bundle, and every link that <span class="mono">render.py</span> saw on rendered pages (faculty profiles, blog posts, the M.Tech rulebooks exist only there). New links trigger discovery on the next cycle, so the crawl converges without a timer.</p>
+<p>Also found and fixed: root-relative <span class="mono">/docs/…</span> PDFs (24 on <span class="mono">www</span>), .docx/.xlsx files, router routes absent from the sitemap (<span class="mono">/page/examination-cell</span>, <span class="mono">/rti</span>, <span class="mono">/ugc-compliance</span>), file names with spaces, and source-id collisions (now suffixed, not dropped).</p>
+<p><b>Classification</b> uses ordered regular-expression rules into categories, each with an update frequency. The first rule used to match <span class="mono">\br\d{2}\b</span>, so every syllabus booklet (<span class="mono">II-B.Tech-CSE-R25.pdf</span>) and calendar was filed as <span class="mono">academic_regulations</span>. The rule order is now calendar → regulations (words only) → syllabus (owns the bare code). Effect: 32 syllabus booklets and 2 calendars moved, nothing else changed.</p>
+
+<h2>6.4 Step 3: fetching documents (<span class="mono">fetch.py</span>)</h2>
+<ul>
+  <li>PDF, DOCX and XLSX over plain HTTP, standard library only. 4 workers, 1.0 s delay each (≤ 4 requests/s). Earlier it was 6 workers at 0.15 s, about 40 requests/s against the college's servers, which was reduced.</li>
+  <li><span class="mono">If-None-Match</span> with the stored ETag; HTTP 304 means unchanged.</li>
+  <li>The real fingerprint is a SHA-256 of the bytes. Same hash means unchanged.</li>
+  <li><b>Magic-byte check</b>: a PDF must start with <span class="mono">%PDF</span>, DOCX/XLSX with <span class="mono">PK</span>. A document URL that answers with HTML is a failed fetch, never a change.</li>
+  <li>Snapshots are kept on disk, so a better parser can reprocess without re-downloading.</li>
+  <li>Each source has a <span class="mono">document_version</span> counter, last success, last error and status (new / changed / unchanged / error / retired).</li>
+  <li>Reconciliation against the full catalog: a source that disappeared is marked retired. Partial runs never retire sources they did not look at (an earlier bug).</li>
+  <li><span class="mono">fetch.py</span> never fetches pages, whoever calls it (INGEST-004).</li>
+  <li><span class="mono">Last-Modified</span> is recorded but not used for ranking (DATA-003).</li>
+</ul>
+
+<h2>6.5 Step 4: rendering pages (<span class="mono">render.py</span>)</h2>
+<p>Pages are opened in local headless Chromium through Playwright. A local browser is not an external API, so INGEST-001 holds.</p>
+<ul>
+  <li>First measurement: 105 of 106 pages yield content, 99 distinct, 414 KB, 462 chunks, about 4 s per page.</li>
+  <li><b>Waiting</b>: <span class="mono">domcontentloaded</span>, then poll the text length until it is unchanged for 3 samples 250 ms apart (12 s cap). <span class="mono">networkidle</span> was dropped: the site never goes idle (analytics, chat polling) and it took 19.1 s of a 32 s page.</li>
+  <li><b>Hidden content</b>: clicks every content control (tabs, accordions, plain buttons), up to 120 clicks, skipping header/nav/footer/forms and buttons labelled as actions (submit, pay, apply, login). A <span class="mono">&lt;button&gt;</span> without a <span class="mono">type</span> is <span class="mono">submit</span> by default, so excluding by type had silently excluded every plain button.</li>
+  <li>A djb2 text fingerprint in the browser avoids re-extracting after clicks that revealed nothing; 350 ms settle per click.</li>
+  <li>4 parallel browsers (<span class="mono">VJLM_RENDER_WORKERS</span>): 25 s/page vs 38 s/page serial on the heaviest pages under load.</li>
+  <li><b>Guards</b>: a render under 200 characters is rejected; a render below half the last good size (<span class="mono">MAX_SHRINK_RATIO=0.5</span>) is rejected and the previous snapshot kept. Test: a page claimed 10× larger was refused with "7950 → 795 bytes, rejected".</li>
+  <li>Failed navigations retry twice with linear backoff (3 attempts in total). Content that is deterministically bad is not retried.</li>
+  <li>The site's own 404 page ("404 Oops! Page not found", 39 characters) is recorded as <span class="mono">not_found</span>, so routes like <span class="mono">/about-us</span>, <span class="mono">/rti</span>, <span class="mono">/icc</span> are not re-rendered forever.</li>
+</ul>
+
+<h2>6.6 Step 5: change detection</h2>
+<p>Changes are judged by a hash of the <b>extracted text</b>, never the raw HTML (<span class="mono">fingerprint: normalized_content_hash</span>). A Vite rebuild changes every class name, so hashing markup would mark all 106 pages changed on every deploy and force pointless re-embedding.</p>
+
+<h2>6.7 Step 6: extraction, chunking and OCR</h2>
+<h4>Text extraction (<span class="mono">extract.py</span>)</h4>
+<ul>
+  <li>pypdf for PDFs with a text layer; the standard library for .docx/.xlsx; rendered text for pages.</li>
+  <li>A page snapshot that is raw markup is labelled <span class="mono">shell</span> and excluded.</li>
+  <li>A document that fails to parse keeps its last-good chunks.</li>
+  <li>Site chrome: lines appearing on more than 25% of pages (e.g. the "EAPCET Code … NAAC A++ … NIRF 2025" ticker) are dropped, found by frequency rather than hard-coded.</li>
+  <li><b>Self-repair</b> (INGEST-005): every chunk carries <span class="mono">src_hash</span>, the hash of the snapshot it came from; any source whose chunks do not match its current snapshot is re-extracted.</li>
+  <li><b>No lost work</b> (INGEST-007): <span class="mono">extracted.json</span> records which snapshot each source was last extracted from; anything pending is extracted on the next run. 2,273 sources were pending after one stopped cycle.</li>
+</ul>
+<h4>Structure-aware chunker (<span class="mono">preprocessing/chunker.py</span>, 2026-10-24)</h4>
+<ul>
+  <li>Cuts documents at whole clauses, bullets and paragraphs instead of fixed 1,100-character windows.</li>
+  <li>Sizes: target 950 characters, maximum 1,200, minimum 120.</li>
+  <li>The heading path is stored separately as <span class="mono">context</span>. Retrieval indexes heading + text; the model sees only the text.</li>
+  <li>Page numbers and running headers are dropped. Falls back to plain windows when it finds no structure.</li>
+  <li>Note: most of the live corpus is still old-chunker output, because refresh only re-extracts changed sources; a full re-extract and re-index would apply it everywhere.</li>
+</ul>
+<h4>OCR for scanned PDFs (INGEST-003, INGEST-006)</h4>
+<ul>
+  <li>25 of 672 PDFs had no text layer (68 pages), including 4 of 5 current academic calendars, so "when does the semester start" was never answerable.</li>
+  <li>Chosen: <b>RapidOCR (ONNX, CPU)</b>, <span class="mono">rapidocr_onnxruntime 1.4.4</span>, which runs on the same onnxruntime fastembed already needs; models ship inside the wheel. Rejected: Tesseract (needs a system binary), EasyOCR/PaddleOCR (pull in torch or paddle).</li>
+  <li>Pages rendered with pypdfium2 at <b>200 DPI</b>; 150 DPI was rejected (lost 2 of 147 lines). Measured ~24 s/page; disabling the text-direction classifier cut one page from 69 s to 9.9 s with identical output.</li>
+  <li>The recogniser glues English words (<span class="mono">CommencementofClasses</span>); spaces are repaired from text rules (case changes, letter/digit boundaries, function words checked with WordNet), keeping codes like <span class="mono">25PC1CS205</span> and <span class="mono">R25</span>. Recovering spaces from box gaps was tried and rejected.</li>
+  <li>OCR boxes are regrouped into visual rows so a calendar row stays one line.</li>
+  <li>Cached by SHA-256 of the PDF bytes; <span class="mono">MAX_PAGES = 30</span> per document; chunks carry <span class="mono">"ocr": true</span>.</li>
+  <li><b>Budget and backlog</b>: at most 1,200 s of OCR per run (<span class="mono">VJLM_OCR_BUDGET_S</span>); the rest goes to <span class="mono">ocr_backlog.json</span>. A sample of new <span class="mono">docs.*</span> PDFs was 60% scans (~5,500 pages, ~36 hours in one run), so scans now arrive in ~20-minute batches while pages and text PDFs are searchable in the same cycle.</li>
+  <li>Parallel OCR processes were measured (4 × 5 threads gave only ~1.4×) and not adopted yet.</li>
+</ul>
+
+<h2>6.8 Step 7: enrichment (<span class="mono">enrich.py</span>)</h2>
+<p>Metadata only, so embeddings stay valid without a rebuild. At first build: 6,760 chunks tagged across 20 departments; 7,243 with an academic year; regulation (R18/R19/A19/R22/R25) where present; 349 chunks flagged for PII; 1,609 exact duplicates (12.7%) marked <span class="mono">duplicate_of</span> and filtered at retrieval. Department tags are no longer inferred from body text on general pages (the <span class="mono">/payment</span> page had been tagged "mca"). PII (emails, mobile and landline numbers) is <b>redacted at prompt-build time</b>, not in the index.</p>
+
+<h2>6.9 Step 8: indexing (<span class="mono">rag/index.py</span>)</h2>
+<ul>
+  <li><b>BM25 first</b> (k1 = 1.5, b = 0.75; stop words removed; tokens of length ≥ 2). Rebuilt in about 0.8 s at 13k chunks and hot-swapped into the live retriever (<span class="mono">reload_retriever()</span>), so keyword search is fresh within the cycle.</li>
+  <li><b>Dense vectors second</b>, in a background thread outside the cycle lock: <span class="mono">BAAI/bge-small-en-v1.5</span>, 384 dimensions, ONNX on CPU via fastembed, batches of 128, checkpointed every 2,000 so a killed run resumes. First build: 22 chunks/s.</li>
+  <li><b>Cache keyed on a hash of the text</b> (RAG-CACHE-001). Keyed on the positional chunk id, an edited chunk was a cache hit: cosine 1.000 to the old text, 0.413 to the new. Text-keying also collapsed 13,051 chunks to 11,599 distinct texts. Orphaned vectors are pruned.</li>
+  <li><b>Misalignment guard</b> (RAG-IDX-001): an unclosed <span class="mono">.npz</span> handle made every incremental dense build fail on Windows, leaving 13,051 vectors against 12,978 chunks, so dense hits returned the wrong passage under a plausible citation. Fixed by closing the file, and the retriever now disables dense if row counts differ. "A missing signal is recoverable; a wrong one is not."</li>
+  <li>First run on a fresh clone: if <span class="mono">rag/index/</span> is missing, a BM25-only index is built from the committed chunks so the app can answer immediately.</li>
+</ul>
+
+<h2>6.10 Safety properties</h2>
+<ul>
+  <li><b>Fail open, never delete on failure</b>: a failed fetch, render, parse or index stage keeps the previous knowledge serving.</li>
+  <li>Stage output is streamed, so a stalled crawl is visible.</li>
+  <li><span class="mono">ingestion/test_refresh.py</span>: 21 tests over a synthetic layout with no network (intervals, partial runs, retirement vs absence, cache reuse, failed stages).</li>
+</ul>
+
+<h2>6.11 Incidents that shaped the pipeline</h2>
+<table>
+  <tr><th>ID</th><th>What went wrong</th><th>Fix</th></tr>
+  <tr><td>INGEST-004</td><td>All 106 page snapshots became the 4,045-byte shell; 389 good page chunks became 106 junk ones. Four causes: refresh sent pages to <span class="mono">fetch.py</span>; Playwright and Chromium were not installed; extraction accepted markup; the shrink guard compared against the shell.</td><td>Pages only via <span class="mono">render.py</span>; never-rendered pages always due; markup rejected; guard compares only real renders; dependencies installed.</td></tr>
+  <tr><td>INGEST-005</td><td>Three re-rendered pages kept chunks made from the old shell.</td><td><span class="mono">src_hash</span> on every chunk; mismatches re-extracted.</td></tr>
+  <tr><td>INGEST-006</td><td>OCR of new scans would have taken ~36 hours in one run.</td><td>OCR budget, backlog, direction classifier off.</td></tr>
+  <tr><td>INGEST-007</td><td>A stopped cycle lost what it fetched; deploys meant ~1 h 45 min of rendering.</td><td><span class="mono">extracted.json</span> pending tracking; faster waits; 4 parallel browsers.</td></tr>
+  <tr><td>INGEST-008</td><td>The laptop entered Modern Standby during cycles (18:43→20:47 and twice more); every "hang" was the machine asleep.</td><td>Stay-awake request with SYSTEM and DISPLAY required, only while a cycle works.</td></tr>
+  <tr><td>RAG-CACHE-001</td><td>Stale vectors after in-place edits.</td><td>Text-hash cache key.</td></tr>
+  <tr><td>RAG-IDX-001</td><td>Dense rows misaligned with chunks.</td><td>Close the cache file; row-count guard.</td></tr>
+</table>
+
+<h2>6.12 Corpus growth and what is in it</h2>
+<table>
+  <tr><th>When</th><th>Chunks</th><th>Note</th></tr>
+  <tr><td>2026-09-16 first pipeline</td><td class="n">12,650</td><td>628 documents, <span class="mono">www</span> only, no pages</td></tr>
+  <tr><td>2026-09-17 first full cycle</td><td class="n">13,051</td><td>12,589 PDF + 462 page chunks</td></tr>
+  <tr><td>2026-09-30</td><td class="n">12,978</td><td>CORPUS-001 audit</td></tr>
+  <tr><td>2026-10-12</td><td class="n">104,412</td><td>After <span class="mono">docs.*</span>, OCR, full rendering; dense rebuilt with rows = chunks</td></tr>
+  <tr><td>Current</td><td class="n">~104,981</td><td>Live index</td></tr>
+</table>
+<p><b>CORPUS-001</b> (2026-09-30) found the early corpus had almost no student-policy content: 0 chunks with "75%" and "attendance" together; the 22 "attendance" chunks were all faculty paper titles; the 5,269-chunk <span class="mono">academic_regulations</span> category was syllabus booklets. VJLM was then "a syllabus search engine with a faculty-CV database attached". Fixed by the classifier change and by including the <span class="mono">docs.*</span> rulebooks.</p>
+<p>The extracted corpus outgrew GitHub's 100 MB file limit (15 MB → ~120 MB), so it is shipped gzipped (~29 MB each) with <span class="mono">restore_corpus.py</span>.</p>
+<p><b>DATA-003</b>: two authentic documents contradict each other on whether RuPay cards are accepted for fees. Crawl times, <span class="mono">Last-Modified</span> (all 1,661 <span class="mono">docs.*</span> files share one bulk-migration timestamp, 20 Aug 2026, even a 2020 report) and PDF creation dates all fail to settle which is current. Recency is therefore not used for ranking; both sentences are shown with their own citations. <span class="mono">doc_dates.json</span> holds each document's internal date if it is ever wanted.</p>
+
+<h2>6.13 Known pipeline issues</h2>
+<ul>
+  <li><span class="mono">sync_state.json</span> has two concurrent writers (the live refresher once erased a date backfill; the backfill now merges, the refresher still has the race).</li>
+  <li><span class="mono">render.py</span> writes its state only at the end, so stopping it mid-run means re-rendering (time, not knowledge, is lost).</li>
+  <li>The index can be rebuilt while the app serves an older in-memory retriever until it reloads.</li>
+  <li>Two links are broken on the site itself (404s) and are retried each cycle.</li>
+</ul>
+
+<!-- ============================== 7 FINE-TUNING ============================== -->
+<h1>7. Fine-tuning (Phases 7 and 8)</h1>
+
+<h2>7.1 Why fine-tune at all</h2>
+<p>The fine-tune teaches <b>behaviour</b>, not facts: answer from the given passages, cite the source, refuse when the passages do not contain the answer, avoid refusing when they do, use VNR vocabulary, and handle grievance topics carefully. Facts stay in retrieval.</p>
+
+<h2>7.2 How the plan changed</h2>
+<p><b>FT-001</b> (2026-09-16) chose plain LoRA for a 1.5B model on a free Colab T4. It was superseded on 2026-09-18 because both premises failed: a local 16 GB RTX 2000 Ada replaced the T4, and Qwen2.5-1.5B was only ever the control arm, never the selected model. One point survived: <i>training precision is independent of serving precision</i>.</p>
+
+<h2>7.3 The experiment: three arms, five configurations (SLM-001)</h2>
+<table>
+  <tr><th>Arm</th><th>Base model</th><th>Method</th><th>Run id</th></tr>
+  <tr><td>A</td><td>Llama-3.2-3B-Instruct @ <span class="mono">0cb88a4f</span></td><td>LoRA r=16, base in bf16</td><td class="mono">822c92ed</td></tr>
+  <tr><td>B</td><td>Mistral-7B-Instruct-v0.3 @ <span class="mono">c170c708</span></td><td>QLoRA r=16, base in 4-bit NF4</td><td class="mono">baffeb06</td></tr>
+  <tr><td>C</td><td>Llama-3.2-3B-Instruct</td><td>QLoRA r=16, base in NF4</td><td class="mono">0868f01f</td></tr>
+  <tr><td>Base (A and C)</td><td>Llama-3.2-3B, untouched</td><td>none</td><td class="mono">b48d1ca6</td></tr>
+  <tr><td>Base (B)</td><td>Mistral-7B, untouched</td><td>none</td><td class="mono">e38613e2</td></tr>
+</table>
+<ul>
+  <li><b>A ↔ C</b>: LoRA vs QLoRA on an identical base, with everything else locked. The controlled comparison.</li>
+  <li><b>C ↔ B</b>: Llama-3B vs Mistral-7B under a matched QLoRA recipe. This does not isolate model size: family, tokenizer, vocabulary and pretraining all differ.</li>
+</ul>
+<p>Model facts from the repo: Llama-3.2-3B has a 128,256-token vocabulary, hidden size 3,072 and a tied embedding of 394M parameters; Mistral-7B-v0.3 has a 32,768-token vocabulary. <span class="gk">[general knowledge: Llama-3.2-3B has 28 layers, 24 attention heads, 8 key/value heads, FFN width 8,192, RoPE base 500,000; Mistral-7B has 32 layers, hidden 4,096, FFN 14,336.]</span></p>
+<p>Licences: Mistral-7B-Instruct-v0.3 is Apache-2.0 and ungated; Llama-3.2 is gated under a custom community licence with a 700M-MAU clause and a "Built with Llama" attribution requirement. If VJLM is ever distributed, Qwen2.5-3B-Instruct (Apache-2.0) is the drop-in substitute.</p>
+
+<h2>7.4 The training data (<span class="mono">training/build_dataset.py</span>)</h2>
+<p>Built by code from the corpus with a seeded random generator (seed 17). No hosted LLM is involved. Five parts:</p>
+<ol>
+  <li><b>Grounded answering</b>: a question about one passage; the answer is the passage's first good sentence plus a "Source:" line (up to 700 examples, at most 220 per category).</li>
+  <li><b>Role differentiation</b>: the same passage answered once for a student and once for a faculty member (up to 200 passages × 2). The role rows carried a hard-coded "regulation batch" hedge, which later had to be removed at run time (APP-002).</li>
+  <li><b>Abstention</b>: 15 out-of-scope question types with contexts that do not contain the answer (400 in train, 60 in each evaluation split).</li>
+  <li><b>VNR terminology</b>: 12 terms × 5 phrasings (MEME, CBCS, R25, PEO/PO/PSO, IQAC, IDEA Lab …). R25/R22 entries no longer state which year groups they cover, because that is a rolling fact with no deletion path from weights.</li>
+  <li><b>Sensitive-topic tone</b>: 4 grievance Q&amp;As repeated 25 times in train.</li>
+</ol>
+<h4>The leakage fix (commit 1f9835b)</h4>
+<p>The first split ran <i>after</i> augmentation. Measured: 25 of 79 test examples (32%) had an answer appearing verbatim in train; 4 were identical; student/faculty halves of a pair landed in different splits. The split is now <b>by group, first</b> (a source document, a terminology entry, an out-of-scope question is each one group); augmentation runs on train only; the script fails loudly if leakage reappears.</p>
+<p>Answer quality gates were added too (56% of grounded answers had been fragments like "Hoek E ." or "2."): a sentence splitter that skips initials and list markers, a prose gate that rejects tables, a frequency-based boilerplate index, and questions built from distinctive terms. After: 0/861 answers fail, 0 leaked examples, 0 shared documents. Held-out fraction raised from 5% to 10%.</p>
+<table>
+  <tr><th>Split</th><th class="n">Rows</th><th>Hash</th></tr>
+  <tr><td>train</td><td class="n">1,199</td><td class="mono">2b34546041463e84</td></tr>
+  <tr><td>validation</td><td class="n">147</td><td class="mono">62e83f8fee4da45f</td></tr>
+  <tr><td>test</td><td class="n">147</td><td class="mono">54b5bd2aed9ca354</td></tr>
+</table>
+<p>Faculty CVs are never used. Contact details from the public site were deliberately not redacted in training (owner's decision); retrieval still redacts at prompt time.</p>
+
+<h2>7.5 How each example is built and masked (FT-002)</h2>
+<pre>prompt     = apply_chat_template([system, user], add_generation_prompt=True)
+completion = assistant_answer + eos_token
+labels     = [-100] * len(prompt_ids) + completion_ids</pre>
+<ul>
+  <li>Loss is computed on the answer only; system, passages, question and padding get label −100.</li>
+  <li>Labels are <b>built</b>, never derived by comparing with the pad id, so a genuine end-of-sequence token is always trainable even when pad and EOS share an id.</li>
+  <li>Two silent bugs were found and fixed before training, neither visible on the Qwen control: a <b>double BOS</b> token (the template emits one, the tokenizer adds another), and <b>Mistral's template moving the system message</b> next to the last user turn, which misaligned the completion mask (diverged at character 10).</li>
+  <li>The dataset is handed to trl pre-tokenized, so trl's own preparation is skipped.</li>
+  <li>A pad-token bug was found: <span class="mono">convert_tokens_to_ids</span> returned Mistral's <span class="mono">&lt;unk&gt;</span> id for a Llama token; a round-trip check is now required.</li>
+  <li><span class="mono">training/check_template.py</span>: 12 assertions per model (masking, BOS count, pad/EOS distinct, prefix stability, serving parity). 12/12 on all three models.</li>
+</ul>
+
+<h2>7.6 How results are measured (FT-003)</h2>
+<p>All five configurations are scored the same way: <b>NF4 4-bit base with the LoRA adapter attached unmerged in bf16</b>, through transformers, at temperature 0, max 320 new tokens, seed 42. Reasons:</p>
+<ul>
+  <li>A merged LoRA delta is small next to the weights; at Q4_K_M it could round away entirely and produce a false "fine-tuning did not help".</li>
+  <li>7B in bf16 (~15.4 GB) would spill to host memory on 16 GB under Windows/WDDM and make timings meaningless.</li>
+  <li>Holding the inference representation constant makes one untouched Llama base a valid baseline for both arms A and C.</li>
+</ul>
+<p>Metrics: <b>grounded F1</b> (token-set F1 against the reference answer over the 87 answerable items, with bootstrap 95% CIs; pre-registered as primary), <b>abstain recall</b> and precision over the 60 out-of-scope items, <b>false abstentions</b>, <b>citation rate</b> (over all 147 items), and mean answer length (since F1 rewards verbosity). Differences under ~0.03 F1 are noise.</p>
+
+<h2>7.7 Training settings (identical for all arms)</h2>
+<table>
+  <tr><th>Setting</th><th>Value</th><th>Setting</th><th>Value</th></tr>
+  <tr><td>LoRA rank r</td><td>16</td><td>Learning rate</td><td>2e-4, cosine schedule</td></tr>
+  <tr><td>LoRA alpha α</td><td>32 (scale α/r = 2.0)</td><td>Epochs / steps</td><td>2 / 150</td></tr>
+  <tr><td>Dropout, bias</td><td>0.05, none</td><td>Batch</td><td>2 per device × 8 accumulation = 16</td></tr>
+  <tr><td>Target modules</td><td>q, k, v, o, gate, up, down (listed explicitly)</td><td>Max length</td><td>1,280 (longest example 1,094; padding dynamic)</td></tr>
+  <tr><td>Seed</td><td>42</td><td>Precision</td><td>bf16 on SM 8.9; gradient checkpointing</td></tr>
+  <tr><td>Checkpoints</td><td>every 25 steps, all kept</td><td>Evaluation</td><td>every 25 steps</td></tr>
+</table>
+<p>Pinned environment: Python 3.10, torch 2.5.1+cu121, transformers 4.56.2, trl 0.23.0, peft 0.17.1, bitsandbytes 0.47.0, datasets 3.6.0, accelerate 1.10.1.</p>
+<p>Trainable parameters (computed from the rank and the <span class="gk">[general knowledge]</span> layer shapes): Llama-3B ≈ 24.3 M, Mistral-7B ≈ 41.9 M. Three adapters ≈ 90.6 M parameters × 4 bytes ≈ 362 MB, which matches the 362 MB of adapter weights in Git LFS.</p>
+
+<h2>7.8 What went wrong while training, and the fixes</h2>
+<h4>FT-004: a run must survive its launcher</h4>
+<ul>
+  <li>Arm B's first launch died at step 34 of 150 (47 min 51 s) when the editor session exited; with <span class="mono">save_strategy="epoch"</span> nothing was on disk.</li>
+  <li>Measured throughput: <b>~84 s per step</b> for Mistral QLoRA, against a planned 9.6 s, an 8.7× underestimate that inverted the "restarting is cheaper than resume code" argument.</li>
+  <li>Fixes: detached launch via WMI <span class="mono">Win32_Process.Create</span>; <span class="mono">save_steps=25</span>; every checkpoint kept; evaluation every 25 steps; an idempotent 7-stage driver.</li>
+  <li>Correction: <b><span class="mono">--resume</span> never worked</b>. transformers 4.56.2 refuses <span class="mono">torch.load</span> under torch &lt; 2.6 (CVE-2025-32434), and optimizer state is not safetensors. Recovery means restarting an arm; the environment was not changed mid-experiment.</li>
+</ul>
+<h4>FT-005: arm C did not fit in 16 GB, and why</h4>
+<ol>
+  <li><b>Symptom</b>: step 45 never finished; 15.92 of 16.38 GB used, GPU at 100%. Windows/WDDM spills to host memory instead of raising out-of-memory, so it looked like a hang.</li>
+  <li><b>First diagnosis</b> (real but insufficient): PEFT casts every non-4-bit parameter to fp32, including Llama's tied 394M-parameter head (1.58 GB) and fp32 logits (1.31 GB). <span class="mono">--no-fp32-head</span> brought steady VRAM to 10.57 GB (arm A: 10.61 GB) with a 1e-4 change in eval loss, yet the run froze at step 44 again.</li>
+  <li><b>Invalid probe</b>: a synthetic worst-case batch reported 29.74 GB; discarded because padding is dynamic.</li>
+  <li><b>Actual cause</b>: allocator fragmentation. Reserved memory ratcheted 9.17 → 13.21 GB to serve 6.18 GB of live tensors. Fix <span class="mono">--alloc-guard</span>: <span class="mono">PYTORCH_CUDA_ALLOC_CONF=garbage_collection_threshold:0.7,max_split_size_mb:256</span> plus <span class="mono">empty_cache()</span> each step. Step 45 (the heaviest batch, 6.33 GB allocated) passed with reserved at 10.75 GB; final peak allocated 4.88 GB. No hyperparameter changed, so arm A did not need a rerun.</li>
+</ol>
+<p>Lowering max length was ruled out: one example has a 1,111-token prompt, and a 1,024 cap removed its answer entirely.</p>
+
+<h2>7.9 Training runs</h2>
+<table>
+  <tr><th>Arm</th><th class="n">Train time</th><th class="n">Peak VRAM</th><th class="n">s / step</th><th class="n">s / answer (scoring)</th></tr>
+  <tr><td>A: Llama-3B LoRA</td><td class="n">74.0 min</td><td class="n">10.61 GB</td><td class="n">~29</td><td class="n">13.72</td></tr>
+  <tr><td>C: Llama-3B QLoRA</td><td class="n">105.1 min</td><td class="n">4.88 GB</td><td class="n">~35-36</td><td class="n">13.24</td></tr>
+  <tr><td>B: Mistral-7B QLoRA</td><td class="n">230.6 min</td><td class="n">7.18 GB</td><td class="n">~84</td><td class="n">20.16</td></tr>
+</table>
+<p>A prediction made before training was confirmed: the 3B model used 48% <i>more</i> VRAM than the 7B one, because Llama's 128,256-token vocabulary dominates the cross-entropy tensor.</p>
+<p>Validation curve of arm B: 0.2728 (step 25), 0.2376 (50), <b>0.2349 (75, best)</b>, 0.2627, 0.2706, 0.2754 (150); final train loss 0.1443. All arms bottom inside epoch 1 (Llama at step 50, Mistral at 75). Eval loss is not comparable across tokenizers (arm B 0.2349 vs arm A 0.3271 while F1 ties).</p>
+<div class="note"><b>The lowest-loss checkpoint is not the better model.</b> Arm B's step-75 checkpoint scored grounded F1 0.7389 against 0.7654 for step 150. Early stopping on loss would also have cost arm A 0.0976 F1. The step-150 adapters are the ones scored and published.</div>
+
+<h2>7.10 Results (147 held-out items: 87 answerable, 60 must-refuse)</h2>
+<table>
+  <tr><th>Metric</th><th class="n">Mistral base</th><th class="n">Mistral tuned (B)</th><th class="n">Llama base</th><th class="n">Llama tuned (A)</th><th class="n">Llama tuned (C)</th></tr>
+  <tr><td>grounded F1</td><td class="n">0.4401</td><td class="n">0.7654</td><td class="n">0.2369</td><td class="n">0.7567</td><td class="n">0.7567</td></tr>
+  <tr><td>95% CI</td><td class="n">0.3952-0.4857</td><td class="n">0.7192-0.8073</td><td class="n">0.2023-0.2733</td><td class="n">0.7166-0.7959</td><td class="n">0.7121-0.7964</td></tr>
+  <tr><td>abstain recall</td><td class="n">1.000</td><td class="n">1.000</td><td class="n">0.283</td><td class="n">1.000</td><td class="n">1.000</td></tr>
+  <tr><td>false abstentions</td><td class="n">14</td><td class="n">0</td><td class="n">12</td><td class="n">0</td><td class="n">0</td></tr>
+  <tr><td>citation rate</td><td class="n">0.3605</td><td class="n">0.5102</td><td class="n">0.0204</td><td class="n">0.5102</td><td class="n">0.5170</td></tr>
+</table>
+<ul>
+  <li><b>Fine-tuning mattered more than the base model.</b> The bases differ by 0.2032 F1; the tuned arms by 0.0087, well inside the ~0.03 noise floor.</li>
+  <li>Llama base answered 43 of the 60 questions it should refuse; tuned, it refuses all 60 and makes no false refusals.</li>
+  <li>Mistral base already refused all 60, so its abstention metric was saturated; its improvement is the 14 false refusals and the citation rate.</li>
+  <li>The citation ceiling is 87/147 = 0.5918 (a refusal cannot cite). 0.5102 = 75 of 87 answerable items, 86% of what is reachable. The tuned arms cite 75 items each and agree on 74.</li>
+  <li><b>LoRA vs QLoRA</b> (A vs C): F1 0.756694 vs 0.756702, eight parts in a million, while 67 of 87 items scored differently. The trade is memory (−54%) against time (+42%), not quality.</li>
+  <li><b>3B vs 7B</b>: the tuned 3B is not measurably worse, trains 3.1× faster and answers 1.5× faster. Llama-3.2-3B was taken forward for deployment on speed and size.</li>
+</ul>
+
+<h2>7.11 Why the fine-tuned Llama underperforms in the app, and the v2 dataset (FT-V2-001, 21 December 2026)</h2>
+<p><b>Diagnosis.</b> The v1 Llama-3.2-3B LoRA scores 0.7567 grounded F1 on its own test split but answers poorly in the app. The cause is the v1 data, not the method: 1,493 rows whose prompts hold one passage and whose targets mostly copy that passage's first sentence. In the app the model sees five fusion passages, so it learned to quote, not to answer: no partial answers, few conditions or exceptions, little faculty-style detail, and refusals that the rescue step has to override.</p>
+<p><b>The v2 dataset</b> (<span class="mono">training/data_v2/</span>, card <span class="mono">training/v2/README.md</span>):</p>
+<table>
+  <tr><th>Item</th><th>Value</th></tr>
+  <tr><td>Questions</td><td>241 (196 student, 45 faculty): 213 answered, 28 refusals; one question (s050) dropped because its only passage was unreadable OCR text</td></tr>
+  <tr><td>Kinds</td><td>answers with every condition and exception as cited bullets; 8 partial answers; 12 personal-record questions; 12 out-of-domain; 6 sensitive; 30 procedural faculty questions; 12 faculty twins of student questions</td></tr>
+  <tr><td>Prompts</td><td>the exact serving prompt: system rules, role note, 5 fusion passages, 5,000-character budget</td></tr>
+  <tr><td>Splits</td><td>train 316 (194 questions + 122 copies with the passages rotated, so the answer is not always in passage [1]); val 24; test 23; a question and its faculty twin never straddle splits; no leakage</td></tr>
+  <tr><td>Checks</td><td><span class="mono">training/v2/validate.py</span>: every sentence cites a passage that supports it (support ≥ 0.55), every number is in the prompt, no names outside the prompt, refusals use the serving phrase; 241 of 241 pass. The rules are imported from <span class="mono">rag/answer.py</span>, so training data and serving use the same code</td></tr>
+  <tr><td>Length</td><td>median 1,404 tokens, longest 2,643; <span class="mono">--max-length 3072</span> required (at 2048 the trainer refuses to start)</td></tr>
+  <tr><td>Provenance</td><td>answers written by Claude at the owner's choice, an exception to INGEST-001 Tier 1 for this dataset only; every row <span class="mono">meta.reviewed = false</span> until reviewed</td></tr>
+</table>
+<p><b>What is retrained.</b> Only <b>Llama-3.2-3B-Instruct</b>, with LoRA and the arm A settings (r 16, alpha 32, lr 2e-4, effective batch 16, seed 42), 3 epochs, as <span class="mono">vjlm-lora-llama-3.2-3b-v2</span>. Mistral-7B is not retrained. Training runs on a separate CUDA machine because the current project machine (i7-12700H, 15.7 GB, no CUDA) has no GPU; merge and quantization (Q6_K with a new imatrix, as QUANT-001) run on CPU. The v2 model replaces v1 only if it passes every gate: no worse on the 147-item v1 test (abstain recall 1.000, false abstentions 0, F1 ≥ 0.7567), on the 98 questions end to end, on <span class="mono">evaluation/attribution_check.py</span>, and on size and latency.</p>
+
+<!-- ============================== 8 QUANTIZATION ============================== -->
+<h1>8. Quantization and CPU runtime (Phase 9)</h1>
+
+<h2>8.1 Why and how</h2>
+<p>The 3B model in BF16 is 5.992 GB, too large and slow for CPU serving. Quantization stores the weights with fewer bits. The path runs one way only:</p>
+<div class="flow"><span class="b">adapter + base</span><span class="a">→</span><span class="b">merged BF16</span><span class="a">→</span><span class="b">BF16 GGUF</span><span class="a">→</span><span class="b">quantized GGUF</span></div>
+<p>Given an adapter, every GGUF rebuilds in about an hour; given a GGUF, the adapter cannot be recovered. That asymmetry is why the adapters are the published root artifacts.</p>
+<ul>
+  <li><b>Merge</b> (<span class="mono">training/merge_adapter.py</span>): W ← W + (α/r)·B·A, no training and no data. Output stays BF16 (BF16 → FP16 is a lossy re-rounding). Verified, not assumed: sampled target weights (<span class="mono">layers.0 q_proj, v_proj; layers.15 down_proj, o_proj</span>) must change and <span class="mono">embed_tokens</span> (the control) must not, because <span class="mono">merge_and_unload()</span> silently does nothing if the adapter attached to nothing. It refuses to run with too little free disk.</li>
+  <li><b>Convert and quantize</b> with llama.cpp pinned at <b>b11050 / commit 60b06ab9a</b> (<span class="mono">quantization/build_gguf.py</span>). The CPU build produces every reported speed; the CUDA build is used only at build time (importance matrix, reference logits).</li>
+  <li>A provenance bug was fixed: <span class="mono">--revision</span> was recorded in results but never passed to <span class="mono">from_pretrained</span>.</li>
+</ul>
+
+<h2>8.2 How quality is judged</h2>
+<p>The behavioural set has only 87 scorable items with a ~0.03 F1 noise floor, which cannot see quantization damage at Q5 and above. So the primary measure is <b>mean KL divergence per token against the model's own BF16 output</b> (~16,384 paired token observations), with the behavioural set as a confirmatory gate. Between Q6_K and Q5_K_M, F1 scattered ±0.005 with no ordering; Q5_K_M, which fails KLD by 2.4×, scored +0.0048 above the reference.</p>
+<p><b>Final gates</b>: mean KLD ≤ 0.01; abstain recall ≥ 0.9833; false abstentions = 0; citation rate ≥ 0.5038; paired F1 change ≥ −0.01. A "narrow miss" (fails one gate by under 20% of its margin) triggers an importance-matrix build before stepping up a size class.</p>
+<p><b>Three pre-registered gates were corrected openly</b>: the abstention baseline was Phase 8's NF4 value (1.000) when the BF16 reference is 0.9833; a ≤1% top-1-flip gate disqualified even Q8_0 (2.18%) and became a diagnostic; identical-output rate was never a gate.</p>
+
+<h2>8.3 Separating where error enters</h2>
+<table>
+  <tr><th>Level</th><th>Artifact</th><th>Isolates</th><th class="n">Grounded F1</th></tr>
+  <tr><td>L0a</td><td>adapter on bf16 base, unmerged</td><td>the true fine-tune</td><td class="n">0.7513</td></tr>
+  <tr><td>L0b</td><td>merged BF16</td><td>merge error</td><td class="n">0.7539 (+0.0026)</td></tr>
+  <tr><td>L1</td><td>BF16 GGUF</td><td>conversion / chat-template error</td><td class="n">0.7521 (−0.0018)</td></tr>
+  <tr><td>L2</td><td>quantized builds</td><td>quantization error</td><td class="n">see 8.4</td></tr>
+</table>
+<p>Total path error from unmerged to GGUF: <b>+0.0008</b>. Citation rate and abstention were identical to four decimals across all levels, which shows the chat template survived conversion.</p>
+
+<h2>8.4 Llama-3.2-3B ladder</h2>
+<table>
+  <tr><th>Build</th><th class="n">GB</th><th class="n">Mean KLD</th><th class="n">F1</th><th class="n">Δ ref</th><th class="n">Cite</th><th class="n">Abstain R</th><th class="n">tok/s</th><th>Verdict</th></tr>
+  <tr><td>BF16 (reference)</td><td class="n">5.992</td><td class="n">-</td><td class="n">0.7521</td><td class="n">-</td><td class="n">0.5238</td><td class="n">0.9833</td><td class="n">-</td><td>-</td></tr>
+  <tr><td>Q8_0</td><td class="n">3.187</td><td class="n">0.001647</td><td class="n">0.7526</td><td class="n">+0.0005</td><td class="n">0.5238</td><td class="n">0.9833</td><td class="n">11.45</td><td>pass</td></tr>
+  <tr class="sel"><td>Q6_K + imatrix</td><td class="n">2.462</td><td class="n">0.009661</td><td class="n">0.7521</td><td class="n">+0.0000</td><td class="n">0.5238</td><td class="n">0.9833</td><td class="n">14.70</td><td>SELECTED</td></tr>
+  <tr><td>Q6_K</td><td class="n">2.462</td><td class="n">0.010682</td><td class="n">0.7550</td><td class="n">+0.0029</td><td class="n">0.5238</td><td class="n">0.9833</td><td class="n">-</td><td>fail by 6.8%</td></tr>
+  <tr><td>Q5_K_M-embd8</td><td class="n">2.252</td><td class="n">0.022547</td><td class="n">0.7548</td><td class="n">+0.0027</td><td class="n">0.5238</td><td class="n">0.9833</td><td class="n">-</td><td>fail</td></tr>
+  <tr><td>Q5_K_M + imatrix</td><td class="n">2.163</td><td class="n">0.019743</td><td class="n">0.7494</td><td class="n">−0.0027</td><td class="n">0.5102</td><td class="n">1.0000</td><td class="n">-</td><td>fail</td></tr>
+  <tr><td>Q5_K_M</td><td class="n">2.163</td><td class="n">0.023813</td><td class="n">0.7569</td><td class="n">+0.0048</td><td class="n">0.5238</td><td class="n">0.9833</td><td class="n">16.98</td><td>fail</td></tr>
+  <tr><td>Q4_K_M</td><td class="n">1.881</td><td class="n">0.063531</td><td class="n">0.7408</td><td class="n">−0.0113</td><td class="n">0.5102</td><td class="n">0.9667</td><td class="n">19.87</td><td>fail</td></tr>
+</table>
+<ul>
+  <li><b>Selected: Q6_K + imatrix, 2.462 GB (2.43× smaller)</b>, the only build reproducing the reference exactly on F1, citation and abstention together. Q8_0 also passes but is 29% larger and slower for nothing measurable.</li>
+  <li>Q4_K_M validates the method: both instruments agree it is damaged (it answers two questions it must refuse), and its KLD is 38× Q8_0's.</li>
+  <li>Protecting the embedding/output tensors at 8-bit (<span class="mono">embd8</span>) gave 5.3% better KLD for 4% more size, still far from the gate.</li>
+</ul>
+
+<h2>8.5 The importance matrix</h2>
+<p>An importance matrix tells the quantizer which weights matter more, measured by running real text through the model. VJLM's calibration corpus: <b>518k tokens</b>, 61% sampled from <span class="mono">rag_chunks.jsonl</span> and 39% from <span class="mono">train.jsonl</span> in the model's chat template, built by <span class="mono">quantization/make_imatrix_corpus.py</span> with <span class="mono">--parse-special</span>. Validation and test splits are excluded so the benchmark does not leak into the artifact.</p>
+<table>
+  <tr><th>Quant</th><th class="n">Plain KLD</th><th class="n">With VJLM imatrix</th><th class="n">Change</th></tr>
+  <tr><td>Q5_K_M</td><td class="n">0.023813</td><td class="n">0.019743</td><td class="n">−17.1%</td></tr>
+  <tr><td>Q6_K</td><td class="n">0.010682</td><td class="n">0.009661</td><td class="n">−9.6%</td></tr>
+</table>
+<p>At Q6_K it turned a fail into a pass, saving 725 MB against falling back to Q8_0. The narrow-miss rule fired on a threshold, not a judgement call.</p>
+
+<h2>8.6 Mistral-7B ladder</h2>
+<table>
+  <tr><th>Build</th><th class="n">GB</th><th class="n">Mean KLD</th><th>Verdict</th></tr>
+  <tr><td>BF16 (reference)</td><td class="n">13.5</td><td class="n">-</td><td>-</td></tr>
+  <tr><td>Q8_0</td><td class="n">7.174</td><td class="n">0.000550</td><td>pass</td></tr>
+  <tr><td>Q6_K</td><td class="n">5.539</td><td class="n">0.003090</td><td>pass</td></tr>
+  <tr class="sel"><td>Q5_K_M</td><td class="n">4.783</td><td class="n">0.007710</td><td>SELECTED (2.82×)</td></tr>
+  <tr><td>Q4_K_M</td><td class="n">4.073</td><td class="n">0.021360</td><td>fail (2.1× over)</td></tr>
+</table>
+<p>Behavioural gate on the selected build vs its BF16 reference: F1 0.7678 → 0.7726, citation 0.5102 unchanged, abstain recall and precision 1.0000, false abstentions 0. Mistral's evidence is thinner (only the winner got a behavioural row) because Phase 9 was time-boxed when the machine had to be vacated.</p>
+
+<h2>8.7 Why the two models needed different compression</h2>
+<p>Mistral tolerated the same quant type 3.1× better (Q5_K_M KLD 0.007710 vs 0.023813). With a vocabulary a quarter the size, embedding and output tensors are a much smaller share of the model, so quantization damage spreads thinner. Assuming Llama's answer would transfer would have shipped Mistral at Q6_K, 0.76 GB larger than necessary.</p>
+<table>
+  <tr><th></th><th class="n">Llama-3B Q6_K-imat</th><th class="n">Mistral-7B Q5_K_M</th></tr>
+  <tr><td>Size</td><td class="n">2.462 GB</td><td class="n">4.783 GB</td></tr>
+  <tr><td>Mean KLD</td><td class="n">0.009661</td><td class="n">0.007710</td></tr>
+  <tr><td>Grounded F1</td><td class="n">0.7521</td><td class="n">0.7726</td></tr>
+  <tr><td>Abstain recall</td><td class="n">0.9833</td><td class="n">1.0000</td></tr>
+  <tr><td>Citation rate</td><td class="n">0.5238</td><td class="n">0.5102</td></tr>
+  <tr><td>CPU tokens/s</td><td class="n">14.70</td><td class="n">8.07</td></tr>
+  <tr><td>~35-token answer</td><td class="n">~2.4 s</td><td class="n">~4.3 s</td></tr>
+</table>
+<p>"Mistral answers better; Llama deploys better." Llama is served by default.</p>
+
+<h2>8.8 Runtime</h2>
+<ul>
+  <li><b>39× regression fixed early</b> (2026-09-16): the llama-cpp-python CPU wheel ran at 0.5 tok/s (unvectorised; more threads made it worse). The official llama.cpp release picked the right CPU kernel and reached 19.4 tok/s generation and 124 tok/s prompt on the 1.5B control. Flask now talks to <span class="mono">llama-server</span> over 127.0.0.1.</li>
+  <li><span class="mono">runtime/start_llama.cmd</span>: model <span class="mono">quantization/builds/vjlm-llama3b-Q6_K-imat.gguf</span>, context 4096, 20 threads (<span class="mono">VJLM_THREADS</span>), host 127.0.0.1, port 8080. No fallback model on purpose: serving anything other than the benchmarked model would invalidate every recorded number.</li>
+  <li>A crypto miner once made every CPU figure ~12× too slow (different-sized models reported identical tokens/s); figures were re-measured on an idle machine.</li>
+  <li><b>Distribution</b>: the two selected GGUFs are on Hugging Face under Vaishnavi Sriyaa's account; the three adapters (362 MB) are in GitHub LFS under <span class="mono">models/</span> with a model card each; 23 GB of candidate GGUFs are not committed. Rebuild commands: <span class="mono">HANDOFF.md</span> §0.</li>
+  <li><b>Hindi and Telugu</b>: out of scope. Zero Devanagari in all 1,493 dataset rows and 4 of 13,051 chunks with any Telugu, so there is nothing to calibrate or verify against.</li>
+</ul>
+
+<!-- ============================== 9 RAG ============================== -->
+<h1>9. Retrieval-augmented generation (Phases 6, 11, 12)</h1>
+<p>RAG finds the passages that answer the question and gives them to the model. This section first tells how retrieval evolved, then describes the system as it runs today.</p>
+
+<h2>9.1 How retrieval evolved</h2>
+<table>
+  <tr><th style="width:70pt">Step</th><th>What changed</th><th>Measured</th></tr>
+  <tr><td>Baseline (09-17)</td><td>BM25, dense (bge-small) and a 50/50 hybrid on 90 auto-derived questions</td><td>Recall@5: BM25 0.911, dense 0.667, hybrid 0.789</td></tr>
+  <tr><td>RAG-SIM-001 (09-26)</td><td>The supervisor's graded ladder: 1.0 if the word is present, 0.5 if a synonym is, 0 otherwise, IDF-weighted ("coverage")</td><td>Coverage Recall@5 0.944, MRR 0.836, 35 ms; BM25 0.911 / 0.803; dense 0.667 / 0.509 at 326 ms. The synonym tier never fired because the questions copied 12 words verbatim from the passage.</td></tr>
+  <tr><td>CORPUS-001 (09-30)</td><td>All 24 live calls abstained: policy content was missing from the corpus</td><td>Led to INGEST-002 update and the classifier fix</td></tr>
+  <tr><td>RAG-SCOPE-001 (10-12)</td><td>First student test 8/19 = 42%, hit@5 31%: R25 questions pulled R18/R19/R22 and M.Tech rules. Added a wide pool, regulation/programme parsing, source-family priors, a table-of-contents penalty, heading boost, quotas, student synonyms</td><td>hit@5 dev 33% → 88%, test 29% → 71%, fresh holdout 65% → 100%; all 62: 85%</td></tr>
+  <tr><td>APP-002 (10-12)</td><td>Model trained on one-passage contexts copies the first sentence of the first passage. Citations moved into code; passages reordered question-first; learned hedge stripped</td><td>Prompt rewording tried and rejected</td></tr>
+  <tr><td>RAG-EVAL-002 (10-12)</td><td>Dense rebuilt (104,412 × 384) and measured: coverage 84%, hybrid3 74%, hybrid 69%, dense 63% hit@5. Identifier rescue (case-intact "O grade"); answer rescue; unsupported-answer replacement; deterministic decoding</td><td>hit@5 84% → 85%; end-to-end 26 questions 81% → 92%</td></tr>
+  <tr><td>RAG-EVAL-003</td><td>Coverage made the default; question scaffold dropped; file-name bonus; glossary bonus</td><td>hit@5 / hit@1 / MRR: 85% / 56% / 0.697 → 90% / 63% / 0.759 (62 questions)</td></tr>
+  <tr><td>RAG-EVAL-004 (10-18)</td><td><b>Three-signal fusion</b>; candidate pool = BM25 ∪ cosine top-N (embeddings had only ever re-ranked what BM25 found: 14 of 25 misses were at BM25 rank 300-9,000); per-document caps lifted; branch priors; calendar vocabulary bridge</td><td>98 questions: hit@1 58-60%, @3 77%, @5 83%, @10 88-89%, @20 92%, @50 95%, @100 95-98%</td></tr>
+  <tr><td>RAG-EVAL-005</td><td>Same end-to-end path over 98 questions</td><td>56/98 = 57% strict; ~64% hand-graded; v2 never-tuned 39% strict</td></tr>
+  <tr><td>Cap correction</td><td>Cap measurements had sliced a depth-100 retrieval, so caps never bound; measured at the real 5-passage prompt</td><td>Hit in prompt: cap 0.4 79%, family-aware 81%, no cap 83% → <span class="mono">DOC_CAP_FRAC = 1.0</span></td></tr>
+</table>
+
+<h2>9.2 The retrieval pipeline today (<span class="mono">rag/retrieve.py</span>, mode <span class="mono">fusion</span>)</h2>
+<h4>1. Reading the question</h4>
+<ul>
+  <li>Tokenise (lowercase, alphanumeric, drop stop words and single characters). Question scaffold words (does, did, many, much, have, has, there, stand, stands, mean, means) are dropped from the query only. They had come out rarer than "naac" in a rulebook that says "shall".</li>
+  <li><span class="mono">scope.parse_query</span> reads regulation (default current R25), programme (B.Tech by default over M.Tech/MCA), branch, and intent (definition, list).</li>
+  <li><b>Identifiers</b>: raw-case terms the tokenizer destroyed (the "O" in "O grade", "R25") are rescored against raw chunk text, weight 0.6.</li>
+  <li><b>Synonyms</b> (<span class="mono">rag/synonyms.py</span>): WordNet nouns and verbs, first sense only; a synonym is kept only if its IDF ≥ the original term's and it exists in the corpus vocabulary; at most 3 per term; a block list. Plus a hand-made domain map: sit/write/sitting → appear, start/begin → commencement, second/third/fourth → ii/iii/iv, clear → pass, subject → course, recheck → revaluation, and others.</li>
+</ul>
+<h4>2. Candidate pool</h4>
+<p>Union of a wide BM25 pool (top 300 plus 120 per source family) and the cosine top <b>1,200</b> (<span class="mono">FUSION_DENSE_POOL</span>). The question embedding uses the BGE query prefix (<span class="mono">VJLM_QPREFIX</span>). Glossary chunks are added for definition questions.</p>
+<h4>3. Three signals, fused</h4>
+<div class="eq">R(q,d) = 1.0·K(q,d) + 1.0·W(q,d) + 1.5·S(q,d) + 0.2·B(q,d)
+  <span class="w">K = keyword share of the query's IDF mass the chunk covers literally (tier 1.0); W = synonym share (tier 0.5, so keyword + synonym reproduces the supervisor's coverage measure); S = cosine similarity min-maxed over the candidates; B = BM25 tie-break. Weights from <span class="mono">VJLM_FUSION</span>, default "1.0,1.0,1.5". (The decision log's 2026-10-18 entry wrote the synonym weight as 0.5; the committed code uses 1.0 with the 0.5 tier inside W.)</span></div>
+<h4>4. Bonuses and scope priors (all assumptions tuned on the dev split only)</h4>
+<table>
+  <tr><th>Bonus / prior</th><th class="n">Value</th><th>Bonus / prior</th><th class="n">Value</th></tr>
+  <tr><td>Section heading match</td><td class="n">+0.30</td><td>Regulation matches question</td><td class="n">×1.6</td></tr>
+  <tr><td>Identifier match</td><td class="n">+0.6</td><td>Regulation mismatch</td><td class="n">×0.35</td></tr>
+  <tr><td>URL / file-name match</td><td class="n">+0.6 × IDF share</td><td>Current regulation R25 / active R22 / older</td><td class="n">×1.25 / ×1.0 / ×0.6</td></tr>
+  <tr><td>Glossary (definition questions)</td><td class="n">+0.6</td><td>Programme mismatch / default other</td><td class="n">×0.4 / ×0.6</td></tr>
+  <tr><td>Table-of-contents penalty</td><td class="n">0.4</td><td>Branch match / mismatch</td><td class="n">×1.5 / ×0.35</td></tr>
+  <tr><td>Hub, enumeration bonus</td><td class="n">0 (rejected)</td><td>Faculty CV / report / scheme family</td><td class="n">×0.4 / ×0.6 / ×0.7</td></tr>
+  <tr><td></td><td></td><td>Site page / top-level site page</td><td class="n">×1.25 / ×1.2</td></tr>
+</table>
+<h4>5. Role filter, de-duplication, quotas</h4>
+<ul>
+  <li>The role filter (section 10) is applied as the ranked list is built, after scoring and before the top-k cut, so an unauthorised chunk never reaches the prompt.</li>
+  <li>Exact duplicates (<span class="mono">duplicate_of</span>) are dropped.</li>
+  <li>Family quotas: faculty 1, report 1, scheme 2, notice max(2, topk − 2). This is the working diversity mechanism.</li>
+  <li>Per-document cap <span class="mono">DOC_CAP_FRAC = 1.0</span> (effectively off); if lowered, regulation and scheme documents are exempt for rules/course questions.</li>
+</ul>
+
+<h2>9.3 Building the prompt</h2>
+<ul>
+  <li><b>topk = 5</b> passages. Measured end-to-end: 5 passages 23/26 = 88% (median 22 s), 10 passages 22/26 = 85% (30 s), 20 passages 17/26 = 65%. A small model is distracted by many short snippets.</li>
+  <li>Fixed character budget <span class="mono">PROMPT_CHARS = 5000</span> (code default; the 10-18 log entry recorded 3,250), so each passage gets max(220, 5000 / 5) = 1,000 characters.</li>
+  <li><span class="mono">rag/focus.py</span> reorders each passage's sentences question-first (so "copy the first sentence" copies the right one), keeps low-scoring sentences last rather than dropping them, and keeps "14.2 Condonation of Attendance:" lead-ins attached to their sentence.</li>
+  <li>Each passage header carries the URL, page, department / regulation / year tags and the heading path (≤ 120 characters).</li>
+  <li>PII (emails, phone numbers) is redacted here.</li>
+  <li>The system prompt is the one the model was fine-tuned on. <span class="mono">prompt_probe.py</span> compared wordings on identical context: current 7/10, instruction after the question 6/10, plus refusal wording 5/10; on six must-refuse questions 6/6, 5/6, 4/6. The prompt was left unchanged.</li>
+</ul>
+
+<h2>9.4 From model output to the answer the user sees (<span class="mono">app/server.py</span>, <span class="mono">rag/answer.py</span>)</h2>
+<ol>
+  <li><b>Small talk</b> (APP-001): greetings, thanks, "what are you / what can you do" get a direct reply with no retrieval and no model call. "hi" had been searched and returned a newsletter. Anything with a real question still goes to retrieval.</li>
+  <li><b>Generation</b>: <span class="mono">/api/ask</span> or <span class="mono">/api/ask/stream</span> → llama-server, max 420 tokens, temperature <span class="mono">VJLM_TEMP</span> (0.2 default, 0 for every evaluation run) and seed <span class="mono">VJLM_SEED</span>. At temperature 0, two runs gave byte-identical answers for all 26 questions.</li>
+  <li><b>Rescue</b>: when the model refuses although the answer was retrieved (e.g. "sit the exam" vs "appear for the Semester End Examination"), the top passage's own sentences are quoted. A score threshold cannot gate this ("who won the IPL in 2020" scores 0.788, the answerable paraphrase 0.787), so three structural guards do: no rescue for the reader's own records (wh-word + "my"); one of the question's three rarest terms must be in the passage; the quoted sentence must share at least two terms with the question. 9/9 on a probe of 3 answerable and 6 out-of-scope questions.</li>
+  <li><b>Attribution</b>: the model's own "Source:" line and the learned "regulation batch" hedge are stripped; each sentence is attributed to the passage containing its words (support threshold 0.55); inline [n] markers and a Sources line are added. <b>Since APP-004 (21 December 2026)</b> a citation the model writes itself is kept only if that passage supports the sentence and is otherwise replaced, so no sentence is cited twice; sentences that state no fact ("Yes.", a short lead-in, "the sources do not say ...", a note to the reader) are no longer flagged unsupported unless they name something absent from the passages and the question; sentences no longer split at "Dr.", "Rs." or initials. On the v2 answers: 0 doubled citations and 0 unsupported sentences (old code: 18 and 189).</li>
+  <li><b>Supplement</b>: following clauses of the same numbered rule and question-matching sentences from other passages are appended as "Also stated in the sources"; if the model copied a caption, the passage's best-matching sentence (score ≥ 0.9) is added; "what is excluded" questions pull prohibition sentences.</li>
+  <li><b>No support</b>: an answer no passage supports (sometimes just the hedge) is replaced by passage sentences.</li>
+  <li>The citation payload carries redacted snippets and a <span class="mono">published</span> date when known.</li>
+</ol>
+
+<h2>9.5 Ideas rejected by measurement (do not retry without a new reason)</h2>
+<table>
+  <tr><th>Idea</th><th>Result</th></tr>
+  <tr><td>Cross-encoder re-rank (ms-marco-MiniLM-L-6-v2)</td><td>hit@5 83% → 73%, 664 ms per query</td></tr>
+  <tr><td>Best-sentence re-rank of leaders</td><td>81% at weight 1.0, 79% at 2.0</td></tr>
+  <tr><td>Section-overview (hub) bonus</td><td>83%, unchanged</td></tr>
+  <tr><td>IDF raised to a power</td><td>flat 83% at 1.5, 2.0, 3.0</td></tr>
+  <tr><td>Extra domain synonyms (carry, repeat, miss, clubs)</td><td>no change</td></tr>
+  <tr><td>Larger dense pool in the old BM25-only design</td><td>no gain</td></tr>
+  <tr><td>Reciprocal-rank fusion</td><td>hit@5 83% → 72%, hit@1 58% → 44%</td></tr>
+  <tr><td>Enumeration bonus</td><td>83% at 0.5, 81% at 1.0</td></tr>
+  <tr><td>Ordering prompt passages by best sentence</td><td>23/26 both ways, same three failures</td></tr>
+  <tr><td>Dense alone / blends (RAG-EVAL-002)</td><td>dense 63%, hybrid 69%, hybrid3 74% vs coverage 84%</td></tr>
+  <tr><td>Recency ranking (DATA-003)</td><td>no trustworthy publication date</td></tr>
+  <tr><td>OCR for grade tables</td><td>tables already extracted cleanly; no OCR needed</td></tr>
+  <tr><td>Wider identifier bonus variants</td><td>84%, no gain, broke other questions</td></tr>
+</table>
+<p>Embedders screened: bge-small 77%, arctic-embed-xs 76%; larger models could not be fetched on that machine (Windows symlink privilege). <span class="mono">bge-small-en-v1.5</span> stays. In 6 of 12 reachable misses the winning chunk covers more of the question than the answer chunk (e.g. "In which area of Hyderabad is the campus?" — the answer is a place name the question cannot contain), so no term reweighting can fix them.</p>
+
+<!-- ============================== 10 RBAC ============================== -->
+<h1>10. Role-based access</h1>
+<p>The plan (Phases 10 and 11) asks for authentication, RBAC and role-aware retrieval. What exists today:</p>
+<table>
+  <tr><th>Part</th><th>Status</th><th>Detail</th></tr>
+  <tr><td>Login</td><td><b>Simulated</b></td><td>No sign-in and no <span class="mono">/api/auth</span>. The role (student / faculty) is chosen in the sidebar (<span class="mono">app/static/app.js</span>), stored in the browser's localStorage and sent with every question. The server accepts only <span class="mono">student</span> or <span class="mono">faculty</span>; anything else becomes <span class="mono">student</span>. Nothing about the user is stored.</td></tr>
+  <tr><td>Visibility filter</td><td><b>Real code</b></td><td><span class="mono">ROLE_VISIBILITY</span> maps each role to the visibility labels it may read; <span class="mono">_allowed()</span> also checks each chunk's <span class="mono">audience</span>. Today student, faculty and guest all map to <span class="mono">{PUBLIC}</span>, because Phase 1 is public data only, so every role sees the same data. The mechanism is in place for login-only data later.</td></tr>
+  <tr><td>Filter position</td><td>Real</td><td>After scoring, while the ranked list is built, before the top-k cut. An unauthorised chunk never reaches the prompt. (The module docstring says "before ranking", which is imprecise.)</td></tr>
+  <tr><td>Role boosts</td><td>Real</td><td>Student: academic regulations and examinations ×1.15; syllabus and fees/scholarships ×1.10; clubs/events and facilities ×1.05. Faculty: departments and research ×1.15; governance/grievance and academic regulations ×1.10; placements ×1.05.</td></tr>
+  <tr><td>Role note in prompt</td><td>Real</td><td><span class="mono">ROLE_NOTE</span>: one line telling the model who is asking. The student note no longer uses the cue that triggered the hedge.</td></tr>
+  <tr><td>Role tone in weights</td><td>Real</td><td>Role-differentiation training rows (section 7.4). Tone only, never access.</td></tr>
+  <tr><td>Suggested questions</td><td>Real</td><td>Different starter questions per role in the UI.</td></tr>
+</table>
+<div class="note">The model is never the security boundary: access is decided by code before the prompt is built.</div>
+
+<!-- ============================== 11 APP / UI ============================== -->
+<h1>11. Application and user interface (Phase 13)</h1>
+<ul>
+  <li><b>Server</b> (<span class="mono">app/server.py</span>, Flask): endpoints <span class="mono">/api/ask</span>, <span class="mono">/api/ask/stream</span>, <span class="mono">/api/status</span>, <span class="mono">/api/refresh</span>. It starts the refresh worker at boot and builds a BM25 index if none exists.</li>
+  <li><b>Chat UI</b> (commit 9bc38d0, 2026-10-24) on the existing backend: role and retrieval mode (default fusion) in the sidebar, remembered in localStorage; chats in memory only (no history, search or rename); fees/exams/timetable shortcuts removed.</li>
+  <li>Answers stream token by token; [n] markers highlight the matching source card; sources split into "used" and "also retrieved, not used"; refusals styled as such; extra sentences folded under "More from the sources (N)"; the duplicate Sources text line hidden.</li>
+  <li>The refresh button shows a short phase label; light/dark theme, keyboard shortcuts and a mobile drawer.</li>
+</ul>
+
+<!-- ============================== 12 EVALUATION ============================== -->
+<h1>12. Evaluation: every measured number, honestly read</h1>
+<table>
+  <tr><th>Instrument</th><th>Items</th><th>What it measures</th><th>Main numbers</th><th>Caveat</th></tr>
+  <tr><td>Fine-tune test split</td><td>147 (87 + 60)</td><td>Grounded answering behaviour</td><td>F1 0.7567 tuned Llama; abstain 1.000</td><td>Templated, auto-derived</td></tr>
+  <tr><td>KLD vs BF16</td><td>~16,384 tokens</td><td>Quantization damage</td><td>Q6_K-imat 0.009661</td><td>Ranks builds of one model</td></tr>
+  <tr><td>RAG-SIM-001</td><td>90</td><td>Retrieval on keyword queries</td><td>Coverage R@5 0.944, MRR 0.836</td><td>12 words copied verbatim; mostly syllabus tables</td></tr>
+  <tr><td>Student retrieval set</td><td>62</td><td>hit@5 (no LLM)</td><td>84% → 90% (coverage)</td><td>Used for tuning (dev figure)</td></tr>
+  <tr><td>Depth curve</td><td>98 (62 + 36)</td><td>hit@k, fusion</td><td>@5 83%, @10 88-89%, @50 95%</td><td>Includes tuned questions</td></tr>
+  <tr><td>Hit in prompt</td><td>98</td><td>Answer reaches the 5-passage prompt</td><td>83% (no cap)</td><td>-</td></tr>
+  <tr><td>End-to-end, 26</td><td>26 (22 answerable, 4 not)</td><td>Correct final answer</td><td>81% → 92% → 88% (fusion, 23/26)</td><td>Each question is 3.8%; tuned on</td></tr>
+  <tr><td>End-to-end, 98</td><td>98</td><td>Correct final answer</td><td>57% strict; ~64% graded (up to 68%)</td><td>Gold patterns written for chunks</td></tr>
+  <tr><td>v2 questions</td><td>36</td><td>Never-tuned answers</td><td>39% strict</td><td>Small</td></tr>
+</table>
+<p><b>Where the 98-question failures come from</b> (31 genuinely wrong): 17 retrieval misses (the answer never reached the prompt), 8 extraction failures (the right table was in the prompt and the model took the wrong field), 8 abstentions where the clause ranked 6th to 36th. The model converts about 77% of its retrieval hits into correct answers. The bottleneck is no longer only retrieval.</p>
+<p>Scripts behind these numbers are committed under <span class="mono">evaluation/</span> (answer_accuracy, eval_student_retrieval, depth_curve, hit_at_prompt, why_miss, diagnose_misses, rank_dump, screen_embedders, prompt_probe, paraphrase_probe, corpus audit, student_questions_v2), with run records in <span class="mono">experiments/*.jsonl</span>.</p>
+
+<!-- ============================== 13 DOCS ============================== -->
+<h1>13. Documentation, report and diagrams</h1>
+<table>
+  <tr><th>Document</th><th>Content</th></tr>
+  <tr><td><span class="mono">DECISIONS.md</span></td><td>The decision log: FOUND-001..004, INGEST-001..008, RAG-CACHE-001, FT-001..005, SLM-001, QUANT-001, RAG-SIM-001, CORPUS-001, RAG-IDX-001, RAG-SCOPE-001, APP-001/002/004, RAG-EVAL-002..005, DATA-003, FOCUS-001, FT-V2-001</td></tr>
+  <tr><td><span class="mono">docs/MASTER_PLAN.md</span> + .docx</td><td>The 15-phase plan and gates</td></tr>
+  <tr><td><span class="mono">HANDOFF.md</span></td><td>Machine-move guide: what transfers, exact rebuild order and commands, expected scores, traps; opens with the 21 December 2026 state and the steps for training the v2 Llama model on another machine</td></tr>
+  <tr><td><span class="mono">README.md</span></td><td>Per-phase status (updated 21 December 2026), the v2 plan and its commands, and index</td></tr>
+  <tr><td><span class="mono">docs/finetuning.md</span></td><td>Where models are, recipes, dataset hashes, results and traps</td></tr>
+  <tr><td><span class="mono">docs/hardware_profile.md</span>, <span class="mono">phase1_site_recon.md</span>, <span class="mono">similarity_design.md</span></td><td>Hardware, recon findings, the coverage/similarity design</td></tr>
+  <tr><td><span class="mono">data_catalog/classification.md</span></td><td>Fine-tune vs RAG per category</td></tr>
+  <tr><td><span class="mono">docs/VJLM_Project_Report.html/.pdf</span></td><td>Project report (24 October 2026, with a 21 December 2026 update section)</td></tr>
+  <tr><td><span class="mono">docs/VJLM_Complete_Project_Record.html/.pdf</span></td><td>This record; the HTML is its source</td></tr>
+  <tr><td><span class="mono">training/v2/README.md</span>, <span class="mono">evaluation/README.md</span>, <span class="mono">models/*/README.md</span></td><td>v2 dataset card; what the evaluation sets and gates are; model cards with their current status</td></tr>
+  <tr><td><span class="mono">docs/VJLM_Architecture.html/.pdf</span>, <span class="mono">VJLM_Diagrams_JPG.zip</span>, draw.io sources in <span class="mono">docs/_incoming_files/</span></td><td>Architecture document and 14 diagrams (serving, ingestion, fine-tuning, quantization, RAG), in colour and black-and-white versions with draw.io sources; "citation" renamed "source" throughout. One class-name collision (<span class="mono">Source</span> on two pages) was flagged; renaming one to <span class="mono">AnswerSource</span> was proposed but not applied.</td></tr>
+</table>
+
+<!-- ============================== 14 SINCE OCTOBER ============================== -->
+<h1>14. Changes since 24 October 2026</h1>
+<p>All committed and pushed on 21 December 2026; nothing in the tree is left uncommitted.</p>
+<table>
+  <tr><th>Change</th><th>What</th><th>Why</th></tr>
+  <tr><td><span class="mono">rag/focus.py</span> (FOCUS-001)</td><td>Headings are kept when they match the question's words; all-caps labels ending in ":" ("COURSE OBJECTIVES:") stay attached to the block they introduce.</td><td>A syllabus page names its course only in a heading ("(22PC2AM402) DEVOPS LABORATORY"); dropping all headings made the DevOps Lab page score zero.</td></tr>
+  <tr><td><span class="mono">preprocessing/ocr.py</span> (FOCUS-001)</td><td><span class="mono">fix_semester_columns()</span> restores a semester numeral OCR dropped, from the stated year; applied when reading the cache.</td><td>2 of 10 current calendars read "II-SEMESTER" for "III - SEMESTER".</td></tr>
+  <tr><td><span class="mono">rag/synonyms.py</span> (FOCUS-001)</td><td>Ordinal and Roman forms (IIIrd/3rd → iii, etc.).</td><td>"IIIrd" became a token found nowhere in the corpus.</td></tr>
+  <tr><td><span class="mono">rag/answer.py</span>, <span class="mono">app/server.py</span> (APP-004)</td><td>Model-written citations verified, not doubled; no-claim sentences not flagged; abbreviation-safe sentence splitting; the question passed to attribution.</td><td>The v2 Llama model will cite [n] itself.</td></tr>
+  <tr><td><span class="mono">training/v2/</span>, <span class="mono">training/data_v2/</span> (FT-V2-001)</td><td>The v2 dataset, its validator, assembler and card; <span class="mono">VJLM_TRAIN_DATA</span> in <span class="mono">train_local.py</span>.</td><td>Section 7.11.</td></tr>
+  <tr><td>Docs</td><td>README, HANDOFF, decision log (FOCUS-001, APP-004, FT-V2-001, a correction to RAG-EVAL-004's synonym weight: the served weights are 1.0 / 1.0 / 1.5), model cards, finetuning.md, hardware profile, evaluation README, this record and the project report.</td><td>So the repository alone is enough to train the v2 model on another machine.</td></tr>
+</table>
+
+<!-- ============================== 15 STATUS ============================== -->
+<h1>15. Phase status, open problems, next steps</h1>
+<h2>15.1 Status against the 15 phases</h2>
+<table>
+  <tr><th>#</th><th>Phase</th><th>Status</th></tr>
+  <tr><td>0</td><td>Foundation</td><td>Done</td></tr>
+  <tr><td>1</td><td>Scope and recon</td><td>Done (site recon); question taxonomy feeds the evaluation sets</td></tr>
+  <tr><td>2</td><td>Fine-tune vs RAG classification</td><td>Done</td></tr>
+  <tr><td>3</td><td>Dynamic acquisition</td><td>Done and running automatically</td></tr>
+  <tr><td>4</td><td>Preprocessing</td><td>Done (structure-aware chunker not yet applied to the whole corpus)</td></tr>
+  <tr><td>5</td><td>Human benchmark</td><td><b>Not done</b>: <span class="mono">questions.jsonl</span> empty. The main blocker.</td></tr>
+  <tr><td>6</td><td>RAG baseline</td><td>Done, then extended to fusion</td></tr>
+  <tr><td>7-8</td><td>Model selection and fine-tuning</td><td>v1 done on templated evaluation; Llama-3.2-3B serves. <b>v2 dataset ready; Llama-3.2-3B to be fine-tuned again</b> on a separate CUDA machine</td></tr>
+  <tr><td>9</td><td>Quantization and runtime</td><td>v1 done for both models; the v2 Llama model must be quantized again (Q6_K + new imatrix)</td></tr>
+  <tr><td>10</td><td>Authentication and RBAC</td><td>RBAC code in place; no login (role simulated)</td></tr>
+  <tr><td>11</td><td>Role-aware retrieval</td><td>Done (filter, boosts, role note)</td></tr>
+  <tr><td>12</td><td>Prompt and response policy</td><td>Done (code-computed citations, rescue, redaction)</td></tr>
+  <tr><td>13</td><td>UI and integration</td><td>Done</td></tr>
+  <tr><td>14</td><td>Final evaluation, ablation, security testing</td><td>Partly (many ablations); no security testing yet</td></tr>
+  <tr><td>15</td><td>Maintenance and monitoring</td><td>Automatic refresh done; regression monitoring not built</td></tr>
+</table>
+
+<h2>15.2 Open problems</h2>
+<ul>
+  <li><b>No human benchmark</b> (Phase 5): every number is on templated or corpus-derived questions.</li>
+  <li><b>Real accuracy is about 64%</b> on the broad set, short of the 95% goal; the 88% is a tuned figure.</li>
+  <li>The model behaves as a first-sentence extractor because it was trained on one-passage contexts (APP-002). The fix is under way: the v2 dataset (multi-passage serving prompts, multi-sentence cited answers, no hedge) is built, and Llama-3.2-3B is to be fine-tuned on it on a separate CUDA machine.</li>
+  <li>Retrieval misses that remain are mostly ordering (the winning chunk covers more of the question) and chunking (e.g. the whole <span class="mono">/about</span> page as one chunk).</li>
+  <li>Open retrieval failures noted recently: the articulation-matrix question and II-year R25 exam dates.</li>
+  <li>Abstention threshold θ, the "near" synonym tier and the negative regulation term are designed (RAG-SIM-001) but not built.</li>
+  <li>Phone redaction misses numbers written with a space ("98480 12345").</li>
+  <li>WordNet corpus is not installed in the current shell (installing it needs permission).</li>
+  <li><span class="mono">sync_state.json</span> race; <span class="mono">render.py</span> end-only state; OCR text has no per-line confidence floor yet.</li>
+  <li>Hindi/Telugu unsupported; Llama licence matters if VJLM is ever distributed.</li>
+</ul>
+
+<h2>15.3 Next steps that the evidence points to</h2>
+<ol>
+  <li>Write the Phase 5 human benchmark with answer-shaped gold, grounded in verified corpus content.</li>
+  <li><b>Fine-tune Llama-3.2-3B on the v2 dataset</b> on a CUDA machine (review rows; <span class="mono">--max-length 3072</span>; HANDOFF §0 environment), merge, quantize again to Q6_K with a new imatrix, pass the gates, and serve it. Mistral-7B is not retrained.</li>
+  <li>Run a full re-extract and re-index so the structure-aware chunker applies everywhere.</li>
+  <li>Before training, run <span class="mono">training/check_template.py</span> on the new machine to confirm the chat template matches serving.</li>
+  <li>Build the abstention threshold from coverage and cosine, fitted on the labelled unanswerable questions.</li>
+  <li>Add real authentication before any login-only data is ingested.</li>
+</ol>
+
+<!-- ============================== APPENDIX A ============================== -->
+<h1>Appendix A. Equations with VJLM's own values</h1>
+
+<h3>A.1 BM25 (keyword ranking, <span class="mono">rag/index.py</span>)</h3>
+<div class="eq">BM25(q,d) = Σ<sub>t∈q</sub> w<sub>t</sub> · idf(t) · f(t,d)·(k<sub>1</sub>+1) / ( f(t,d) + k<sub>1</sub>·(1 − b + b·|d|/avgdl) )<br>
+idf(t) = ln( 1 + (N − n<sub>t</sub> + 0.5) / (n<sub>t</sub> + 0.5) )
+<span class="w">k<sub>1</sub> = 1.5, b = 0.75, N ≈ 104,981 chunks, w<sub>t</sub> = 1.0 for typed terms. With these values the term-frequency factor saturates at k<sub>1</sub>+1 = 2.5: a word repeated 50 times scores at most 2.5× a single occurrence (before length normalisation).</span></div>
+
+<h3>A.2 Coverage (the supervisor's ladder, <span class="mono">rag/coverage.py</span>)</h3>
+<div class="eq">Cov(q,d) = Σ<sub>t</sub> idf(t)·tier(t,d) / Σ<sub>t</sub> idf(t), with tier = 1.0 (word present, including inflections), 0.5 (a synonym present), 0 (neither)
+<span class="w">Example from the log: in this corpus idf(attendance) = 5.25, idf(sit) = 7.49, idf(exams) = 6.69, idf(commencement) = 5.91, idf(naac) = 4.25. Unseen query terms take the maximum observed IDF, so they only enlarge the denominator.</span></div>
+
+<h3>A.3 Fusion score</h3>
+<div class="eq">R(q,d) = 1.0·K + 1.0·W + 1.5·S + 0.2·B, then × scope priors (e.g. ×1.6 regulation match, ×0.35 mismatch, ×1.5 branch match) and + bonuses (0.30 heading, 0.6 identifier, 0.6 URL, 0.6 glossary)
+<span class="w">S = (cos − min cos) / (max cos − min cos) over the candidate pool (≤ 300 + 120 per family from BM25 ∪ 1,200 from cosine). bge-small vectors are 384-dimensional and unit-normalised, so cos = dot product.</span></div>
+
+<h3>A.4 Prompt budget</h3>
+<div class="eq">chars per passage = max(220, PROMPT_CHARS / topk) = max(220, 5000 / 5) = 1,000</div>
+
+<h3>A.5 LoRA update and merge</h3>
+<div class="eq">h = W·x + (α/r)·B·A·x &nbsp;&nbsp;→ merged: W′ = W + (α/r)·B·A
+<span class="w">r = 16, α = 32, α/r = 2.0. For a Llama-3B q_proj (3,072 × 3,072): A is 16 × 3,072 and B is 3,072 × 16, so 98,304 trainable values instead of 9,437,184 (1.04%). Per layer across q, k, v, o, gate, up, down: 868,352; × 28 layers ≈ 24.3 M <span class="gk">[layer shapes: general knowledge]</span>. Mistral-7B: ≈ 41.9 M. Three adapters ≈ 90.6 M × 4 bytes ≈ 362 MB, matching the LFS size.</span></div>
+
+<h3>A.6 Loss masking</h3>
+<div class="eq">L = − (1 / |C|) · Σ<sub>i∈C</sub> log p(y<sub>i</sub> | y<sub>&lt;i</sub>), where C = completion positions only (label ≠ −100)</div>
+
+<h3>A.7 Quantization quality (mean KL divergence)</h3>
+<div class="eq">KLD = (1/T) · Σ<sub>tokens</sub> Σ<sub>v</sub> p<sub>BF16</sub>(v) · ln( p<sub>BF16</sub>(v) / p<sub>quant</sub>(v) ), T ≈ 16,384 token positions, vocabulary 128,256
+<span class="w">Gate: ≤ 0.01. Q8_0 0.001647; Q6_K-imat 0.009661 (pass); Q6_K 0.010682 (fails by 6.8%); Q5_K_M 0.023813; Q4_K_M 0.063531 (38× Q8_0).</span></div>
+
+<h3>A.8 Compression and speed</h3>
+<div class="eq">5.992 GB / 2.462 GB = 2.43× (Llama); 13.5 GB / 4.783 GB = 2.82× (Mistral)<br>
+35 tokens / 14.70 tok/s ≈ 2.4 s; 35 / 8.07 ≈ 4.3 s</div>
+
+<h3>A.9 Citation ceiling</h3>
+<div class="eq">max citation rate = answerable / all = 87 / 147 = 0.5918; tuned Llama 75 / 147 = 0.5102 = 86% of the ceiling</div>
+
+<!-- ============================== APPENDIX B ============================== -->
+<h1>Appendix B. File map</h1>
+<table>
+  <tr><th>Path</th><th>Role</th></tr>
+  <tr><td><span class="mono">configs/ingestion.yaml</span></td><td>Crawl scope, dependency tiers, change detection, anomaly guards, schedule</td></tr>
+  <tr><td><span class="mono">ingestion/refresh.py</span></td><td>Background refresh worker and cycle logic</td></tr>
+  <tr><td><span class="mono">ingestion/crawler/site_version.py</span></td><td>Bundle-hash deploy signal</td></tr>
+  <tr><td><span class="mono">ingestion/crawler/discover.py</span></td><td>Discovery, classification, <span class="mono">ROBOTS_OVERRIDE</span></td></tr>
+  <tr><td><span class="mono">ingestion/crawler/fetch.py</span></td><td>Document fetch, ETag, content hash, magic bytes</td></tr>
+  <tr><td><span class="mono">ingestion/crawler/render.py</span></td><td>Headless Chromium page rendering</td></tr>
+  <tr><td><span class="mono">preprocessing/extract.py</span>, <span class="mono">chunker.py</span>, <span class="mono">ocr.py</span>, <span class="mono">enrich.py</span></td><td>Extraction, structure-aware chunking, OCR, metadata and PII flags</td></tr>
+  <tr><td><span class="mono">rag/index.py</span></td><td>BM25 and dense index, embedding cache</td></tr>
+  <tr><td><span class="mono">rag/retrieve.py</span></td><td>Retriever, fusion, RBAC, prompt builder, system prompt</td></tr>
+  <tr><td><span class="mono">rag/scope.py</span>, <span class="mono">coverage.py</span>, <span class="mono">synonyms.py</span>, <span class="mono">focus.py</span>, <span class="mono">answer.py</span></td><td>Priors and quotas, coverage measure, synonyms, sentence focus, rescue and attribution</td></tr>
+  <tr><td><span class="mono">app/server.py</span>, <span class="mono">app/static/app.js</span></td><td>Flask API and chat UI</td></tr>
+  <tr><td><span class="mono">training/build_dataset.py</span>, <span class="mono">check_template.py</span>, <span class="mono">train_local.py</span>, <span class="mono">run_matrix.py</span>, <span class="mono">merge_adapter.py</span></td><td>Dataset, template checks, training, matrix driver, merge</td></tr>
+  <tr><td><span class="mono">quantization/build_gguf.py</span>, <span class="mono">make_imatrix_corpus.py</span>, <span class="mono">eval_quant.py</span>, <span class="mono">run_quant_matrix.py</span>, <span class="mono">verify_backend.py</span></td><td>GGUF builds, imatrix corpus, KLD and behavioural evaluation</td></tr>
+  <tr><td><span class="mono">runtime/start_llama.cmd</span></td><td>Starts llama-server</td></tr>
+  <tr><td><span class="mono">evaluation/</span>, <span class="mono">experiments/</span></td><td>Measurement scripts and recorded runs</td></tr>
+  <tr><td><span class="mono">models/</span> (Git LFS)</td><td>The three fine-tuned adapters</td></tr>
+</table>
+
+<!-- ============================== APPENDIX C ============================== -->
+<h1>Appendix C. Glossary</h1>
+<table>
+  <tr><th>Term</th><th>Meaning in this project</th></tr>
+  <tr><td>Chunk / passage</td><td>A piece of a document (target 950 characters) stored in the knowledge base</td></tr>
+  <tr><td>RAG</td><td>Retrieval-augmented generation: find passages, then let the model answer from them</td></tr>
+  <tr><td>BM25</td><td>Classic keyword ranking that rewards rare words appearing in a passage</td></tr>
+  <tr><td>Coverage</td><td>Share of the question's (rarity-weighted) words a passage contains; the supervisor's 1 / 0.5 / 0 ladder</td></tr>
+  <tr><td>Dense / semantic / cosine</td><td>Meaning-based matching using 384-number vectors from bge-small</td></tr>
+  <tr><td>Fusion</td><td>The weighted sum of keyword, synonym and semantic signals</td></tr>
+  <tr><td>hit@k</td><td>Share of questions whose answer passage is in the top k results</td></tr>
+  <tr><td>MRR</td><td>Mean reciprocal rank: 1 if the answer is first, 0.5 if second, and so on</td></tr>
+  <tr><td>LoRA / QLoRA</td><td>Training only two small matrices per weight; QLoRA keeps the frozen base in 4-bit NF4</td></tr>
+  <tr><td>Adapter</td><td>The saved LoRA matrices, the product of fine-tuning</td></tr>
+  <tr><td>GGUF</td><td>llama.cpp's model file format</td></tr>
+  <tr><td>Q8_0 / Q6_K / Q5_K_M / Q4_K_M</td><td>llama.cpp quantization types, roughly 8, 6, 5 and 4 bits per weight</td></tr>
+  <tr><td>imatrix</td><td>Importance matrix: calibration data telling the quantizer which weights matter</td></tr>
+  <tr><td>KLD</td><td>KL divergence: how far the quantized model's next-token probabilities drift from full precision</td></tr>
+  <tr><td>Grounded F1</td><td>Word-overlap score between the model's answer and the reference, on answerable items</td></tr>
+  <tr><td>Abstain recall</td><td>Share of must-refuse questions the model correctly refused</td></tr>
+  <tr><td>RBAC</td><td>Role-based access control</td></tr>
+  <tr><td>SPA</td><td>Single-page app: a site rendered by JavaScript in the browser</td></tr>
+  <tr><td>R18 / R19 / A19 / R22 / R25</td><td>VNRVJIET regulation versions (R25 current, R22 active)</td></tr>
+</table>
+<p class="small" style="margin-top:14pt">End of record. Sources: DECISIONS.md, the 38 commits on main, HANDOFF.md, README.md, docs/, configs/, and the code in the working tree as of 13 November 2026.</p>
+
+</body>
+</html>

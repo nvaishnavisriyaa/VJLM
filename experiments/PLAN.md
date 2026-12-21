@@ -1,5 +1,12 @@
 # VJLM Experiment Plan — what gets compared, and against what
 
+> **Status 2026-12-21.** This is the September 2026 plan. Its comparisons have
+> been run and settled in `DECISIONS.md`: Llama-3.2-3B LoRA serves (`SLM-001`),
+> Q6_K + imatrix (`QUANT-001`), three-signal fusion retrieval over a
+> structure-aware chunker (`RAG-EVAL-004`, not the 1,100-character chunks below).
+> The next experiment is the v2 Llama-3.2-3B fine-tune (`FT-V2-001`); its plan and
+> gates are in `README.md` and `training/v2/README.md`.
+
 No component is selected without beating alternatives on the same benchmark, same hardware. Every run appends raw numbers to `experiments/*.jsonl` and settles a `DECISIONS.md` entry.
 
 ## Why Qwen-1.5B was used first (and why that is not the answer)

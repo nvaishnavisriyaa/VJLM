@@ -1,10 +1,42 @@
 # VJLM — Handoff
 
-> **Update 2026-12-21: the model is being rebuilt; the RAG is not.** The v1 fine-tune's weakness was its
-> dataset. A v2 dataset is ready in `training/data_v2/` (`FT-V2-001`), serving already handles a model
-> that writes its own citations (`APP-004`), and the next steps are fine-tune -> merge -> quantize
-> (Q6_K + new imatrix) -> gate -> serve, listed in the README section "Where things stand".
-> Retrieval, the app and ingestion do not change.
+## Current state — 2026-12-21 (read this before anything below)
+
+Everything under this section was written for the 2026-09-21 machine move and is
+kept as history. Where its numbers differ from this section, this section is
+current.
+
+**What happened since 2026-09-21**
+
+| When | What | Record |
+|---|---|---|
+| Sep 26 – Oct 12 | Similarity design measured; corpus found to lack student-policy content, then fixed: OCR for scanned PDFs, rendered website pages, `docs.vnrvjiet.ac.in` documents | `RAG-SIM-001`, `CORPUS-001`, `INGEST-002..008` |
+| Oct 12 | Retrieval scoped by regulation, programme and source family; first student test 8/19 → fixes | `RAG-SCOPE-001`, `APP-002`, `RAG-EVAL-002` |
+| Oct 18 | Three-signal fusion retrieval (keyword, WordNet synonym, semantic) over a union pool; per-document caps lifted; 98-question end-to-end measurement: hit@5 83% (86% after the 22 October prompt-assembly and synonym-weight fixes), answers 57% strict / ~64% hand-graded | `RAG-EVAL-003..005` |
+| Oct 24 | Structure-aware chunker and shipped corpus (106,876 chunks, 3,410 catalogued sources); new chat UI; `start_llama.cmd` fixed; focus keeps headings that answer the question; OCR semester-numeral repair | `DATA-003`, `FOCUS-001` |
+| Dec 21 | Diagnosis: the **Llama-3.2-3B** v1 fine-tune underperforms because of its dataset. **v2 dataset** built for it (241 questions, written to the serving prompt). Serving now verifies model-written citations instead of doubling them | `FT-V2-001`, `APP-004` |
+
+**What is next: a new Llama-3.2-3B model. The RAG does not change.**
+
+1. Review the v2 rows (`training/data_v2/`, every row `meta.reviewed = false`).
+2. Fine-tune **Llama-3.2-3B-Instruct** with LoRA (arm A settings) on v2 with
+   `--max-length 3072`, under the new name `vjlm-lora-llama-3.2-3b-v2`. Exact
+   command in the README section "Where things stand".
+3. Merge, then quantize again exactly as `QUANT-001`: BF16 GGUF, a new imatrix
+   from the v2 model, Q6_K + imatrix.
+4. Pass the gates in `training/v2/README.md`, then point `runtime/start_llama.cmd`
+   at `vjlm-llama3b-v2-Q6_K-imat.gguf`.
+
+**Mistral-7B is not retrained.** Its v1 adapter and Q5_K_M build stay published as
+the comparison model; the app serves Llama.
+
+**Hardware.** The machine the project runs on now has no NVIDIA GPU, so step 2
+needs a CUDA machine, as v1 did (RTX 2000 Ada, 16 GB). v1's Llama LoRA peaked at
+10.61 GB at `--max-length 1280`; at 3072 the longest batches need more. If VRAM is
+short, QLoRA (arm C) measured identical quality at 4.88 GB (`FT-005`). Merging,
+quantization and serving all run on CPU.
+
+---
 
 **Read this first.** Rewritten **2026-09-21** for a second machine move: off the
 RTX 2000 Ada workstation, which has to be vacated. Phases 8 and 9 are finished
@@ -26,6 +58,129 @@ record why decisions were taken, which is the point of keeping them.
 ---
 
 ## 0. Moving to a new machine — what transfers, and what you rebuild
+
+### Start here (2026-12-21): training the v2 Llama-3.2-3B model on a CUDA machine
+
+The next job is to fine-tune **Llama-3.2-3B-Instruct** again on `training/data_v2`
+(`FT-V2-001`), then merge and quantize it again. The current project machine has
+no NVIDIA GPU, so training happens on another machine. Everything it needs is in
+git; the v1 rebuild instructions further down are reference only.
+
+**Needs:** an NVIDIA GPU with bf16 (Ampere or newer), 16 GB VRAM recommended
+(v1 peaked at 10.61 GB at 1280 tokens; 3072 needs more; `--qlora` is the
+fallback and gave identical v1 quality at 4.88 GB). About 40 GB free disk (base
+model 6.4 GB, merged bf16 6.4 GB, BF16 GGUF 6.4 GB, builds). A Hugging Face
+account that has accepted the Llama-3.2 licence, logged in with
+`huggingface-cli login`. **Accept the licence yourself.**
+
+**1. Clone and set up** (Windows commands; on Linux use `.venv310/bin/python`
+and `export` instead of `set`):
+
+```bash
+git clone https://github.com/nvaishnavisriyaa/VJLM.git && cd VJLM
+git lfs pull
+py -3.10 -m venv .venv310
+.venv310/Scripts/pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
+.venv310/Scripts/pip install -r requirements-train.txt
+```
+
+The pins are load-bearing (see "Rebuilding, in order" below). On the original
+workstation torch was installed system-wide and the venv reused it, which is why
+`requirements-train.txt` does not list it; on a new machine install it as above.
+
+**2. Check before training** (both must pass):
+
+```bash
+set VJLM_TRAIN_DATA=training\data_v2
+.venv310/Scripts/python training/check_template.py --base meta-llama/Llama-3.2-3B-Instruct --max-length 3072
+.venv310/Scripts/python training/v2/validate.py
+```
+
+`check_template.py` was run on 2026-12-21 against v2 with Llama's tokenizer:
+12 passed, 0 failed (one BOS, prompt fully masked, nothing truncated at 3072,
+trained prompt equals served prompt). `validate.py`: 241 of 241 answers pass.
+If a person has reviewed and edited answers in `training/v2/answers/`, rebuild
+the splits with `python training/v2/assemble.py` first.
+
+**3. Train** (same LoRA settings as v1 arm A; the base revision is pinned in the script):
+
+```bash
+set VJLM_TRAIN_DATA=training\data_v2
+.venv310/Scripts/python training/train_local.py --base meta-llama/Llama-3.2-3B-Instruct --max-length 3072 --epochs 3 --eval-steps 10 --save-steps 10 --vram-cap 0.92 --name vjlm-lora-llama-3.2-3b-v2
+```
+
+316 train rows at effective batch 16 is about 60 optimizer steps. `--resume`
+does not work, so a killed run restarts from zero; on Windows run it detached
+(`FT-004`). The adapter lands in `training/adapters/vjlm-lora-llama-3.2-3b-v2/`
+with a `run.json` recording GPU, peak VRAM and time; add that machine to
+`docs/hardware_profile.md`.
+
+**4. First gate, on the GPU** (the v1 147-item test, same harness as v1):
+
+```bash
+.venv310/Scripts/python evaluation/eval_generation.py --base meta-llama/Llama-3.2-3B-Instruct --adapter training/adapters/vjlm-lora-llama-3.2-3b-v2 --arm A --role tuned --label llama-lora-v2
+```
+
+Then the v2 test split (23 serving-shaped prompts), which also writes the
+per-item answers the citation gate reads:
+
+```bash
+.venv310/Scripts/python evaluation/eval_generation.py --base meta-llama/Llama-3.2-3B-Instruct --adapter training/adapters/vjlm-lora-llama-3.2-3b-v2 --arm A --role tuned --label llama-lora-v2-v2test --test training/data_v2/test.jsonl
+.venv310/Scripts/python evaluation/attribution_check.py --answers experiments/artifacts/<run_id>.jsonl test
+```
+
+Pass on the 147 items: abstain_recall 1.000, false_abstain 0, grounded F1 ≥ 0.7567.
+The citation gate must print `23 of these answers from ...` and exit 0 (doubled 0,
+unsupported 0; `training/v2/README.md` gate 3). (F1 rewards
+v1's one-sentence answers, so a small F1 drop with correct abstention is a
+judgement call; record it, don't hide it.) Score the final adapter; v1's
+lowest-loss checkpoint was not its better model (`docs/finetuning.md` §5).
+
+**5. Publish the adapter to git first** — it is the only artifact that cannot be
+rebuilt. Copy the adapter files (not `checkpoint-*`) to
+`models/vjlm-llama3b-v2-lora/`, copy `models/vjlm-llama3b-lora/README.md` and
+update its numbers, then `git add` (LFS tracks `*.safetensors`), commit, push.
+
+**6. Merge and quantize** (on the GPU machine, which has the llama.cpp CUDA build
+for the imatrix; set up llama.cpp as in step 2 of "Rebuilding, in order"):
+
+```bash
+.venv310/Scripts/python training/merge_adapter.py --adapter vjlm-lora-llama-3.2-3b-v2
+.venv310/Scripts/python quantization/build_gguf.py --merged vjlm-lora-llama-3.2-3b-v2-bf16 --name vjlm-llama3b-v2 --only Q8_0
+set VJLM_TRAIN_DATA=training\data_v2
+.venv310/Scripts/python quantization/make_imatrix_corpus.py --model llama --out quantization/builds/imatrix-llama-v2.txt
+runtime\llama\cuda\llama-imatrix.exe -m quantization/builds/gguf/vjlm-llama3b-v2-BF16.gguf -f quantization/builds/imatrix-llama-v2.txt -o quantization/builds/imatrix-llama-v2.gguf -ngl 99 --parse-special
+.venv310/Scripts/python quantization/build_gguf.py --merged vjlm-lora-llama-3.2-3b-v2-bf16 --name vjlm-llama3b-v2 --imatrix quantization/builds/imatrix-llama-v2.gguf --only Q6_K-imat
+```
+
+The imatrix must be new: v1's was computed on v1 weights. Then check KLD of
+`vjlm-llama3b-v2-Q6_K-imat.gguf` against `vjlm-llama3b-v2-BF16.gguf` with
+`quantization/eval_quant.py --capture` then `--compare` (as
+`quantization/run_quant_matrix.py` does for v1); the gate is KLD ≤ 0.01. If
+Q6_K-imat fails, Q8_0 is the fallback.
+
+**7. Bring the GGUF to the serving machine.** It is ~2.5 GB and not in git: copy
+`quantization/builds/gguf/vjlm-llama3b-v2-Q6_K-imat.gguf` into
+`quantization/builds/` there, which is where `runtime/start_llama.cmd` looks (or publish it next to the v1 builds on Hugging
+Face). Then on the serving machine:
+
+```bash
+set VJLM_MODEL=vjlm-llama3b-v2-Q6_K-imat.gguf && runtime\start_llama.cmd
+python -m app.server
+python evaluation/answer_accuracy.py
+```
+
+`answer_accuracy.py` writes `experiments/answer_accuracy.jsonl` (pass a mode
+and an output path to keep v1's file). Serve it only if it is no worse than v1 on the 98 questions end to end (56/98 =
+57% strict / ~64% hand-graded; re-run v1 the same day if the corpus has refreshed), shows no doubled citations, and is no larger or
+slower than v1's 2.46 GB / 14.7 tokens/s on the same machine. Otherwise
+`vjlm-llama3b-Q6_K-imat.gguf` (v1) keeps serving. Record the result in
+`DECISIONS.md` under `FT-V2-001`. Mistral-7B is not retrained.
+
+---
+
+The rest of this section is the 2026-09-21 guide for rebuilding the **v1**
+models. The environment, llama.cpp and base-model steps apply to v2 as well.
 
 ### The one thing that matters
 
@@ -67,7 +222,7 @@ git lfs pull          # 362 MB of adapter weights - without this you get pointer
 **`git lfs pull` is not optional.** Without it `models/*/adapter_model.safetensors`
 are 130-byte pointer files and every load fails with a confusing error.
 
-### Rebuilding, in order
+### Rebuilding, in order (v1 models; the environment steps apply to v2 too)
 
 **1. Environment** (~10 min). Python **3.10** specifically — torch has no
 wheels for 3.14, which is the default `python` on the old box.
@@ -105,7 +260,7 @@ but **pin the revisions** — they are recorded in every result row and in
 Llama-3.2 is **gated** — you need a Hugging Face account with the licence
 accepted. **Accept it yourself; nobody should do that on your behalf.**
 
-**4. Rebuild the deployment models** (~1 h total, needs ~30 GB free disk):
+**4. Rebuild the v1 deployment models** (~1 h total, needs ~30 GB free disk):
 
 Llama first. Its selected build is **`Q6_K-imat`** — plain Q6_K *failed* the
 quality gate (KLD 0.010682 against a 0.01 threshold), so the importance matrix
@@ -174,22 +329,29 @@ wrong model:
 
 ### What is still open
 
+*Updated 2026-12-21:* Phase 5 is now partly done (98 corpus-verified student
+questions run end to end; the human gold set is still empty). RAG is built,
+indexed and serving. The next open item is the v2 Llama-3.2-3B model above. The
+2026-09-21 list follows.
+
 - **Phase 5 is the blocker.** `evaluation/questions.jsonl` and
   `gold_sources.jsonl` are still empty. Every number in this project is
   measured on templated items auto-derived from the corpus, which can rank
   builds against each other but cannot show VJLM answers real student
   questions well. `SLM-001` stays `proposed` and `configs/models.yaml` stays
   null until this exists.
-- **RAG is not runnable as-is.** `fastembed`, `onnxruntime`, `pypdf` and
-  `playwright` are not installed and `rag/index/` is empty. The committed
-  chunks make BM25 rebuildable in seconds; dense retrieval needs the install
-  plus a ~10 min index build.
+- ~~**RAG is not runnable as-is.**~~ *Resolved:* RAG has run since October
+  on the current machine. On a fresh clone: `pip install -r requirements.txt`,
+  `python preprocessing/restore_corpus.py`, `python rag/index.py` (the dense
+  index is not in git).
 - **Mistral's evidence is thinner than Llama's.** Phase 9 was time-boxed for
   this handover: Llama has a behavioural row for all seven builds, Mistral has
   one, on its winner. Its rejected builds have KLD only.
 - **A preprocessing bug worth fixing.** Some PDF-extracted context passages
   have every character space-separated (`n u a r y — M a r c h`). Training
-  worked regardless, but cleaning it would likely raise quality.
+  worked regardless, but cleaning it would likely raise quality. *(2026-12-21:
+  the v2 dataset dropped the one question, s050, whose only passage was like
+  this.)*
 
 ---
 
@@ -209,7 +371,11 @@ The project's central claim is **evidence-based engineering**: no component is c
 
 ---
 
-## 2. Current status — honest
+## 2. Status as of 2026-09-21 — superseded
+
+> Current numbers are in "Current state — 2026-12-21" at the top and in the
+> README's "Status by phase". This table is kept for the record.
+
 
 | Layer (per the architecture diagram) | Status | Evidence |
 |---|---|---|

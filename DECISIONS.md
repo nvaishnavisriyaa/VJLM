@@ -1357,7 +1357,13 @@ causes, so the 90% is a development figure; the e2e set is separate.
 
 The hybrid is now the three weighted signals the design calls for, not two:
 `FUSION = (keyword, WordNet synonym, semantic) = (1.0, 0.5, 1.5)`, all non-zero,
-in `rag/retrieve.py` under `mode="fusion"`. `scope.cover_parts()` is what made
+in `rag/retrieve.py` under `mode="fusion"`.
+
+> **Correction (recorded 2026-12-21).** The weights that serve are
+> `(1.0, 1.0, 1.5)`, not `(1.0, 0.5, 1.5)`: a later sweep on the 98 questions
+> found synonym weight 1.0 beat 0.5 by 2 points, all on the never-tuned split,
+> and the default in `rag/retrieve.py` was changed to match (see the comment
+> above `FUSION` there). The 0.5 tier still exists inside the synonym share. `scope.cover_parts()` is what made
 this possible: coverage used to return one number for "term or synonym", so
 keyword and synonym evidence could not carry different weights. It now returns
 the two shares of the query's IDF mass separately.
@@ -1592,16 +1598,18 @@ system actually serves. A recall curve and a prompt are different questions, and
 six cap measurements agreed with each other only because none of them exercised
 the cap.
 
-## FT-V2-001: v2 fine-tuning answers written by Claude, at the owner's choice
+## FT-V2-001: v2 fine-tuning data for Llama-3.2-3B, answers written by Claude at the owner's choice
 
 - **Status:** decided by the project owner, 2026-12-21. Exception to Tier 1 of the API-free constraint above, for this one dataset only.
-- **Context:** the v1 fine-tune underperformed because of its data, not its algorithm: 1,493 rows whose answers mostly copied the first sentence of passage [1], with no partial answers, almost no faculty-style answers and no training on when to refuse. The owner asked for a top-quality replacement and, offered the choice of who writes the answers, chose "Claude writes, I review".
+- **Scope:** the model the app serves, **Llama-3.2-3B-Instruct** (LoRA, v1 arm A settings), is fine-tuned again on this data and quantized again (Q6_K + a new imatrix, as `QUANT-001`). **Mistral-7B is not retrained**; its v1 adapter and Q5_K_M build stay as the comparison model. Retrieval, the app and ingestion do not change. Training runs on a separate CUDA machine; the current project machine is CPU-only.
+- **Context:** the v1 Llama-3.2-3B fine-tune underperformed because of its data, not its algorithm: 1,493 rows whose answers mostly copied the first sentence of passage [1], with no partial answers, almost no faculty-style answers and no training on when to refuse. The owner asked for a top-quality replacement and, offered the choice of who writes the answers, chose "Claude writes, I review".
 - **Decision:** the 241 answers in `training/v2/answers/` were written by Claude (claude-opus-5-5) against the exact prompts serving builds (`rag/retrieve.py` system prompt, role note, five fusion passages, 5,000-character budget). Every row carries `meta.author = "claude-opus-5-5"` and `meta.reviewed = false`. Tier 1 is unchanged for everything else: nothing at runtime or in the ingestion pipeline calls a hosted LLM, and the dataset is a fixed file, not a service dependency.
 - **Why this is defensible where the Tier 1 concern applies:** the concern was a model whose behaviour derives from a service VJLM cannot reproduce or defend. Here every answer is mechanically checked against its own prompt by `training/v2/validate.py`, which needs no network: each sentence must cite an existing passage and reach a lexical support of 0.55 with it; every number must appear in the prompt; abstentions use the exact serving phrase and carry no citations. So each fact can be traced to a VNRVJIET document, whoever typed the sentence. The remaining dependency is on style, and the owner reviews that.
 - **Conditions:**
   1. No row is used for a release model until the owner has reviewed it and `meta.reviewed` is set to true.
   2. The release must pass the gates in `training/v2/README.md`: no worse on the v1 test split (abstain_recall 1.000, false_abstain 0, F1 at least 0.7567), on the 98 student questions end to end, and on attribution, with the same Q6_K quantization and latency.
   3. The exception does not extend to later datasets. A v3 needs its own decision.
+  4. If the v2 Llama model fails any gate, the v1 Llama build keeps serving.
 - **Dropped:** s050, whose only relevant passage was OCR text with the spaces between words lost; no answer could be grounded in it.
 
 ## FOCUS-001: headings that answer the question are kept; two text repairs (2026-10-24)

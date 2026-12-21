@@ -38,6 +38,12 @@ Stable facts may live in both fine-tuning and RAG. Frequently changing facts mus
 
 ## Where each workload runs
 
+**Updated 2026-12-21.** The project now runs on a CPU-only machine. Ingestion,
+retrieval, serving, merging and quantization all run here; **fine-tuning the v2
+Llama-3.2-3B model runs on a separate CUDA machine**, and its adapter comes back
+through Git LFS. The table below is the 2026-09 arrangement, when one GPU
+workstation did everything.
+
 **Corrected 2026-09-18 — Colab has left the loop.** This section previously
 sent fine-tuning to Google Colab because the target machine had no CUDA GPU
 (`FOUND-003`). It now has one, so that condition no longer holds and every
@@ -46,7 +52,7 @@ workload is local.
 | Workload | Where | Why |
 |---|---|---|
 | Ingestion, preprocessing, embedding, indexing | Local CPU | No GPU needed; data stays on-premise. |
-| Fine-tuning (LoRA / QLoRA) | **Local GPU** — RTX 2000 Ada, 16 GB | SM 8.9, native bf16. `training/train_local.py` detects precision rather than assuming it. |
+| Fine-tuning (LoRA / QLoRA) | **GPU** — v1 on an RTX 2000 Ada, 16 GB; v2 on a separate CUDA machine | SM 8.9, native bf16. `training/train_local.py` detects precision rather than assuming it. |
 | Quantization (GGUF conversion) | Local | 31.5 GB RAM holds a 7B fp16 merge comfortably. |
 | Inference / serving | Local CPU only | Hard requirement. |
 
@@ -81,14 +87,17 @@ Three gates that are easy to violate:
 2. **No fine-tuning until baseline RAG retrieves correctly.** Most factual errors are retrieval errors; tuning the generator will not fix them.
 3. **Base-model scores are recorded before training**, or fine-tuning gains cannot be measured.
 
-## Where things stand (2026-12-21): the model is rebuilt next, the RAG is not
+## Where things stand (2026-12-21): Llama-3.2-3B is fine-tuned again next, the RAG is not
 
 **The retrieval side is finished and stays as it is.** Three-signal fusion
 retrieval, query-term recovery, sentence-level focus, citations written by code,
 the chat UI and the dynamic ingestion pipeline are all unchanged by what comes
-next. Only the generator model is being replaced.
+next. Only the generator is being replaced: the **Llama-3.2-3B** model that
+serves answers (`VJLM-Llama-3B`) is fine-tuned again on a new dataset and
+quantized again. **Mistral-7B is not retrained**; its v1 adapter and Q5_K_M build
+stay published as the Phase 8/9 comparison model, and it is not what the app serves.
 
-**Why the model is being redone.** The v1 fine-tune scores well on its own test
+**Why the Llama model is being redone.** The v1 Llama-3.2-3B LoRA fine-tune scores well on its own test
 split (grounded F1 0.7567) but answers poorly in the app, and the cause is the
 v1 dataset, not the training method: 1,493 rows whose targets mostly copy the
 first sentence of passage [1] of a one-passage context. In the app the model
@@ -109,7 +118,7 @@ dataset card [`training/v2/README.md`](training/v2/README.md), decision
 | Checks | every row passes [`training/v2/validate.py`](training/v2/validate.py): each sentence cites a passage that supports it, every number is in the prompt, no names the prompt does not contain, refusals use the serving phrase |
 | Provenance | answers written by Claude at the owner's choice (`FT-V2-001`); every row `meta.reviewed = false` until the owner has reviewed it |
 
-**Serving is already ready for it.** `rag/answer.attribute()` now keeps a
+**Serving is already ready for the v2 Llama model.** `rag/answer.attribute()` now keeps a
 citation the model writes when that passage supports the sentence and replaces
 it otherwise, so a v2 answer is never cited twice (`APP-004`).
 [`evaluation/attribution_check.py`](evaluation/attribution_check.py) on the
@@ -117,9 +126,10 @@ gold answers: 0 doubled citations, 0 unsupported sentences (the old code gave
 18 and 189). v1 answers are unaffected apart from no longer splitting at
 "Dr." or "Rs.".
 
-### Next: fine-tune again, then quantize again
+### Next: fine-tune Llama-3.2-3B again, then quantize it again
 
-Same base, same LoRA method and pipeline as Phase 8/9 - only the data changes.
+Same base (`meta-llama/Llama-3.2-3B-Instruct`), same LoRA method (arm A,
+r=16, bf16) and the same Phase 8/9 pipeline - only the data changes.
 
 1. **Review** the v2 rows and set `meta.reviewed` to true (`FT-V2-001` condition 1).
 2. **Fine-tune** Llama-3.2-3B with LoRA on v2. `--max-length 3072` is required:
@@ -127,42 +137,59 @@ Same base, same LoRA method and pipeline as Phase 8/9 - only the data changes.
    `--name` so the v1 adapter is kept for comparison.
    ```
    set VJLM_TRAIN_DATA=training\data_v2
-   python training/train_local.py --base meta-llama/Llama-3.2-3B-Instruct --max-length 3072 --epochs 3 --eval-steps 10 --save-steps 10 --name vjlm-lora-llama-3.2-3b-v2
+   python training/train_local.py --base meta-llama/Llama-3.2-3B-Instruct --max-length 3072 --epochs 3 --eval-steps 10 --save-steps 10 --vram-cap 0.92 --name vjlm-lora-llama-3.2-3b-v2
    ```
-   v1 over-fitted after its first third, so keep the checkpoint with the lowest
-   validation loss, not just the last one.
-3. **Merge** the adapter into BF16: `python training/merge_adapter.py --adapter vjlm-lora-llama-3.2-3b-v2`.
-4. **Quantize again** exactly as `QUANT-001` did: BF16 GGUF, a new imatrix from
-   the v2 model (`quantization/make_imatrix_corpus.py`, then `llama-imatrix
-   --parse-special`), then `quantization/build_gguf.py --merged <v2 merged dir>
-   --name vjlm-llama3b-v2 --imatrix <v2 imatrix>`. Ship Q6_K + imatrix as
-   before, and check KLD against the v2 BF16 GGUF with `quantization/eval_quant.py`.
-   The imatrix must be rebuilt: it records which weights the *model* activates,
-   and the weights are new.
-5. **Gate** before replacing anything (all in `training/v2/README.md`): no worse
-   on the v1 test split (abstain_recall 1.000, false_abstain 0, F1 >= 0.7567),
-   on the 98 student questions end to end, on `evaluation/attribution_check.py`
+   Run it on the **separate CUDA machine** (this one has no NVIDIA GPU): clone,
+   `git lfs pull`, set up the environment exactly as HANDOFF §0 says, and
+   accept the Llama-3.2 licence on Hugging Face. Checked here with Llama's
+   tokenizer: 316 train / 24 val rows, none truncated at 3072, longest 2,643
+   tokens; at 2048 the trainer refuses to start. Add `--vram-cap 0.92` so an
+   out-of-memory shows as an error instead of a silent slowdown; if 16 GB is not
+   enough at 3072, `--qlora` (arm C) gave identical quality at less than half
+   the VRAM in v1. `--resume` does not work with the pinned versions, so a killed
+   run restarts from scratch.
+   Checkpoints are saved every 10 steps. Score the final adapter first, as v1
+   did: in v1 the lowest-validation-loss checkpoint scored *lower* grounded F1
+   than the final one (`docs/finetuning.md` §5), so validation loss alone does
+   not pick the model; the gates in step 5 do.
+   Then copy the final adapter files (not the checkpoints) from
+   `training/adapters/vjlm-lora-llama-3.2-3b-v2/` to `models/vjlm-llama3b-v2-lora/`
+   and push them (Git LFS) before anything else: the adapter is the one artifact
+   that cannot be rebuilt.
+3. **Merge** the adapter into BF16 (`training/merge_adapter.py`).
+4. **Quantize the v2 Llama model again** exactly as `QUANT-001` did for v1: BF16
+   GGUF, a **new** imatrix calibrated on v2 dialogs (the old one recorded which
+   weights the v1 model activates), Q6_K + imatrix, KLD ≤ 0.01 against the v2
+   BF16 GGUF. Q8_0 is the fallback.
+5. **Gate** before replacing anything (`training/v2/README.md`): no worse on
+   the v1 test split (abstain_recall 1.000, false_abstain 0, F1 >= 0.7567), on
+   the 98 student questions end to end, on `evaluation/attribution_check.py`
    for the v2 test split, and on size and latency. If any gate fails, keep v1.
-6. **Serve** by pointing `runtime/start_llama.cmd` at the new file
-   (`set VJLM_MODEL=vjlm-llama3b-v2-Q6_K-imat.gguf`). No RAG or app change.
+6. **Serve**: copy the GGUF into `quantization/builds/` on the serving machine and
+   `set VJLM_MODEL=vjlm-llama3b-v2-Q6_K-imat.gguf` before `runtime/start_llama.cmd`.
+   No RAG or app change.
 
-## Status (phases, as of 2026-09-18)
+**Every command for steps 2-6, in order, for the CUDA machine:
+[`HANDOFF.md`](HANDOFF.md) §0, "Start here".**
 
-Full detail in [`HANDOFF.md`](HANDOFF.md).
+## Status by phase (2026-12-21)
+
+Full detail in [`HANDOFF.md`](HANDOFF.md); every number below is from a recorded
+run named in [`DECISIONS.md`](DECISIONS.md).
 
 | Phase | State |
 |---|---|
-| 0–4 foundation → preprocessing | **Done.** 776/777 sources, 13,051 chunks (12,589 PDF + 462 page-derived) |
-| 3 dynamic ingestion | **Done and automatic.** The pipeline runs when the app starts; no scheduler entry, no human step |
-| 5 benchmark | **Not started.** `evaluation/questions.jsonl` and `gold_sources.jsonl` are still empty. Still the blocking item for *selection* |
-| 6 RAG baseline | **Built, not decided.** BM25 + dense + hybrid all run; `RAG-001` cannot be settled until Phase 5 exists |
-| 7 base SLM selection | **Proposed, not decided.** `SLM-001` has its first measured rows; `configs/models.yaml` stays null until the matrix completes |
-| 8 fine-tuning | **All 5 configurations scored.** LoRA vs QLoRA measured; best-checkpoint rows pending |
-| 9 quantization | **Done.** Llama → Q6_K+imatrix (2.46 GB); Mistral → Q5_K_M (4.78 GB). No measurable quality loss on either — `QUANT-001` |
-| 10–13 auth / retrieval / prompt / UI | Working, with authentication still a role simulation |
-| 14–15 final eval, maintenance | Not started |
+| 0–4 foundation → preprocessing | **Done.** 3,410 catalogued sources; **106,876 chunks** from a structure-aware chunker, with OCR for scanned PDFs (`INGEST-003`) and the client-rendered website pages rendered locally (`INGEST-004`). Document dates recorded (`DATA-003`) |
+| 3 dynamic ingestion | **Done and automatic.** The refresh runs when the app starts; no scheduler entry, no human step |
+| 5 benchmark | **Partly done.** 98 corpus-verified student questions run end to end through the app, plus a 90-question retrieval benchmark. The human-written gold set (`evaluation/questions.jsonl`) is still empty, so the figures below are honest but not final |
+| 6 RAG | **Decided and serving.** Three-signal fusion (keyword 1.0, WordNet/domain synonym 1.0, semantic 1.5; `VJLM_FUSION`) over the union of the BM25 and cosine pools, scoped by regulation, programme and source family (`RAG-SCOPE-001`, `RAG-EVAL-004`). hit@5 = **86% (84/98)** on the 98 questions after the 22 October fixes (83% on 18 October; 72% on the 36 never-tuned ones); answer accuracy **57% strict, ~64% hand-graded** (`RAG-EVAL-005`, measured before those fixes, not re-measured since) |
+| 7 base model | **Llama-3.2-3B serves**; Mistral-7B was measured as the comparison model (`SLM-001`) |
+| 8 fine-tuning | **v1 done** (all 5 configurations scored, below). **v2 dataset ready** for Llama-3.2-3B (`FT-V2-001`); retraining is the next step |
+| 9 quantization | **v1 done**: Llama → Q6_K+imatrix (2.46 GB), Mistral → Q5_K_M (4.78 GB), no measurable quality loss (`QUANT-001`). The v2 Llama model must be quantized again |
+| 10–13 auth / retrieval / prompt / UI | **Working.** Chat UI (no login, no saved history), student/faculty role note in the prompt, citations computed and verified by code (`APP-002`, `APP-004`). Authentication is still a role simulation |
+| 14–15 final eval, maintenance | Final evaluation waits for the v2 Llama model and the human gold set; maintenance is the automatic refresh |
 
-### Phase 8 — fine-tuning results
+### Phase 8 — fine-tuning results (v1, 2026-09)
 
 All five configurations scored on the same 147 held-out items, same seed, same
 decode settings, 147/147 succeeded on every row. Raw rows in
@@ -206,7 +233,7 @@ adapters are the **final** step, because that is what `save_model()` writes.
 Best-checkpoint rows are being scored separately to settle whether one epoch
 beats two.
 
-### The models, end to end
+### The v1 models, end to end (Llama-3B is what the app serves today)
 
 | | VJLM-Llama-3B | VJLM-Mistral-7B |
 |---|---|---|
@@ -232,7 +259,7 @@ set cannot resolve quantization damage. Q4_K_M was built and **rejected**: it is
 the only build that breaks abstention, answering two questions it should refuse.
 Reasoning, the full ladder and the rejected builds are in `QUANT-001`.
 
-**So the next thing that matters is still Phase 5.** Retrieval, the base model
-and quantization all claim to be decided "by measurement", and every benchmark
-that currently exists is auto-derived from the passages themselves — which
-flatters BM25 and cannot judge answer quality at all.
+**What comes next** is the v2 Llama-3.2-3B model (see "Where things stand"
+above); after it, the human-written gold set, which is what every "decided by
+measurement" claim here ultimately needs. The benchmarks that exist today are
+corpus-derived, which flatters retrieval and cannot fully judge answer quality.

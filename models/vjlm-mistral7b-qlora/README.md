@@ -1,5 +1,9 @@
 # vjlm-mistral7b-qlora
 
+> **Status 2026-12-21: comparison model, not retrained.** The app serves the
+> Llama-3.2-3B model. Only Llama is being fine-tuned again on the v2 dataset
+> (`FT-V2-001`); this Mistral adapter stays as published.
+
 VJLM fine-tuned adapter, arm **B** of the Phase 8 matrix. These are the
 **final-step (step 150) weights** - the configuration every published number
 was measured from.

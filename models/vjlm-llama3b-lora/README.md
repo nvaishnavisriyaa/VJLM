@@ -1,5 +1,12 @@
 # vjlm-llama3b-lora
 
+> **Status 2026-12-21: v1, currently served; a v2 is being trained.** This adapter
+> was trained on the v1 dataset (`training/data/`, one passage per prompt), which
+> is why it quotes rather than answers in the app. A v2 Llama-3.2-3B LoRA is to be
+> trained on `training/data_v2/` (`FT-V2-001`) and will be published as
+> `models/vjlm-llama3b-v2-lora/`. This adapter is kept for comparison and as the
+> fallback if v2 fails its gates.
+
 VJLM fine-tuned adapter, arm **A** of the Phase 8 matrix. These are the
 **final-step (step 150) weights** - the configuration every published number
 was measured from.

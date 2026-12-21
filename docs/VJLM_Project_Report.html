@@ -76,8 +76,8 @@
   <div class="meta">
     <p><b>Author</b> &nbsp; Vaishnavi Sriyaa N</p>
     <p><b>Repository</b> &nbsp; github.com/nvaishnavisriyaa/VJLM</p>
-    <p><b>Period covered</b> &nbsp; 16 September 2026 &ndash; 22 October 2026</p>
-    <p><b>Report date</b> &nbsp; 22 October 2026</p>
+    <p><b>Period covered</b> &nbsp; 16 September 2026 &ndash; 22 October 2026, with an update to 21 December 2026 (section 18)</p>
+    <p><b>Report date</b> &nbsp; 22 October 2026; update 21 December 2026</p>
   </div>
 </section>
 
@@ -86,25 +86,26 @@
 <h1>Contents</h1>
 <div class="toc">
   <div><span class="t">1 &nbsp; What this project is, and what it refuses to do</span><span class="n">3</span></div>
-  <div><span class="t">2 &nbsp; Results, up front</span><span class="n">4</span></div>
-  <div><span class="t">3 &nbsp; Timeline at a glance</span><span class="n">6</span></div>
-  <div><span class="t">4 &nbsp; Foundation, reconnaissance and classification &mdash; 16 September</span><span class="n">7</span></div>
-  <div><span class="t">5 &nbsp; The dynamic data pipeline &mdash; 16&ndash;17 September</span><span class="n">9</span></div>
+  <div><span class="t">2 &nbsp; Results, up front</span><span class="n">5</span></div>
+  <div><span class="t">3 &nbsp; Timeline at a glance</span><span class="n">7</span></div>
+  <div><span class="t">4 &nbsp; Foundation, reconnaissance and classification &mdash; 16 September</span><span class="n">8</span></div>
+  <div><span class="t">5 &nbsp; The dynamic data pipeline &mdash; 16&ndash;17 September</span><span class="n">10</span></div>
   <div><span class="t">6 &nbsp; Extraction, chunking and enrichment</span><span class="n">12</span></div>
   <div><span class="t">7 &nbsp; Three things that were silently broken &mdash; 30 September</span><span class="n">14</span></div>
-  <div><span class="t">8 &nbsp; The benchmark problem, and the similarity measure &mdash; 26 September</span><span class="n">17</span></div>
-  <div><span class="t">9 &nbsp; Fine-tuning: five configurations &mdash; 18&ndash;19 September</span><span class="n">20</span></div>
-  <div><span class="t">10 &nbsp; Compression for CPU &mdash; 21 September</span><span class="n">24</span></div>
-  <div><span class="t">11 &nbsp; Serving: authentication, prompt, interface</span><span class="n">27</span></div>
-  <div><span class="t">12 &nbsp; October: the honest re-measurement</span><span class="n">28</span></div>
-  <div><span class="t">13 &nbsp; The three-signal retrieval metric</span><span class="n">31</span></div>
-  <div><span class="t">14 &nbsp; The WordNet question, answered with numbers</span><span class="n">34</span></div>
-  <div><span class="t">15 &nbsp; Where the system stands &mdash; 22 October</span><span class="n">36</span></div>
-  <div><span class="t">16 &nbsp; What is not done</span><span class="n">38</span></div>
-  <div><span class="t">17 &nbsp; What the project taught about method</span><span class="n">40</span></div>
-  <div><span class="t">Appendix A &nbsp; Full dated timeline</span><span class="n">42</span></div>
-  <div><span class="t">Appendix B &nbsp; Every rejected experiment, with the number that killed it</span><span class="n">44</span></div>
-  <div><span class="t">Appendix C &nbsp; Repository map</span><span class="n">46</span></div>
+  <div><span class="t">8 &nbsp; The benchmark problem, and the similarity measure &mdash; 26 September</span><span class="n">16</span></div>
+  <div><span class="t">9 &nbsp; Fine-tuning: five configurations &mdash; 18&ndash;19 September</span><span class="n">18</span></div>
+  <div><span class="t">10 &nbsp; Compression for CPU &mdash; 21 September</span><span class="n">20</span></div>
+  <div><span class="t">11 &nbsp; Serving: authentication, prompt, interface</span><span class="n">22</span></div>
+  <div><span class="t">12 &nbsp; October: the honest re-measurement</span><span class="n">23</span></div>
+  <div><span class="t">13 &nbsp; The three-signal retrieval metric</span><span class="n">25</span></div>
+  <div><span class="t">14 &nbsp; The WordNet question, answered with numbers</span><span class="n">28</span></div>
+  <div><span class="t">15 &nbsp; Where the system stands &mdash; 22 October</span><span class="n">30</span></div>
+  <div><span class="t">16 &nbsp; What is not done</span><span class="n">31</span></div>
+  <div><span class="t">17 &nbsp; What the project taught about method</span><span class="n">33</span></div>
+  <div><span class="t">18 &nbsp; Update, 21 December 2026: Llama-3.2-3B is fine-tuned again</span><span class="n">35</span></div>
+  <div><span class="t">Appendix A &nbsp; Full dated timeline</span><span class="n">37</span></div>
+  <div><span class="t">Appendix B &nbsp; Every rejected experiment, with the number that killed it</span><span class="n">40</span></div>
+  <div><span class="t">Appendix C &nbsp; Repository map</span><span class="n">42</span></div>
 </div>
 </section>
 
@@ -1517,6 +1518,49 @@ amount of it from being done twice.</p>
 
 <!-- ============================== APPENDIX A ============================== -->
 <section class="sec">
+<h1>18 &nbsp; Update, 21 December 2026: Llama-3.2-3B is fine-tuned again</h1>
+<p class="kicker">21 December 2026</p>
+
+<p>Sections 1&ndash;17 describe the system as of 22 October. This section records what happened after, and is the
+plan the repository now documents. Retrieval, ingestion and the app do not change; only the generator model does.</p>
+
+<h3>18.1 &nbsp; Why the fine-tuned model answers poorly</h3>
+<p>The v1 Llama-3.2-3B LoRA scores 0.7567 grounded F1 on its own held-out split, but in the app it quotes rather than
+answers. The cause is the v1 training data, not the method. Its 1,493 rows show one passage per prompt, and the targets mostly
+copy that passage's first sentence. The app shows five fusion passages, so the model learned to extract one sentence: it
+misses conditions and exceptions and refuses where a partial answer exists.</p>
+
+<h3>18.2 &nbsp; The v2 dataset (FT-V2-001)</h3>
+<table>
+<tr><th>Item</th><th>Value</th></tr>
+<tr><td>Questions</td><td>241: 196 student, 45 faculty; 213 answered, 28 refusals</td></tr>
+<tr><td>Prompt</td><td>Identical to serving: system rules, role note, five fusion passages, 5,000-character budget</td></tr>
+<tr><td>Answers</td><td>Every condition and exception, each sentence cited [n]; partial answers say what is missing; the serving refusal phrase when nothing applies</td></tr>
+<tr><td>Splits</td><td>train 316 (194 questions + 122 passage-rotated copies), validation 24, test 23; no leakage; none overlaps the 98 evaluation questions</td></tr>
+<tr><td>Checks</td><td>241/241 pass <code>training/v2/validate.py</code> (citation support &ge; 0.55, numbers and names present in the prompt)</td></tr>
+<tr><td>Length</td><td>median 1,404 tokens, longest 2,643, so <code>--max-length 3072</code></td></tr>
+<tr><td>Provenance</td><td>Answers written by Claude at the owner's choice; marked unreviewed until a person signs them off</td></tr>
+</table>
+
+<h3>18.3 &nbsp; Serving change: citations are verified, not doubled (APP-004)</h3>
+<p>The v2 model writes its own [n] markers, and the old attribution step would have added a second set. Serving now keeps a
+model citation only if that passage supports the sentence, replaces it otherwise, and no longer flags sentences that state
+no fact. On the v2 answers the old code produced 18 doubled citations and 189 unsupported sentences, and the new code
+produces 0 and 0.</p>
+
+<h3>18.4 &nbsp; What happens next</h3>
+<ol>
+<li>Review the v2 rows.</li>
+<li>Fine-tune <b>Llama-3.2-3B-Instruct</b> with LoRA (the v1 arm A settings, 3 epochs, <code>--max-length 3072</code>) on a separate
+CUDA machine. The current project machine has no NVIDIA GPU. Mistral-7B is not retrained.</li>
+<li>Merge it, then quantize it again to Q6_K with a new importance matrix built from the v2 model, as in section 10.</li>
+<li>Promote it only if it is no worse than v1 on every gate: the 147-item test, the 98 questions end to end, the citation
+check, size and latency. Otherwise v1 keeps serving.</li>
+</ol>
+<p>The exact commands are in the repository's README ("Where things stand") and HANDOFF.md section 0.</p>
+</section>
+
+<section class="sec">
 <h1>Appendix A &nbsp; Full dated timeline</h1>
 
 <p><small>Dates from the repository's commit history
@@ -1662,7 +1706,7 @@ read as the survivor of a search rather than a guess.</p>
 </table>
 
 <p style="margin-top:12mm"><small>VJLM &mdash; Vignana Jyothi Language Model.
-Report compiled 22 October 2026 from the repository's commit history, decision
+Report compiled 22 October 2026, section 18 added 21 December 2026, from the repository's commit history, decision
 log and recorded experiment results. All figures in this document are
 measurements taken on the system described; where a figure is stale or
 uncertain, the text says so.</small></p>

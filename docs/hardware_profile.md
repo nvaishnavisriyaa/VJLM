@@ -4,7 +4,18 @@ Required by the Phase 0 gate: *all benchmarks must be run on this machine, or th
 
 **Re-recorded 2026-09-18.** The profile below replaces the 2026-09-16 record, which described a **different machine** — an i7-12700H laptop with 15.7 GB RAM and no CUDA GPU. That is not the machine any current measurement was taken on, and every Phase 8 number in `experiments/generation_results.jsonl` comes from the machine described here. The superseded figures are kept at the bottom, because the Phase 0 gate is about traceability, and a benchmark recorded against the wrong hardware profile is worse than one with no profile at all.
 
-## Development / training / inference machine
+## Update 2026-12-21 — three machines, and which number came from which
+
+| Machine | Used for | Numbers measured on it |
+|---|---|---|
+| RTX 2000 Ada workstation (below) - vacated 2026-09-21 | v1 fine-tuning (Phase 8), quantization and CPU speed (Phase 9) | `generation_results.jsonl`, `quant_results.jsonl`, `quant_bench.jsonl` |
+| **i7-12700H laptop, 14 cores / 20 threads, 15.7 GB RAM, Intel Iris Xe, no CUDA** - the current project machine (the same one the superseded 2026-09-16 record describes) | ingestion, retrieval work and end-to-end app runs since October; serving; v2 dataset; merge and quantization of v2 | `RAG-EVAL-002..005` runs, `student_accuracy_*.jsonl`, `e2e_*.jsonl`, `runtime_bench.jsonl` |
+| **A separate CUDA machine** - to be recorded here when used | fine-tuning the v2 Llama-3.2-3B model (`FT-V2-001`) | v2 training run (`run.json` in the adapter records GPU, VRAM and time) |
+
+CPU speed figures from the workstation and the laptop are not comparable with
+each other; compare v1 and v2 builds on the same machine.
+
+## Development / training / inference machine (2026-09-18 record, RTX workstation)
 
 | Item | Value |
 |---|---|

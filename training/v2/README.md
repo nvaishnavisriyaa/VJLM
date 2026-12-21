@@ -1,4 +1,7 @@
-# VJLM fine-tuning dataset v2
+# VJLM fine-tuning dataset v2 — for Llama-3.2-3B-Instruct
+
+This dataset is for re-training the model the app serves, **Llama-3.2-3B-Instruct**
+with LoRA (v1 arm A settings). Mistral-7B is not retrained.
 
 v1 (`training/data/`, built by `training/build_dataset.py`) taught the model to
 copy the first sentence of one passage, append a fixed hedge and refuse
@@ -9,7 +12,8 @@ serving-identical prompts. v1 is untouched; v2 lives in `training/data_v2/`.
 
 The answers in v2 were **written by Claude (claude-opus-5-5), a hosted LLM**,
 at the project owner's explicit choice on 2026-12-21. This overrides the
-founding rule at DECISIONS.md:105 for this dataset only. Every row carries
+Tier 1 rule of `INGEST-001` (no hosted LLM writes training data) for this
+dataset only. Every row carries
 `meta.author` and `meta.reviewed` (false until a person signs it off).
 Inference stays fully local; no hosted model is in the serving path.
 
@@ -58,10 +62,18 @@ Inference stays fully local; no hosted model is in the serving path.
 
 ## Training settings
 
+On the CUDA machine (set up per HANDOFF §0):
+
 ```
 set VJLM_TRAIN_DATA=training\data_v2
-python training/train_local.py --base meta-llama/Llama-3.2-3B-Instruct --max-length 3072 --epochs 3
+python training/train_local.py --base meta-llama/Llama-3.2-3B-Instruct --max-length 3072 --epochs 3 --eval-steps 10 --save-steps 10 --vram-cap 0.92 --name vjlm-lora-llama-3.2-3b-v2
 ```
+
+Checked with the trainer's own loader and Llama's tokenizer: 316 train / 24
+val rows, 0 truncated at 3072; at 2048 the trainer aborts because one answer
+would have no trainable token left. 3 epochs is about 60 optimizer steps at
+effective batch 16. The README's "Where things stand" section has the full
+sequence: merge, quantize (Q6_K + new imatrix), gate, serve.
 
 `--max-length 3072` is required. Measured with the Llama 3.2 tokenizer, full rows
 have a median of 1,404 tokens, p95 of 1,890 and a maximum of 2,643 (table-heavy
@@ -76,10 +88,13 @@ A v2 adapter replaces the shipped one only if it is **no worse on any** of:
 1. v1 test split (`training/data/test.jsonl`), the numbers in SLM-001:
    abstain_recall 1.000, false_abstain 0, grounded F1 >= 0.7567.
 2. The 98 student evaluation questions, end to end through the app
-   (`evaluation/student_accuracy_coverage.py`): answer accuracy >= the
-   current recorded run.
-3. v2 test split: every answer passes `validate.py`'s support check when
-   scored by `rag/answer.attribute` (no "unsupported" sentences).
+   (`evaluation/answer_accuracy.py`, `RAG-EVAL-005`): at least the v1 model's
+   56/98 = 57% strict on the same corpus and retrieval settings. Re-run v1 on
+   the same day if the corpus has refreshed since, and compare those two runs.
+3. v2 test split: generate with `evaluation/eval_generation.py --test
+   training/data_v2/test.jsonl`, then `evaluation/attribution_check.py
+   --answers experiments/artifacts/<run_id>.jsonl test` must exit 0 (no doubled
+   citations, no unsupported sentences, all 23 answers from the file).
 4. Same Q6_K imatrix quantization and the same latency/memory budget.
 
 If any gate fails, keep the current adapter. Nothing is replaced on hope.

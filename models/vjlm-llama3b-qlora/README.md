@@ -1,5 +1,10 @@
 # vjlm-llama3b-qlora
 
+> **Status 2026-12-21: v1 comparison arm, not retrained.** The v2 Llama-3.2-3B
+> model is trained with LoRA (arm A settings) on `training/data_v2/`
+> (`FT-V2-001`). This QLoRA recipe stays the fallback if a GPU cannot fit LoRA
+> at `--max-length 3072`: in v1 it matched arm A's quality at 4.88 GB VRAM.
+
 VJLM fine-tuned adapter, arm **C** of the Phase 8 matrix. These are the
 **final-step (step 150) weights** - the configuration every published number
 was measured from.

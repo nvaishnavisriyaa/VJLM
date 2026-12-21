@@ -1,7 +1,7 @@
 # Fine-tuning — models, method, artifacts, results
 
 Where the trained models live, what they are, how they were trained, and what
-they scored. Written 2026-09-19, covering Phase 8.
+they scored. Written 2026-09-19, covering Phase 8; §0 added 2026-12-21 for v2.
 
 Authoritative sources, if this file and they ever disagree — **believe them, not this**:
 
@@ -13,6 +13,33 @@ Authoritative sources, if this file and they ever disagree — **believe them, n
 | Per-answer outputs | `experiments/artifacts/<run_id>.jsonl` |
 
 ---
+
+## 0. Update 2026-12-21 — v2: Llama-3.2-3B is fine-tuned again
+
+Everything from §1 on describes **v1** (Phase 8/9, September 2026) and stays
+accurate as a record. What changed since:
+
+- **Diagnosis.** In the app, the v1 Llama-3.2-3B LoRA quotes instead of answering.
+  The cause is the v1 data (§4): one passage per prompt and targets that copy its
+  first sentence, while serving shows five fusion passages. The method (§3) is
+  not the problem.
+- **v2 data.** `training/data_v2/`: 241 questions written to the exact serving
+  prompt, train 316 / val 24 / test 23. Card: [`training/v2/README.md`](../training/v2/README.md);
+  decision `FT-V2-001`.
+- **Only Llama is retrained.** Same base and revision
+  (`meta-llama/Llama-3.2-3B-Instruct` @ `0cb88a4f`), same LoRA settings as arm A
+  (r 16, alpha 32, dropout 0.05, all seven projection modules, lr 2e-4, effective
+  batch 16, seed 42). Changes: `--max-length 3072` (was 1280), 3 epochs (was 2),
+  checkpoints every 10 steps, name `vjlm-lora-llama-3.2-3b-v2`. Mistral-7B and
+  arm C are not retrained.
+- **Where.** On a separate CUDA machine (§6 still describes the environment; the
+  pinned versions in HANDOFF §0 apply). The adapter comes back as
+  `models/vjlm-llama3b-v2-lora/` through Git LFS; merge and quantization then run
+  on CPU, as in Phase 9: Q6_K with a **new** imatrix built from the v2 model.
+- **Checkpoint choice.** As §5 records, v1's lowest-loss checkpoint was not the
+  better model, so v2 is chosen by the acceptance gates, final step by default.
+- **Serving is ready.** `APP-004`: citations the v2 model writes are verified, not
+  doubled.
 
 ## 1. Where the models are
 
