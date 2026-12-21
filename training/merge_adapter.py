@@ -95,6 +95,10 @@ def main():
     ap.add_argument("--checkpoint", default=None,
                     help="merge a checkpoint-N subdir instead of the final adapter")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--min-rel", type=float, default=1e-6,
+                    help="smallest relative norm change a target module must show "
+                         "to count as merged (default 1e-6). Lower it only for early "
+                         "checkpoints whose update to a module is tiny but nonzero.")
     ap.add_argument("--force", action="store_true",
                     help="overwrite an existing merged directory")
     a = ap.parse_args()
@@ -181,8 +185,8 @@ def main():
             continue
         b, aa = before[n][0], after[n][0]
         rel = abs(aa - b) / max(b, 1e-9)
-        report.append((n, b, aa, rel, "changed" if rel > 1e-6 else "UNCHANGED"))
-        if rel <= 1e-6:
+        report.append((n, b, aa, rel, "changed" if rel > a.min_rel else "UNCHANGED"))
+        if rel <= a.min_rel:
             bad.append(n)
     cb, ca = before.get(PROBE_CONTROL), after.get(PROBE_CONTROL)
     ctrl_rel = None
