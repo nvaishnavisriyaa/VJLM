@@ -39,9 +39,76 @@ _HEDGE2 = re.compile(r"[^.\n]*\b(?:differ|differs|vary|varies)\b[^.\n]*\bR18\b[^
 _HEDGE3 = re.compile(r"[^.\n]*\bregulation (?:batch|version)s?\b[^.\n]*\.?", re.I)
 _LEAD = re.compile(r"^\s*in simple terms\s*:\s*", re.I)
 _ABSTAIN = "could not find this"
-_SENT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9••\-])|\n+")
+_SENT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(\"'\u2022\-])|\n+")
+# "Rs. 30,000", "i.e. 21 credits", "Dr. Rao", "Peter B. Galvin": a period that
+# does not end a sentence. Without this a fee splits into "...such as Rs." and
+# "30,000.00 per year", and each half is scored (and cited) on its own.
+_ABBR = re.compile(r"\b(i\.e|e\.g|viz|etc|B\.Tech|M\.Tech|Ph\.D|Dr|No|Mr|Mrs|Ms|Prof|Sri|Rs|Ph|Sl)\.\s+")
+_INITIAL = re.compile(r"(?<![A-Za-z])([A-Z])\.\s+")
+_HOLD = "\x01"
+# A model-written citation marker, with the space before it.
+_CITE = re.compile(r"\s*\[(\d+)\]")
+
+# Sentences that make no factual claim, so having no passage behind them is
+# correct, not a defect. The v2 training data (training/v2/validate.py, which
+# imports these) teaches the model to say plainly what the sources lack and to
+# introduce a list with a short lead-in; flagging those "Not backed by any
+# retrieved passage" in the UI would punish the honest behaviour.
+META = re.compile(r"^(?:The (?:sources?|context|passages?|documents?) (?:provided |here |available )?"
+                  r"(?:do(?:es)? not|don't|doesn't|only)|They do not|It does not|"
+                  r"The provided sources|For (?:that|this|the rest)|"
+                  r"I could not find)", re.I)
+ABSENT = re.compile(r"\b(?:not (?:given|stated|mentioned|listed|specified|covered|included) "
+                    r"(?:in|by) (?:these|the) (?:sources?|passages?)|"
+                    r"(?:these|the) (?:sources?|passages?) (?:do not|don't) (?:say|give|state|mention|list))", re.I)
 
 SUPPORT_MIN = 0.55      # share of a sentence's content words found in a passage
+
+
+def split_sentences(line):
+    """Sentences of one line, on the same boundaries training was checked on."""
+    held = _ABBR.sub(lambda m: m.group(1) + "." + _HOLD, line)
+    held = _INITIAL.sub(lambda m: m.group(1) + "." + _HOLD, held)
+    return [p.replace(_HOLD, " ") for p in _SENT.split(held) if p and p.strip()]
+
+
+_READER = re.compile(r"\b(?:you|your|yours|yourself)\b|^I(?:'m| am) sorry\b|^I hope\b|^Please\b", re.I)
+
+
+def names_known(sentence, known):
+    """Every capitalised word after the first is in the passages (`known` tokens).
+
+    A sentence with no citation may still not introduce a name - an office,
+    a cell, a person - that the reader was not shown.
+    """
+    for w in re.findall(r"[A-Za-z][A-Za-z'-]*", sentence)[1:]:
+        if not w[0].isupper() or w in ("I", "I'm") or re.fullmatch(r"[IVX]+", w):
+            continue        # roman numerals: "VI Semester"
+        if any(not (_forms(t) & known) for t in tok(w)):
+            return False    # plurals pass via _forms: "COs" for "CO"
+    return True
+
+
+def reader_note(sentence, known):
+    """Words to the reader ("I'm sorry", "keep your certificates ready") that
+    state no figure and name nothing beyond the passages."""
+    s = sentence.strip()
+    return (bool(_READER.search(s)) and not re.search(r"\d", s)
+            and names_known(s, known))
+
+
+def no_claim(sentence, known=None):
+    """True for a sentence that carries no fact needing a passage behind it:
+    a bare "Yes." / "Partly.", a short list lead-in, a statement of what the
+    sources lack, or (given the passages' tokens) a note to the reader."""
+    s = sentence.strip()
+    if len(tok(s)) < 3:
+        return True
+    if META.match(s) or ABSENT.search(s):
+        return known is None or names_known(s, known)
+    if s.endswith(":") and len(tok(s)) <= 8:
+        return True
+    return known is not None and reader_note(s, known)
 
 
 def clean(text):
@@ -81,11 +148,35 @@ def _name(c):
     return n
 
 
-def attribute(text, chunks):
+def _verified(sentence, claimed, ptoks):
+    """The model's own citations that the text actually bears out.
+
+    Kept: each cited passage that supports the sentence alone; failing that,
+    all of them together when the sentence combines facts from several
+    ("[2][4]"). Out-of-range numbers and unsupported claims are dropped, and
+    the caller falls back to the passage the code finds best.
+    """
+    claimed = [i for i in dict.fromkeys(claimed) if 0 <= i < len(ptoks)]
+    if not claimed:
+        return []
+    alone = [i for i in claimed if _support(sentence, ptoks[i]) >= SUPPORT_MIN]
+    if alone:
+        return alone
+    if len(claimed) > 1:
+        union = set().union(*(ptoks[i] for i in claimed))
+        if _support(sentence, union) >= SUPPORT_MIN:
+            return claimed
+    return []
+
+
+def attribute(text, chunks, query=""):
     """-> (final_text, used_indices, unsupported_sentences).
 
     final_text carries an inline [n] after each supported sentence and a
     'Sources:' line listing exactly the passages that supported something.
+    A citation the model wrote itself is kept only if that passage supports
+    the sentence; otherwise the code's own best match replaces it. Either way
+    each sentence ends with exactly one set of markers.
     """
     body = clean(text)
     if not body or _ABSTAIN in body.lower() or not chunks:
@@ -93,25 +184,36 @@ def attribute(text, chunks):
     # PDF text arrives hard-wrapped; a wrapped line is not a sentence.
     body = re.sub(r"(?<!\n)\n(?!\n|[•*-]|\d+[.)]\s)", " ", body)
     ptoks = [set(tok(c["text"])) for c in chunks]
+    # Names the reader used in the question may be repeated without a passage.
+    known = set().union(*ptoks) | set(tok(query or ""))
 
     out_parts, used, unsupported = [], [], []
     for line in body.split("\n"):
         if not line.strip():
             out_parts.append(line)
             continue
-        pieces = [p for p in _SENT.split(line) if p and p.strip()]
         rebuilt = []
-        for s in pieces:
-            best, best_i = 0.0, None
-            for i, pt in enumerate(ptoks):
-                sc = _support(s, pt)
-                if sc > best + 1e-9:
-                    best, best_i = sc, i
-            if best_i is not None and best >= SUPPORT_MIN:
-                if best_i not in used:
-                    used.append(best_i)
-                s = s.rstrip() + " [%d]" % (best_i + 1)
-            else:
+        for s in split_sentences(line):
+            # The model may write its own [n] (the v2 data teaches it to).
+            # Its markers are removed and re-added only if they check out, so
+            # a sentence never carries both the model's [n] and the code's.
+            claimed = [int(n) - 1 for n in _CITE.findall(s)]
+            s = _CITE.sub("", s)
+            cites = _verified(s, claimed, ptoks)
+            if not cites:
+                best, best_i = 0.0, None
+                for i, pt in enumerate(ptoks):
+                    sc = _support(s, pt)
+                    if sc > best + 1e-9:
+                        best, best_i = sc, i
+                if best_i is not None and best >= SUPPORT_MIN:
+                    cites = [best_i]
+            if cites:
+                for i in cites:
+                    if i not in used:
+                        used.append(i)
+                s = s.rstrip() + " " + "".join("[%d]" % (i + 1) for i in cites)
+            elif not no_claim(s, known):
                 unsupported.append(s.strip())
             rebuilt.append(s)
         out_parts.append(" ".join(rebuilt))

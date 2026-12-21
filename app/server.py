@@ -297,7 +297,7 @@ def ask():
         answer = rescue(q, chunks, ret.bm25.idf) or answer
 
     # Citations are computed from the text, not taken from the model (APP-002).
-    answer, used, unsupported = attribute(answer, chunks)
+    answer, used, unsupported = attribute(answer, chunks, q)
 
     # Nothing in the answer came from any retrieved passage. The model
     # sometimes returns only its trained-in hedge ("confirm which regulation
@@ -307,7 +307,7 @@ def ask():
     if not used and "could not find this" not in answer.lower():
         alt = rescue(q, chunks, ret.bm25.idf)
         if alt:
-            answer, used, unsupported = attribute(alt, chunks)
+            answer, used, unsupported = attribute(alt, chunks, q)
     answer = with_supplement(q, answer, chunks, ret.bm25.idf)
     used = used_from(answer, len(chunks))
     return jsonify({"answer": answer, "citations": cite_payload(chunks),
@@ -381,11 +381,11 @@ def ask_stream():
                             sent = safe
                     if "could not find this" in acc.lower():
                         acc = rescue(q, chunks, ret.bm25.idf) or acc
-                    final, used, unsupported = attribute(acc, chunks)
+                    final, used, unsupported = attribute(acc, chunks, q)
                     if not used and "could not find this" not in final.lower():
                         alt = rescue(q, chunks, ret.bm25.idf)
                         if alt:
-                            final, used, unsupported = attribute(alt, chunks)
+                            final, used, unsupported = attribute(alt, chunks, q)
                     final = with_supplement(q, final, chunks, ret.bm25.idf)
                     used = used_from(final, len(chunks))
                     yield sse("final", {"text": final, "used": used,

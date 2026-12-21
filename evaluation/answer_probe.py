@@ -40,7 +40,7 @@ def main():
         t0 = time.time()
         ch = r.search(q, role="student", topk=5, mode=a.mode)
         raw = srv.llama_chat(build_prompt(q, ch, "student")) if ch else srv.ABSTAIN
-        final, used, uns = attribute(raw, ch)
+        final, used, uns = attribute(raw, ch, q)
         final = with_supplement(q, final, ch, r.bm25.idf)
         used = used_from(final, len(ch))
         print("=" * 78)
