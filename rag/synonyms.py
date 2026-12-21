@@ -148,6 +148,30 @@ DOMAIN = {
     "second": ["ii"],
     "third": ["iii"],
     "fourth": ["iv"],
+    # The same year or semester, written the other two ways a student types it.
+    # Every VNRVJIET document writes the Roman numeral; `tok` lowercases and
+    # keeps the ordinal suffix, so "IIIrd semester" arrives as the token
+    # `iiird`, which occurs nowhere in the corpus and silently contributes
+    # nothing - measured on "For Btech II year, r25, when is IIIrd semester
+    # examinations date", whose most specific term was the one that was lost.
+    "ist": ["i", "first"],
+    "1st": ["i", "first"],
+    "first": ["i"],
+    "iind": ["ii", "second"],
+    "2nd": ["ii", "second"],
+    "iiird": ["iii", "third"],
+    "3rd": ["iii", "third"],
+    "ivth": ["iv", "fourth"],
+    "4th": ["iv", "fourth"],
+    "vth": ["v", "fifth"],
+    "5th": ["v", "fifth"],
+    "6th": ["vi", "sixth"],
+    "7th": ["vii", "seventh"],
+    "8th": ["viii", "eighth"],
+    "fifth": ["v"],
+    "sixth": ["vi"],
+    "seventh": ["vii"],
+    "eighth": ["viii"],
 }
 
 _WORD = re.compile(r"^[a-z][a-z0-9]*$")

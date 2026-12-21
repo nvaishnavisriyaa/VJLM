@@ -106,6 +106,56 @@ def _rows(result):
             for row in rows]
 
 
+# --- repairing a semester number the recogniser lost ------------------------
+# An academic calendar names its two semesters in the table header. On the
+# 2026-27 B.Tech II Year scan the header reads "III - SEMESTER | IV - SEMESTER"
+# and the recogniser returned "II-SEMESTER | IV-SEMESTER": one stroke dropped,
+# which no character map can catch (the II it produced is a legitimate reading).
+# The page states the year, though, and a year's semesters are fixed - year n
+# runs semesters 2n-1 and 2n - so the lost numeral can be restored from the
+# document itself. Measured 2026-10-24: 2 of the 10 current calendars were
+# wrong this way (B.Tech II Year, and the same page for Biotechnology), and a
+# student asking about "III semester" reached neither.
+_ROMAN_N = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII"]
+_YEAR_RX = re.compile(r"\b(?:B\.?\s?Tech|M\.?\s?Tech|MCA|MBA)\.?\s*([IV]{1,4})\s*Year\b", re.I)
+# Case-SENSITIVE: the column headers are set in capitals ("III - SEMESTER"),
+# while the footnote that expands the abbreviations is not ("SEE-Semester End
+# Examination"). Matching both found three columns where there are two and the
+# repair below silently declined to fire.
+_SEMCOL_RX = re.compile(r"([A-Za-z0-9]{1,4})\s*-\s*SEMESTER")
+
+
+def _roman_to_int(s):
+    try:
+        return _ROMAN_N.index(s.upper())
+    except ValueError:
+        return 0
+
+
+def fix_semester_columns(pages):
+    """Restore a semester numeral the recogniser dropped, from the stated year.
+
+    Conservative on purpose: the year must be stated, the header must name two
+    semesters, and exactly ONE of them may disagree with the year. Both wrong
+    means the year itself was probably misread, and nothing is changed.
+    """
+    out = []
+    for pno, text in pages:
+        y = _YEAR_RX.search(text)
+        cols = _SEMCOL_RX.findall(text)
+        n = _roman_to_int(y.group(1)) if y else 0
+        if n and len(cols) == 2:
+            want = (_ROMAN_N[2 * n - 1], _ROMAN_N[2 * n]) if 2 * n < len(_ROMAN_N) else None
+            got = (cols[0].upper(), cols[1].upper())
+            if want and sum(a != b for a, b in zip(got, want)) == 1:
+                for a, b in zip(got, want):
+                    if a != b:
+                        text = re.sub(r"\b%s\s*-\s*SEMESTER" % re.escape(cols[got.index(a)]),
+                                      b + "-SEMESTER", text, count=1)
+        out.append((pno, text))
+    return out
+
+
 def cache_path(path):
     with open(path, "rb") as f:
         return os.path.join(CACHE, hashlib.sha256(f.read()).hexdigest() + ".json")
@@ -123,7 +173,10 @@ def ocr_pdf(path):
     cached = os.path.join(CACHE, digest + ".json")
     if os.path.exists(cached):
         with open(cached, encoding="utf-8") as f:
-            return [tuple(p) for p in json.load(f)["pages"]]
+            # Repaired on the way OUT, not on the way in: the cache holds what
+            # the recogniser saw, so a better repair reaches every document
+            # already read without paying 24 s a page to read it again.
+            return fix_semester_columns([tuple(p) for p in json.load(f)["pages"]])
     try:
         import numpy as np
         import pypdfium2 as pdfium
@@ -144,4 +197,4 @@ def ocr_pdf(path):
         json.dump({"pages": pages, "dpi": DPI, "total_pages": len(pdf),
                    "truncated": len(pdf) > MAX_PAGES}, f, ensure_ascii=False)
     os.replace(tmp, cached)
-    return pages
+    return fix_semester_columns(pages)

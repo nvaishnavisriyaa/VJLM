@@ -42,8 +42,12 @@ def units(text):
     while i < len(raw):
         u = raw[i]
         # "14.2 Condonation of Attendance:" is a lead-in, not a sentence: keep it
-        # with the sentence it introduces (ALL-CAPS headings stay separate)
-        if u.endswith(":") and len(u) < 80 and not _is_heading(u) and i + 1 < len(raw):
+        # with the sentence it introduces. ALL-CAPS labels attach too: a syllabus
+        # page names what a block IS only in its label ("COURSE OBJECTIVES:",
+        # "COURSE ARTICULATION MATRIX:"), and those are the words the question
+        # uses. Left standing alone they were dropped as headings, so the block
+        # scored 0 against its own question - see scored_units (FOCUS-001).
+        if u.endswith(":") and len(u) < 80 and i + 1 < len(raw):
             u = u + " " + raw[i + 1]
             i += 1
         out.append(u)
@@ -72,13 +76,24 @@ def _score(unit_tokens, terms):
 
 
 def scored_units(query, text, idf):
-    """[(score, position, unit)] for the non-heading units of a passage."""
+    """[(score, position, unit)] for the units of a passage worth reading.
+
+    A heading is kept only when it answers to the question's own words. Dropping
+    every heading cost two failures measured on 2026-10-24 (FOCUS-001): a
+    syllabus page says which course it is ONLY in "(22PC2AM402) DEVOPS
+    LABORATORY", so with that line gone no unit of the DevOps Lab page scored at
+    all, focus() returned it untouched with the page number and the institute
+    name first, and the model answered from the DevOps THEORY page lower down -
+    the one page whose bullets happen to repeat "DevOps". The institute banner
+    still goes, because it matches no question.
+    """
     terms = _terms(query, idf)
     out = []
     for pos, u in enumerate(units(text)):
-        if _is_heading(u):
+        sc = _score(set(tok(u)), terms)
+        if sc == 0 and _is_heading(u):
             continue
-        out.append((_score(set(tok(u)), terms), pos, u))
+        out.append((sc, pos, u))
     return out
 
 
