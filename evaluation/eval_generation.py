@@ -153,7 +153,8 @@ def run(a):
     if a.role and not (a.role in KNOWN_ROLES or a.role.startswith("l2-")):
         print("  WARNING: unrecognised --role %r; recording anyway. "
               "Convention: base|tuned|best|l0-*|l1-gguf|l2-<QUANT>." % a.role)
-    data = [json.loads(l) for l in open(TEST, encoding="utf-8")]
+    test = os.path.abspath(a.test) if a.test else TEST
+    data = [json.loads(l) for l in open(test, encoding="utf-8")]
     if a.limit:
         data = data[:a.limit]
 
@@ -178,6 +179,8 @@ def run(a):
         rec = score_item(pred, ref, n_tokens(pred))
         rec["i"] = i
         rec["ref"] = ref
+        if ex.get("meta", {}).get("id"):  # v2 rows: lets attribution_check.py --answers read this file
+            rec["id"] = ex["meta"]["id"]
         items.append(rec)
         if (i + 1) % 10 == 0:
             print("  %d/%d" % (i + 1, len(data)), flush=True)
@@ -210,7 +213,8 @@ def run(a):
         "adapter": (os.path.basename(a.adapter.rstrip("/\\")) if a.adapter else None),
         "method": a.method or ("none" if not a.adapter else
                                ("qlora" if a.qlora else "lora")),
-        "dataset": "test.jsonl", "dataset_sha256": sha256(TEST),
+        "dataset": os.path.relpath(test, ROOT).replace(os.sep, "/") if a.test else "test.jsonl",
+        "dataset_sha256": sha256(test),
         "max_tokens": MAX_TOKENS, "temperature": 0.0, "seed": a.seed,
         "chat_template_variant": variant,
         "eval_sec_per_answer_gpu": round(dur / max(res["n_ok"], 1), 2),
@@ -345,6 +349,9 @@ def main():
     ap.add_argument("--role", default=None)
     ap.add_argument("--label", default="run")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--test", default=None,
+                    help="another test split, e.g. training/data_v2/test.jsonl "
+                         "(default: the v1 147-item training/data/test.jsonl)")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--compare", action="store_true")
     a = ap.parse_args()

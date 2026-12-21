@@ -39,7 +39,7 @@ import argparse, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-DATA = os.path.join(ROOT, "training", "data")
+DATA = os.path.join(ROOT, os.environ.get("VJLM_TRAIN_DATA", os.path.join("training", "data")))
 
 PASS, FAIL = [], []
 

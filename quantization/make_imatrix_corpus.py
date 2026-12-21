@@ -38,7 +38,10 @@ import argparse, json, os, random, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 CHUNKS = os.path.join(ROOT, "preprocessing", "out", "rag_chunks.jsonl")
-TRAIN = os.path.join(ROOT, "training", "data", "train.jsonl")
+# VJLM_TRAIN_DATA=training\data_v2 calibrates on the v2 dataset's dialogs (the
+# serving prompt, five passages), the same switch training/train_local.py reads.
+TRAIN = os.path.join(ROOT, os.environ.get("VJLM_TRAIN_DATA", os.path.join("training", "data")),
+                     "train.jsonl")
 
 BASES = {
     "llama": ("meta-llama/Llama-3.2-3B-Instruct",
@@ -68,7 +71,12 @@ def main():
 
     parts, n_chunk_tok, n_dlg_tok = [], 0, 0
 
-    rows = [json.loads(l) for l in open(CHUNKS, encoding="utf-8")]
+    if os.path.exists(CHUNKS):
+        fh = open(CHUNKS, encoding="utf-8")
+    else:  # a fresh clone has only the gzipped corpus (preprocessing/restore_corpus.py)
+        import gzip
+        fh = gzip.open(CHUNKS + ".gz", "rt", encoding="utf-8")
+    rows = [json.loads(l) for l in fh]
     rng.shuffle(rows)
     for r in rows[:a.chunks]:
         t = (r.get("text") or "").strip()
