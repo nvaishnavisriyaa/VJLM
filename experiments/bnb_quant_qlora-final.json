@@ -1,0 +1,135 @@
+{
+ "model": "quantization/builds/merged/vjlm-qlora-llama-3.2-3b-v2-bf16",
+ "name": "qlora-final",
+ "max_length": 3072,
+ "metric_tokens": "assistant completion only, val+test of training/data_v2",
+ "torch": "2.5.1+cu121",
+ "ts": "2026-12-21 20:51",
+ "results": {
+  "bf16": {
+   "val": {
+    "tokens": 3046,
+    "loss": 0.71842,
+    "ppl": 2.0512,
+    "mean_kld": 0.0,
+    "top1_agree": 0.0
+   },
+   "test": {
+    "tokens": 2790,
+    "loss": 0.70425,
+    "ppl": 2.0223,
+    "mean_kld": 0.0,
+    "top1_agree": 0.0
+   },
+   "all": {
+    "tokens": 5836,
+    "loss": 0.71165,
+    "ppl": 2.0373,
+    "mean_kld": 0.0,
+    "top1_agree": 0.0
+   },
+   "footprint_gb": 5.984,
+   "seconds": 43.0
+  },
+  "int8": {
+   "val": {
+    "tokens": 3046,
+    "loss": 0.71923,
+    "ppl": 2.0528,
+    "mean_kld": 0.00602,
+    "top1_agree": 0.98063
+   },
+   "test": {
+    "tokens": 2790,
+    "loss": 0.70761,
+    "ppl": 2.0291,
+    "mean_kld": 0.006495,
+    "top1_agree": 0.9767
+   },
+   "all": {
+    "tokens": 5836,
+    "loss": 0.71367,
+    "ppl": 2.0415,
+    "mean_kld": 0.006247,
+    "top1_agree": 0.97875
+   },
+   "footprint_gb": 3.359,
+   "seconds": 44.7
+  },
+  "nf4-dq": {
+   "val": {
+    "tokens": 3046,
+    "loss": 0.72257,
+    "ppl": 2.0597,
+    "mean_kld": 0.0479,
+    "top1_agree": 0.94846
+   },
+   "test": {
+    "tokens": 2790,
+    "loss": 0.72956,
+    "ppl": 2.0742,
+    "mean_kld": 0.048419,
+    "top1_agree": 0.94229
+   },
+   "all": {
+    "tokens": 5836,
+    "loss": 0.72591,
+    "ppl": 2.0666,
+    "mean_kld": 0.048148,
+    "top1_agree": 0.94551
+   },
+   "footprint_gb": 2.047,
+   "seconds": 44.0
+  },
+  "nf4": {
+   "val": {
+    "tokens": 3046,
+    "loss": 0.72496,
+    "ppl": 2.0646,
+    "mean_kld": 0.048235,
+    "top1_agree": 0.94714
+   },
+   "test": {
+    "tokens": 2790,
+    "loss": 0.73268,
+    "ppl": 2.0807,
+    "mean_kld": 0.048708,
+    "top1_agree": 0.94158
+   },
+   "all": {
+    "tokens": 5836,
+    "loss": 0.72865,
+    "ppl": 2.0723,
+    "mean_kld": 0.048461,
+    "top1_agree": 0.94448
+   },
+   "footprint_gb": 2.047,
+   "seconds": 43.9
+  },
+  "fp4": {
+   "val": {
+    "tokens": 3046,
+    "loss": 0.76028,
+    "ppl": 2.1389,
+    "mean_kld": 0.079758,
+    "top1_agree": 0.92646
+   },
+   "test": {
+    "tokens": 2790,
+    "loss": 0.7618,
+    "ppl": 2.1421,
+    "mean_kld": 0.079354,
+    "top1_agree": 0.91541
+   },
+   "all": {
+    "tokens": 5836,
+    "loss": 0.76101,
+    "ppl": 2.1404,
+    "mean_kld": 0.079565,
+    "top1_agree": 0.92118
+   },
+   "footprint_gb": 2.047,
+   "seconds": 43.4
+  }
+ }
+}

@@ -38,6 +38,8 @@ MERGED = os.path.join(BUILDS, "merged")
 GGUF = os.path.join(BUILDS, "gguf")
 MANIFEST = os.path.join(ROOT, "quantization", "builds.json")
 PY = os.path.join(ROOT, ".venv310", "Scripts", "python.exe")
+if not os.path.exists(PY):          # no .venv310 on this machine: use the running interpreter
+    PY = sys.executable
 
 MIN_FREE_GB = 6.0
 

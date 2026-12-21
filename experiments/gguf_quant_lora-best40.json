@@ -1,0 +1,62 @@
+{
+ "model": "vjlm-llama3b-v2-lora-best40",
+ "backend": "llama.cpp b11050 llama-perplexity (CUDA, -ngl 99)",
+ "text": "v2 val+test rendered with Llama chat template",
+ "chunks": 64,
+ "ctx": 1024,
+ "n_tokens": 65536,
+ "note": "loss = ln(PPL) over ALL tokens of the rendered text (prompt included); not comparable to the completion-only loss in bnb_quant_*.json",
+ "levels": [
+  {
+   "level": "BF16",
+   "size_gb": null,
+   "ppl": 9.762528,
+   "loss": 2.2786,
+   "mean_kld": 0.0
+  },
+  {
+   "level": "Q8_0",
+   "size_gb": 3.187,
+   "ppl": 9.762379,
+   "loss": 2.2785,
+   "mean_kld": 0.001198,
+   "median_kld": 0.000435,
+   "kld_99": 0.012633,
+   "same_top_pct": 98.578,
+   "rms_dp_pct": 1.046
+  },
+  {
+   "level": "Q6_K",
+   "size_gb": 2.462,
+   "ppl": 9.884009,
+   "loss": 2.2909,
+   "mean_kld": 0.006931,
+   "median_kld": 0.002676,
+   "kld_99": 0.067035,
+   "same_top_pct": 96.554,
+   "rms_dp_pct": 2.425
+  },
+  {
+   "level": "Q5_K_M",
+   "size_gb": 2.163,
+   "ppl": 9.881825,
+   "loss": 2.2907,
+   "mean_kld": 0.014742,
+   "median_kld": 0.006011,
+   "kld_99": 0.137557,
+   "same_top_pct": 95.01,
+   "rms_dp_pct": 3.399
+  },
+  {
+   "level": "Q4_K_M",
+   "size_gb": 1.881,
+   "ppl": 10.030635,
+   "loss": 2.3056,
+   "mean_kld": 0.04318,
+   "median_kld": 0.017961,
+   "kld_99": 0.410782,
+   "same_top_pct": 91.738,
+   "rms_dp_pct": 5.833
+  }
+ ]
+}
