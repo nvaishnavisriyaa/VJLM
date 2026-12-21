@@ -179,7 +179,7 @@ run named in [`DECISIONS.md`](DECISIONS.md).
 
 | Phase | State |
 |---|---|
-| 0–4 foundation → preprocessing | **Done.** 3,410 catalogued sources; **106,876 chunks** from a structure-aware chunker, with OCR for scanned PDFs (`INGEST-003`) and the client-rendered website pages rendered locally (`INGEST-004`). Document dates recorded (`DATA-003`) |
+| 0–4 foundation → preprocessing | **Done.** 3,410 catalogued sources; **108,159 chunks** (after the 2026-12-21 refresh) from a structure-aware chunker, with OCR for scanned PDFs (`INGEST-003`) and the client-rendered website pages rendered locally (`INGEST-004`). Document dates recorded (`DATA-003`) |
 | 3 dynamic ingestion | **Done and automatic.** The refresh runs when the app starts; no scheduler entry, no human step |
 | 5 benchmark | **Partly done.** 98 corpus-verified student questions run end to end through the app, plus a 90-question retrieval benchmark. The human-written gold set (`evaluation/questions.jsonl`) is still empty, so the figures below are honest but not final |
 | 6 RAG | **Decided and serving.** Three-signal fusion (keyword 1.0, WordNet/domain synonym 1.0, semantic 1.5; `VJLM_FUSION`) over the union of the BM25 and cosine pools, scoped by regulation, programme and source family (`RAG-SCOPE-001`, `RAG-EVAL-004`). hit@5 = **86% (84/98)** on the 98 questions after the 22 October fixes (83% on 18 October; 72% on the 36 never-tuned ones); answer accuracy **57% strict, ~64% hand-graded** (`RAG-EVAL-005`, measured before those fixes, not re-measured since) |
