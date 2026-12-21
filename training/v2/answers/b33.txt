@@ -1,0 +1,36 @@
+### f001
+Under R25 Clause 14.2, a shortage of aggregate attendance between 65% and 75% may be condoned by the Institute Academic Committee on genuine and valid grounds, upon payment of the prescribed condonation fee [1].
+Procedure as per the condonation application form:
+- The student submits the Application for Condonation of Shortage of Attendance with name, roll number, department/section, percentage of attendance, period of absence, reasons and certificates of proof enclosed [5].
+- The student and both parents sign the undertaking that the details are true and correct [5].
+- The application is then routed for remarks and signatures through the Mentor, HOD, Dean, Academics and Principal [5].
+Limits:
+- Clause 14.4: attendance below 65% shall not be condoned under any circumstances [1].
+- Clause 14.5: students whose shortage is not condoned shall be detained [1].
+- Clause 14.3: attendance credit of two lecture periods per theory course is given if the student appears for that course's Sessional Examination [1].
+
+### f002
+Under R25 Clause 16.2.1, each Theory course carries forty (40) marks for Continuous Internal Evaluation (CIE) [1]. The CIE consists of:
+- Sessional Examinations (SE): 30 marks [1].
+- Class Assessment (CA): 5 marks [1].
+- Experiential Learning Assessment (ELA): 5 marks [1].
+Two Sessional Examinations, SE-I and SE-II, each of two (2) hours and carrying thirty (30) marks, are conducted as per the Academic Calendar (Clause 16.2.1.3) [1].
+The SEE carries sixty (60) marks, for a course total of 100 [1]. Under Clause 15.2.1, a student must secure at least 35% in the SEE (21 out of 60) and at least 40% of CIE and SEE together (40 out of 100) [2]. CIE marks already secured are retained and added to supplementary examination marks [2].
+
+### f003
+The member composition of the class committee is not given in these passages. A Class Review Committee is listed under Academic Affairs among the institute committees [1].
+The official Institute Committees document lists every committee's chairperson, members and convenors with their designations [2]. It is linked from the Institute Committees page [1].
+
+### f004
+Under R25 Clause 13.1.1, each student is assigned a Faculty Advisor/Mentor, one faculty member per 20 students, to guide them on academic planning, course selection and progression [1]. Mentor responsibilities in these passages:
+- Course registration: students register online through CAMS after obtaining approval from the Faculty Advisor/Mentor and the Head of the Department (Clause 13.1.2) [1].
+- NPTEL courses: help students choose appropriate courses, conduct regular doubt-clearing sessions, guide timely submission of assignments and monitor performance [4][2].
+- The Department NPTEL Coordinator and Faculty mentor of each course ensure that the student completes exam registration and submits assignments before the deadline [2].
+For NPTEL, one Faculty Mentor is generally assigned for every 60 students, and a faculty member can mentor a maximum of 2 courses [4].
+
+### f005
+Under R22, the SEE for theory courses is for 60 marks and 3 hours duration [1]. The paper pattern:
+- PART-A: 5 X 2 M = 10 M, with one compulsory question from each UNIT [1].
+- PART-B: two questions from each UNIT with internal choice ('either' 'or'), and the student answers one question from each UNIT [1].
+- A question may have a maximum of two subdivisions, (a) and/or (b) [1].
+The syllabus is divided into FIVE units, each with equal weightage [1]. The SEE is conducted by the Controller of Examinations by inviting Question Papers from the External Examiners [4].

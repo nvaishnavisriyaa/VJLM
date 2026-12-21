@@ -1,0 +1,39 @@
+### s100
+Every student can borrow a maximum of FOUR books [2].
+- Students who obtain between 70% - 80% marks can borrow one additional book (4+1) [1].
+- Students who obtain between 80% - 90% marks can borrow two additional books (4+2) [1].
+- Students obtaining 90% and above marks are eligible to borrow unlimited books [1].
+- Every member can also borrow a back volume of a journal / CD [1].
+Books are issued only to the card holder in person, at the Issue counter with the ID card [1][2]. Students detained for shortage of attendance cannot borrow books until they reregister for the next academic year [3].
+
+### s101
+Yes. The Gym is equipped with 21 modern Independent Stations [4].
+- An exclusive gymnasium of 169 Square meters is available at the Kode Venkatadri Chowdary Sports Complex (KVC Sports Complex) for students and faculty [4].
+- It is a fully equipped fitness centre with cardio, strength training, and free weights [2].
+- Separate Gym facilities are also available in both Boys and Girls hostels [4].
+
+### s102
+Yes. A separate medical Center is available with a full-time Medical Officer, Nurse, and adequate supply of medicines [2].
+- The center is also equipped with an ambulance, oxygen concentrators and cylinders for emergencies [2].
+- The institute has MOUs with Mamata Academy of Medical Sciences, Bachupally (about 4Km away) and Sri Sri Holistic Hospital, Nizampet (about 8 Km away) for medical emergencies of staff and students [2].
+
+### s103
+The AICTE IDEA (Idea Development, Evaluation & Application) Lab is an advanced innovation and prototyping facility established with the support of the All India Council for Technical Education (AICTE) [3].
+- It provides maker-space tools, electronics workbenches, 3D printers and rapid-prototyping resources [2].
+- Benefits for students include hands-on prototyping and exposure to emerging technologies such as AI, ML, IoT, Robotics and 3D Printing [4].
+- It also supports patents, startups, and industry-relevant solutions [5].
+The passages do not state the access rules for individual students. To schedule a visit to the AICTE IDEA Lab, contact the Dean — Innovation, Incubation, Entrepreneurship & Globalization [1].
+
+### s104
+The Entrepreneurship Development (ED) Cell has been in existence since August 2006 [1]. It offers incubation facilities for young entrepreneurs, guest lectures, e-Talks by entrepreneurs, idea generation workshops and seminars [1].
+Events it runs:
+- Ecficio, the annual entrepreneurship fest, conducted by ED Cell and VJ Hub with competitions, expert talks, workshops and panel discussions [3].
+- World IP Day on April 26th, with expert talks on patenting [3].
+- MSME Idea Hackathons and the My Big Idea Competition (MBIC) [4].
+- Workshops and conferences on Entrepreneurship [5].
+The ED Cell also publishes monthly reports of its events, workshops, hackathons and incubation milestones [2].
+
+### s105
+The sources here do not describe the NSS joining procedure. To ask about it, contact NSS through its email or its social media channels, which share volunteer opportunities [2].
+- NSS VNRVJIET has 330 active student volunteers from different B.Tech departments across two NSS units [5].
+- Its motto is "Personality Development through Social Service" [5].

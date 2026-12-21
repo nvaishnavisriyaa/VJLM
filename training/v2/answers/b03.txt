@@ -1,0 +1,54 @@
+### s014
+Grace marks are extra marks that can help a final-year student clear a few failed courses and qualify for the degree [2].
+Under R25:
+- They may be awarded to students who have completed the entire course work of the B.Tech. Programme but have failed in not more than three (3) courses [2].
+- The addition of such marks must enable the student to pass the concerned course(s) and qualify for the award of the Degree [2].
+- The total grace marks awarded shall not exceed 0.15% of the total maximum marks of all eight semesters, excluding marks allocated for Value Added Courses and Skill Development Courses [2].
+- Grace marks shall be awarded strictly in accordance with the guidelines issued by the Institute from time to time [1].
+
+### s015
+Under the R25 malpractice rules, copying in the examination hall from any paper, book, programmable device, smart device or other material leads to [5]:
+- Expulsion from the examination hall [5].
+- Cancellation of performance in that course and all other courses already appeared, including practicals and project work [5].
+- Not being permitted to appear for the remaining examinations of that Semester/Year, and the Hall Ticket shall be cancelled [5].
+Under R22, copying detected on the basis of internal evidence, such as during valuation or special scrutiny, is also a malpractice [2]. Any malpractice not covered by the listed clauses shall be reported to the Principal for further action [2].
+
+### s016
+CGPA is computed from course grade points, not by averaging SGPAs: CGPA = ∑ Cj ∗ Gj / ∑ Cj, where Cj is the number of credits allotted to course j and Gj the grade point of that course [3].
+For comparison, SGPA = total earned weighted grade points in a semester / total credits in a semester [1]; for example, 139 credit points over 20 credits gives SGPA = 6.95 [3].
+R25 rules for CGPA:
+- The CGPA is computed after the completion of each semester from II semester onwards [1].
+- Only the best 160 credits earned out of all registered courses are considered [3].
+- A grade lower than 'C' is not considered for CGPA computation [3].
+- The CGPA is rounded off to two decimal places and awarded only after the student earns the required 160 credits [3].
+
+### s017
+The rule differs by regulation:
+- B.Tech R25: First Class with Distinction requires passing all courses in the first appearance (regular examinations only), not being detained at any stage due to shortage of attendance or credits, and no disciplinary action during the programme [1]. A student with CGPA ≥ 7.5 who does not satisfy these conditions is placed in First Class [1].
+- B.Tech R22: First Class with Distinction is CGPA >= 8.0, with all courses passed in First Appearance within the first 4 academic years and no detention [2].
+- M.Tech R25 (approved by the 20th Academic Council): First Class with Distinction is CGPA ≥7.50 [5].
+The sources do not state a separate CGPA cut-off for Distinction under B.Tech R25.
+
+### s018
+Under R22, the letter grades and grade points are [1]:
+- O, Outstanding: >= 90.00% of marks, 10 grade points [1]
+- A+, Excellent: >= 80.00 and < 90.00, 9 grade points [1]
+- A, Very Good: >= 70.00 and < 80.00, 8 grade points [1]
+- B+, Good: >= 60.00 and < 70.00, 7 grade points [1]
+- B, Average: >= 50.00 and < 60.00, 6 grade points [1]
+- C, Pass: >= 40.00 and < 50.00, 5 grade points [1]
+- F, Fail: < 40.00, 0 grade points [1]
+- Ab, Absent: not appeared in the exam(s), 0 grade points [1]
+A student is declared passed in a semester only with a GP ≥ 5 ('C' grade or above) in every course [5].
+
+### s019
+Both F and Ab carry 0 grade points, and a student with either is deemed to have failed the course [1].
+- F (Fail): less than 40% marks in the course [1]. A student who secures an 'F' grade shall be deemed to have failed and shall reappear for the supplementary examination, as and when conducted [5].
+- Ab (Absent): a student who does not appear for the Semester End Examination in a course shall be awarded an 'Ab' grade and shall be deemed to have failed [5].
+- In both cases, the internal marks obtained in the regular examination are retained for the supplementary attempts [5].
+To pass a course you need a minimum of 'C' grade (Grade Point ≥ 5) [1].
+
+### s020
+The passages here do not give the number of credits in one semester. What they do give:
+- A student shall earn a minimum of 160 credits within a maximum of eight academic years from the date of admission to the B.Tech [1].
+- One credit corresponds to one hour of lecture/tutorial or two hours of practical per week [5].

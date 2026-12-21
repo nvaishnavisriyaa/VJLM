@@ -1,0 +1,31 @@
+### s028
+The passages here do not say whether Lateral Entry (LES) students can take Honours or a Minor. The general R25 eligibility rules are:
+- Honours: only students entering V Semester (III Year I Semester) who have passed all courses in the first attempt up to III Semester with a CGPA ≥ 7.5 are eligible to apply [1].
+- Minor: students entering IV Semester (II Year II Semester) with no active backlogs up to II Semester (I Year II Semester) are eligible to apply [4].
+- A student cannot pursue both Honours and Minor Programmes simultaneously [4].
+
+### s029
+Under R25, a Lateral Entry (LES) student gets a maximum of six (6) academic years from the year of admission into B.Tech. II Year [1].
+- The degree needs not less than three (3) and not more than six (6) academic years of study from admission into II Year [2].
+- You must register for a total of 124 credits and secure a minimum of 120 credits from II Year to IV Year, with a CGPA of not less than 5.0 [2].
+- An LES student who does not fulfil all requirements within six (6) academic years shall forfeit the seat, and the admission shall stand cancelled [1].
+- LES students are not eligible for any intermediate exit award, including the Two-Year Undergraduate Diploma Certificate [2].
+
+### s030
+Yes, with prior approval from the University through the Institute Principal [3].
+- R22: a student may be permitted to take one year break while pursuing the four-year B.Tech., after completion of II year II semester or III year II semester [1]. Approval must be sought from the JNT University well in advance through the Institute Principal, with valid reasoning and documentary evidence [1]. You re-enter in the next academic year and must finish within 8 years from admission into first year [1].
+- R25 (MEME scheme): a student may avail a break of up to four years after completion of IV Semester (II Year II Semester), subject to prior approval from the University through the Institute Principal, supported by valid justification and supporting documents [3]. The maximum duration, including any break, is eight (8) years from admission [2].
+For the startup itself, VJ Hub is the Institute's not-for-profit incubator, offering mentors, seed funding and lab access to startups [4].
+
+### s031 abstain
+I could not find this in the available VNRVJIET sources. The passages retrieved cover promotion rules and readmission after detention, not a gap-year rule. Please check the regulation document for your batch or ask the Academic Section.
+
+### s032
+The passages here do not set a maximum number of attempts for a failed course. Under R25:
+- A student who fails a course shall reappear for the supplementary examination, as and when conducted, with the internal marks remaining unchanged [1].
+- The internal marks obtained in the regular examination are retained for all such supplementary attempts [1].
+- For the Major Project, a student who fails in Phase-I or Phase-II may reappear once when the evaluation is next scheduled; after a further failure, the student reappears in the subsequent semester, as and when the evaluation is next scheduled [2].
+
+### s033
+English. Under R25, the medium of instruction for all B.Tech. Degree Programmes shall be English [1].
+This applies to all courses, content delivery in lectures, laboratories and tutorials, examinations and assessments, and seminars, presentations and project evaluations [1]. The M.Tech. programmes are also taught in English [3].

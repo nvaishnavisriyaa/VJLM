@@ -1,0 +1,42 @@
+### f016
+The Grievance Redressal Committee, constituted under AICTE regulations of 2012 under Section 23 of the AICTE Act, 1987, handles a complaint in four steps [2][1]:
+- Submit: the grievance is lodged via the portal, email or written letter [1].
+- Acknowledge: the Committee acknowledges receipt and assigns a case number [1].
+- Review: a fair, evidence-based hearing by the Grievance Redressal Committee [1].
+- Resolve: the decision is communicated, with further escalation to the JNTUH Ombudsman if needed [1].
+Grievances can be lodged online through EduPrime3, by e-mail, or in writing to The Chairman, Grievance Redressal Committee, VNRVJIET, Hyderabad – 500118 [4]. If unsatisfied with the committee's decision, the complainant can escalate directly to the JNTUH Ombudsman, with disposal within one month [5]. Identity and complaint details are protected throughout the process [2].
+
+### f017
+The specific role of the Anti-Ragging Squad is not given in these passages. They describe the Anti-Ragging and Anti-Drug Cell, which works to ensure a ragging-free and drug-free campus [1].
+- The Cell works in line with the directives of the UGC and the Hon'ble Supreme Court of India [2].
+- Awareness drives, surprise inspections, counselling support and prompt redressal of complaints are core to its functioning [2].
+- Any incident of ragging or drug abuse can be reported immediately and confidentially, and the National Anti-Ragging Helpline is 1800-180-5522 [3].
+Year-wise Anti-Ragging Committee compositions and annual Measures Taken reports are published by the Cell [3].
+
+### f018
+Under R25 Clause 29.3.1, only students entering V Semester who have passed all courses in the first attempt up to III Semester with a CGPA ≥ 7.5 are eligible to apply for the Honours Degree [1].
+Conditions for the award (Clause 29.2):
+- An additional 20 credits, over and above the minimum 160 credits for the regular B.Tech. Degree [3].
+- If more than 30% of students in a branch are eligible, seats are restricted to 30%, based on CGPA up to III Semester (Clause 29.3.2) [1].
+- Prior approval of the Faculty Mentor/Advisor and Head of the Department is mandatory before registering (Clause 29.2.8) [2].
+- A student losing eligibility for any reason, including failure in any registered course of either programme, is not awarded the Honours Degree but remains eligible for the regular B.Tech. (Clause 29.2.6) [2].
+- Honours credits are not transferred to the regular B.Tech. Degree requirements, and only courses in the approved Honours curriculum are permitted [2].
+- A student opting for Honours cannot register for a Minor Degree, and vice-versa (Clause 29.2.9) [1].
+The Honours Programme runs from V Semester up to VIII Semester [3].
+
+### f019
+Under R25 Clause 20.0, revaluation is handled by the Controller of Examinations [1]. From the examination side:
+- 20.1: the student applies for revaluation of the evaluated answer script of any Theory Course, paying the prescribed fee within the period notified by the Controller of Examinations [1].
+- 20.2: the CoE arranges the revaluation by assigning the answer script to a qualified evaluator, and the result is declared within the stipulated timeline [1].
+- 20.3: revaluation is permitted only for Theory Courses, not for Laboratory/Practical Courses, Project, Internship/Industry Oriented Mini-Project, or other non-theory components [1].
+Applications for RC/RV are made online through the Examination Portal [3], and revaluation fees are paid through the EduPrime examinations portal operated by the Examination Cell [5]. The Examination Cell publishes the revaluation windows with the examination schedule [4].
+
+### f020
+Under R25 Clause 16.7, every student must undertake either an Internship or an Industry Oriented Mini-Project as a mandatory course requirement [5].
+- 16.7.4: it is pursued during the summer vacation following the VI Semester [3].
+- 16.7.3: the student registers immediately after the VI Semester End Examinations, and the work may extend into IV Year I Semester if regular coursework is not affected [3].
+- 16.7.2: the Internship is carried out in a reputed industry, research organization, or academic institution [3].
+Evaluation:
+- 16.7.6: it is evaluated in the VII Semester through a Semester End Examination (SEE) only, for 100 marks, with no CIE [3][4].
+- 16.7.7: the SEE is a presentation and viva-voce before a committee of an External Examiner (preferably from industry), the Head of the Department, the Supervisor of the Internship/Mini-Project, the Internal Project Supervisor and a Senior Faculty Member [4].
+On credits, it cannot be covered by the credit exemption of up to 4 credits under Clause 26.2 [2]. The number of credits assigned to it is not given in these passages.

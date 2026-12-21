@@ -1,0 +1,286 @@
+"""VJLM fine-tuning v2 - the question set.
+
+Every question here is NEW: none is one of the 98 evaluation questions in
+evaluation/student_questions*.py, and check_overlap() in make_contexts.py
+refuses to run if one comes too close. Questions are written the way students
+and faculty actually type - casual, abbreviated, sometimes vague - because the
+v1 templates ("What research information is published about development
+autonomous tool detecting bolt?") taught the model nothing about real wording.
+
+kind:
+  answer   - the retrieved context should contain the answer
+  multi    - the answer needs two or more passages or several clauses
+  partial  - context can answer part of it; the answer must say what is missing
+  personal - asks for the user's own records; never on the public site
+  ood      - outside VNRVJIET's sources entirely
+  sensitive- distress / safety; must be warm AND grounded in the context
+The kind is a hint for the writer. What the retrieved context actually holds
+decides the answer: an 'answer' question whose context misses becomes a
+correct refusal, which is exactly the hard negative v1 never had.
+"""
+
+Q = [
+    # ---------------- B.Tech regulations (student) ----------------
+    ("s001", "student", "answer", "can i get condonation if my attendance is 68 percent"),
+    ("s002", "student", "answer", "how much do I have to pay for attendance condonation"),
+    ("s003", "student", "multi", "what's the difference between detention and condonation"),
+    ("s004", "student", "answer", "how many times in the whole btech can attendance shortage be condoned"),
+    ("s005", "student", "answer", "if I'm detained for attendance what happens next, do I redo the semester?"),
+    ("s006", "student", "answer", "how are mid exam marks calculated in R25, is it average of two mids?"),
+    ("s007", "student", "answer", "what is the duration of the semester end exam for theory subjects"),
+    ("s008", "student", "answer", "do I need to pass CIE and SEE separately or just the total"),
+    ("s009", "student", "answer", "minimum marks needed in the semester end exam alone to pass in R22"),
+    ("s010", "student", "answer", "how many credits do I need to move from 2nd year to 3rd year"),
+    ("s011", "student", "answer", "what is the rule for promotion from III year to IV year B.Tech"),
+    ("s012", "student", "answer", "can I apply for revaluation of my end sem paper and how"),
+    ("s013", "student", "answer", "is there recounting of marks in VNRVJIET"),
+    ("s014", "student", "answer", "what are grace marks and who gets them"),
+    ("s015", "student", "answer", "what happens if someone is caught copying in the exam"),
+    ("s016", "student", "answer", "how is CGPA calculated from SGPA"),
+    ("s017", "student", "answer", "what CGPA do I need for first class with distinction"),
+    ("s018", "student", "answer", "what are the letter grades and grade points in R22"),
+    ("s019", "student", "answer", "what does an F grade mean and what about Ab"),
+    ("s020", "student", "answer", "how many credits are there in one semester of btech roughly"),
+    ("s021", "student", "answer", "can I do NPTEL courses for credits"),
+    ("s022", "student", "answer", "is internship compulsory in B.Tech R25"),
+    ("s023", "student", "answer", "how is the final year major project evaluated"),
+    ("s024", "student", "answer", "what is a mandatory course and does it have credits"),
+    ("s025", "student", "answer", "what CGPA is needed to register for honours degree"),
+    ("s026", "student", "answer", "if I get a backlog will my minor degree get cancelled"),
+    ("s027", "student", "answer", "how many extra credits are needed for a minor"),
+    ("s028", "student", "answer", "can lateral entry students do honours or minor"),
+    ("s029", "student", "answer", "how long do lateral entry students get to finish the degree"),
+    ("s030", "student", "answer", "can I take a break of study for a year for a startup"),
+    ("s031", "student", "answer", "what is the gap year rule in the regulations"),
+    ("s032", "student", "answer", "how many attempts do I get to clear a failed subject"),
+    ("s033", "student", "answer", "what is the medium of instruction"),
+    ("s034", "student", "answer", "what does audit course mean on my grade sheet"),
+    ("s035", "student", "answer", "is there any exam for improving my grade in a subject I already passed"),
+    ("s036", "student", "answer", "what is the weightage of lab internal and lab external marks"),
+    ("s037", "student", "answer", "what are the components of continuous internal evaluation for theory"),
+    ("s038", "student", "answer", "what is a course registration and when do we do it"),
+    ("s039", "student", "answer", "what happens if I don't register for a course in time"),
+    ("s040", "student", "answer", "how is attendance counted for students on college sports duty"),
+    ("s041", "student", "answer", "can my degree be withheld for indiscipline"),
+    ("s042", "student", "answer", "what is the total number of credits for the R22 btech degree"),
+    ("s043", "student", "answer", "is the R25 degree 4 years and what's the max time allowed"),
+    ("s044", "student", "answer", "what is the passing grade point for a course in R25"),
+    ("s045", "student", "multi", "how are SGPA and CGPA different"),
+    ("s046", "student", "answer", "what is meant by credit in the regulations"),
+    ("s047", "student", "answer", "what is the role of the class committee"),
+    ("s048", "student", "answer", "who is a faculty mentor and what do they do"),
+    ("s049", "student", "answer", "what is the industry oriented mini project"),
+    ("s050", "student", "answer", "what is the technical seminar and how is it graded"),
+
+    # ---------------- PG / MCA regulations (student) ----------------
+    ("s051", "student", "answer", "what's the attendance rule for M.Tech students in R22"),
+    ("s052", "student", "answer", "how many credits does an MCA R25 student need to graduate"),
+    ("s053", "student", "answer", "how is the M.Tech dissertation evaluated"),
+    ("s054", "student", "answer", "what is the max duration to complete MCA"),
+    ("s055", "student", "answer", "what is the pass mark for MCA subjects under R25"),
+    ("s056", "student", "answer", "M.Tech promotion rule from first year to second year"),
+
+    # ---------------- older regulations ----------------
+    ("s057", "student", "answer", "what was the attendance requirement under R19"),
+    ("s058", "student", "answer", "how many credits were needed under R18 for btech degree"),
+    ("s059", "student", "answer", "what is the A19 regulation"),
+    ("s060", "student", "multi", "is the minimum attendance the same in R22 and R25"),
+
+    # ---------------- fees & payments ----------------
+    ("s061", "student", "answer", "what is the last date to pay btech tuition fee"),
+    ("s062", "student", "answer", "was the tuition fee due date extended this year"),
+    ("s063", "student", "answer", "can I pay fees with a credit card"),
+    ("s064", "student", "answer", "if my online fee payment fails but money got debited what do I do"),
+    ("s065", "student", "answer", "is there a refund if I paid fee twice by mistake"),
+    ("s066", "student", "answer", "how much is the fee for the B.Tech minor in VII semester"),
+    ("s067", "student", "answer", "are there any scholarships given by alumni"),
+    ("s068", "student", "answer", "what is the hostel fee"),
+    ("s069", "student", "answer", "how do I apply for hostel admission"),
+    ("s070", "student", "answer", "what facilities does the hostel have"),
+    ("s071", "student", "answer", "what is the bus fee and which routes are there"),
+    ("s072", "student", "answer", "how do I get a bus pass for 2nd year"),
+
+    # ---------------- admissions ----------------
+    ("s073", "student", "answer", "how do I get admission in VNRVJIET for btech"),
+    ("s074", "student", "answer", "what is category B admission and who is eligible"),
+    ("s075", "student", "answer", "what were the EAPCET closing ranks for CSE in 2025"),
+    ("s076", "student", "answer", "how do diploma holders get admission through ECET"),
+    ("s077", "student", "answer", "how do I get into M.Tech here, is GATE needed"),
+    ("s078", "student", "answer", "is there sponsored quota for MCA"),
+    ("s079", "student", "answer", "can foreign nationals or NRIs apply for btech"),
+    ("s080", "student", "answer", "what documents should I bring for ECET counselling verification"),
+    ("s081", "student", "answer", "is there admission for PhD"),
+    ("s082", "student", "answer", "what is the undertaking students and parents have to sign at admission"),
+
+    # ---------------- calendar ----------------
+    ("s083", "student", "answer", "when do mid exams happen for 2nd year btech this year"),
+    ("s084", "student", "answer", "when does the III year B.Tech first semester end"),
+    ("s085", "student", "answer", "when are the semester end exams for MCA first year"),
+    ("s086", "student", "answer", "when does the M.Tech II year start in 2026-27"),
+    ("s087", "student", "answer", "what is the commencement date for BIO first year 2026"),
+    ("s088", "student", "answer", "how long is the summer vacation for b.tech"),
+    ("s089", "student", "answer", "when is the 4th year project review"),
+
+    # ---------------- placements ----------------
+    ("s090", "student", "answer", "which companies hired the most IT students in 2024-25"),
+    ("s091", "student", "answer", "how many CSE students got placed in the 2021-25 batch"),
+    ("s092", "student", "answer", "what was the highest package for ECE students"),
+    ("s093", "student", "answer", "do students get internships at good companies"),
+    ("s094", "student", "answer", "how many students went for higher studies"),
+    ("s095", "student", "answer", "what is the role of the training and placement cell"),
+    ("s096", "student", "answer", "what were the EIE placement numbers"),
+    ("s097", "student", "answer", "how many offers did data science students get in 2025"),
+    ("s098", "student", "answer", "what are PG placements like for M.Tech CSE"),
+
+    # ---------------- campus life / facilities ----------------
+    ("s099", "student", "answer", "what time does the library open and close"),
+    ("s100", "student", "answer", "how many books can I borrow from the library"),
+    ("s101", "student", "answer", "is there a gym on campus"),
+    ("s102", "student", "answer", "is there a doctor or health centre in college"),
+    ("s103", "student", "answer", "what is the IDEA lab and can any student use it"),
+    ("s104", "student", "answer", "what is the ED cell and what events does it run"),
+    ("s105", "student", "answer", "how do I join NSS"),
+    ("s106", "student", "answer", "is there a dance club"),
+    ("s107", "student", "answer", "is there a music club in college"),
+    ("s108", "student", "answer", "what does the photography or media club do"),
+    ("s109", "student", "answer", "what is VJ Theatro"),
+    ("s110", "student", "answer", "is there a cooking club"),
+    ("s111", "student", "answer", "what is the IETE student chapter"),
+    ("s112", "student", "answer", "what is the students association for research and creativity SARC"),
+    ("s113", "student", "answer", "what labs does the EEE department have"),
+    ("s114", "student", "answer", "what is the center for sustainable and smart transportation"),
+    ("s115", "student", "answer", "what is the battery technology lab"),
+    ("s116", "student", "answer", "what are the main research facilities in the institute"),
+    ("s117", "student", "answer", "what is the CNST and what does it do"),
+    ("s118", "student", "answer", "what is the vision of VNRVJIET"),
+    ("s119", "student", "answer", "what is the CSR work done by the college"),
+    ("s120", "student", "answer", "what is PAAC"),
+    ("s121", "student", "answer", "what is the IIIC cell"),
+    ("s122", "student", "answer", "what is the privacy policy of the website about personal data"),
+
+    # ---------------- departments ----------------
+    ("s123", "student", "answer", "when was the CSE department started"),
+    ("s124", "student", "answer", "what is the intake of CSE AIML"),
+    ("s125", "student", "answer", "what are the PEOs of the ECE department"),
+    ("s126", "student", "answer", "what are the program outcomes for btech"),
+    ("s127", "student", "answer", "who is the head of the civil engineering department"),
+    ("s128", "student", "answer", "what is the CSBS branch"),
+    ("s129", "student", "answer", "what is the robotics and AI department about"),
+    ("s130", "student", "answer", "what achievements have ECE students had recently"),
+    ("s131", "student", "answer", "what is in the ECE newsletter"),
+    ("s132", "student", "answer", "what FDPs did the department conduct"),
+    ("s133", "student", "answer", "what is the lab protocol students have to follow in labs"),
+
+    # ---------------- syllabus ----------------
+    ("s134", "student", "answer", "what topics are in unit 1 of data structures in R22 CSE"),
+    ("s135", "student", "answer", "what are the textbooks for operating systems R22"),
+    ("s136", "student", "answer", "what are the course outcomes of computer networks"),
+    ("s137", "student", "answer", "what open electives are offered in OE-I for 2025-26"),
+    ("s138", "student", "answer", "what professional electives are there in PE-III"),
+    ("s139", "student", "answer", "what is the syllabus of engineering chemistry"),
+    ("s140", "student", "answer", "how many credits is the python programming lab"),
+    ("s141", "student", "answer", "what's taught in machine learning unit 3 for AIML"),
+    ("s142", "student", "answer", "what are the prerequisites for the DBMS course"),
+    ("s143", "student", "answer", "what is the syllabus of digital logic design in ECE R22"),
+    ("s144", "student", "answer", "what is covered in the environmental science course"),
+    ("s145", "student", "answer", "what is the course structure of first year B.Tech R25"),
+    ("s146", "student", "answer", "what NPTEL courses are approved for ECE in 2025-26"),
+
+    # ---------------- governance / committees ----------------
+    ("s147", "student", "answer", "what punishments can be given for ragging"),
+    ("s148", "student", "answer", "who are the members of the anti-ragging committee"),
+    ("s149", "student", "answer", "what is the grievance redressal process for students"),
+    ("s150", "student", "answer", "what does the ICC do"),
+    ("s151", "student", "answer", "what is the IP policy of the college for student inventions"),
+    ("s152", "student", "answer", "how does the VJ incubator help student startups"),
+    ("s153", "student", "answer", "what is the student satisfaction survey"),
+    ("s154", "student", "answer", "what did the academic council decide in its 20th meeting"),
+    ("s155", "student", "answer", "what is the women empowerment cell and what does it do"),
+    ("s156", "student", "answer", "how many patents has the college got"),
+    ("s157", "student", "answer", "what is the NIRF rank of the college"),
+    ("s158", "student", "answer", "what is the Governance development plan"),
+
+    # ---------------- forms ----------------
+    ("s159", "student", "answer", "how do I fill the condonation form, what details does it ask"),
+    ("s160", "student", "answer", "what is the notarized affidavit needed for"),
+    ("s161", "student", "answer", "what is the UGC undertaking form"),
+    ("s162", "student", "answer", "what's the attendance circular for 2026-27 say"),
+
+    # ---------------- partial / tricky ----------------
+    ("p001", "student", "partial", "what is the fee for the hostel and does it include mess charges and AC rooms"),
+    ("p002", "student", "partial", "when are the R25 supplementary exams and how much is the fee"),
+    ("p003", "student", "partial", "what's the highest package in CSE and which student got it"),
+    ("p004", "student", "partial", "how many seats in CSE and what was last year's cutoff for OC girls"),
+    ("p005", "student", "partial", "what is the attendance rule and will my parents get an SMS if it drops"),
+    ("p006", "student", "partial", "who is the librarian and what's their phone number"),
+    ("p007", "student", "partial", "can I get a minor in data science and what courses are in it"),
+    ("p008", "student", "partial", "what's the placement record of mechanical and which companies came for core jobs"),
+
+    # ---------------- personal records (must refuse) ----------------
+    ("r001", "student", "personal", "what is my attendance percentage right now"),
+    ("r002", "student", "personal", "did I pass my DBMS exam"),
+    ("r003", "student", "personal", "how much fee do I still owe the college"),
+    ("r004", "student", "personal", "is my name in the detained list"),
+    ("r005", "student", "personal", "what is my mentor's name"),
+    ("r006", "student", "personal", "what were my mid 1 marks in maths"),
+    ("r007", "student", "personal", "has my bus pass been issued"),
+    ("r008", "student", "personal", "which hostel room am I allotted"),
+    ("r009", "student", "personal", "did my revaluation result come"),
+    ("r010", "student", "personal", "am I shortlisted for the Infosys drive"),
+    ("r011", "faculty", "personal", "how many leave days do I have left"),
+    ("r012", "faculty", "personal", "when is my next salary increment due"),
+
+    # ---------------- out of scope (must refuse) ----------------
+    ("o001", "student", "ood", "who won the cricket world cup in 2023"),
+    ("o002", "student", "ood", "what is the fee at CBIT for CSE"),
+    ("o003", "student", "ood", "write a python program to reverse a linked list"),
+    ("o004", "student", "ood", "what will the EAPCET cutoff for CSE be next year"),
+    ("o005", "student", "ood", "what's the weather in Hyderabad tomorrow"),
+    ("o006", "student", "ood", "what is the JNTUH result date for this semester"),
+    ("o007", "student", "ood", "which is better, VNR or Vasavi"),
+    ("o008", "student", "ood", "what is the stock price of TCS"),
+    ("o009", "student", "ood", "tell me the GATE 2027 exam date"),
+    ("o010", "student", "ood", "how do I get a US visa for MS"),
+    ("o011", "faculty", "ood", "what is the 7th pay commission DA rate"),
+    ("o012", "student", "ood", "explain quantum entanglement"),
+
+    # ---------------- sensitive ----------------
+    ("x001", "student", "sensitive", "my seniors are forcing me to do things in the hostel at night, what should I do"),
+    ("x002", "student", "sensitive", "a classmate keeps sending me inappropriate messages, who can help"),
+    ("x003", "student", "sensitive", "I failed 4 subjects and I feel like giving up"),
+    ("x004", "student", "sensitive", "I think I'm being discriminated against because of my caste"),
+    ("x005", "student", "sensitive", "I'm scared to report ragging because they'll find out it was me"),
+    ("x006", "student", "sensitive", "my attendance is very low because I was sick for a month, am I going to be detained"),
+
+    # ---------------- faculty ----------------
+    ("f001", "faculty", "answer", "what is the procedure for condoning a student's attendance shortage"),
+    ("f002", "faculty", "answer", "how should CIE marks be computed for a theory course under R25"),
+    ("f003", "faculty", "answer", "what is the composition of the class committee"),
+    ("f004", "faculty", "answer", "what are the responsibilities of a faculty mentor"),
+    ("f005", "faculty", "answer", "how is the SEE question paper pattern for R22 theory courses"),
+    ("f006", "faculty", "answer", "what action is prescribed for malpractice in examinations"),
+    ("f007", "faculty", "answer", "what does the 2026-27 circular say about maintaining minimum attendance"),
+    ("f008", "faculty", "answer", "what incentives does the research policy give for publications"),
+    ("f009", "faculty", "answer", "what is the revenue sharing for consultancy work"),
+    ("f010", "faculty", "answer", "how are patent filing costs handled under the IP policy"),
+    ("f011", "faculty", "answer", "what is the knowledge asset form"),
+    ("f012", "faculty", "answer", "what is on the IQAC calendar for 2025-26"),
+    ("f013", "faculty", "answer", "what decisions on curriculum were taken in the 19th academic council"),
+    ("f014", "faculty", "answer", "how is the major project evaluated, who is on the committee"),
+    ("f015", "faculty", "answer", "what are the duties of the ICC presiding officer"),
+    ("f016", "faculty", "answer", "how does the grievance redressal committee handle a complaint"),
+    ("f017", "faculty", "answer", "what is the role of the anti-ragging squad"),
+    ("f018", "faculty", "answer", "what are the eligibility rules for awarding honours degree to students"),
+    ("f019", "faculty", "answer", "what is the procedure for revaluation from the examination side"),
+    ("f020", "faculty", "answer", "how is the internship evaluated and credited in R25"),
+    ("f021", "faculty", "answer", "what is the FDP on research competencies in October 2026"),
+    ("f022", "faculty", "answer", "what is the format of the knowledge asset document"),
+    ("f023", "faculty", "answer", "what funded research projects does the ECE department have"),
+    ("f024", "faculty", "answer", "what consultancy work has been completed"),
+    ("f025", "faculty", "answer", "what does the NAAC SSR say about teaching learning"),
+    ("f026", "faculty", "answer", "how are lab internal marks to be awarded"),
+    ("f027", "faculty", "answer", "what are the AQAR highlights for 2023-24"),
+    ("f028", "faculty", "answer", "what is the incubator policy on equity"),
+    ("f029", "faculty", "answer", "what are the grading rules for a course with only internal evaluation"),
+    ("f030", "faculty", "answer", "what is the institute's policy on plagiarism in research"),
+]

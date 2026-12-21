@@ -1,0 +1,34 @@
+### s046
+The passages here do not give the definition of a single credit. Related terms from the R25 regulations:
+- Credit Point: the product of the grade point obtained and the credits assigned to a course [2].
+- Credit Based Semester System (CBSS): a system prescribing the number of credits required for the award of the Degree [2].
+- Credit Transfer: granting of credits for approved courses completed through recognized MOOC platforms such as SWAYAM-NPTEL [2].
+For the B.Tech, a student registers for courses totaling 164 credits and must earn a minimum of 160 credits [3].
+
+### s047
+The passages here do not describe the role of a class committee.
+The Institute does have a Class Review Committee, listed under Academic Affairs alongside the Academic Council and Board of Studies [2]. The academic calendar abbreviates it as CRC-Class Review Committee [5]. Detailed members and roles for all committees are published in the official committees document [2].
+
+### s048
+A Faculty Advisor/Mentor is a faculty member assigned to guide a group of students on academic planning, course selection and progression through the programme [4].
+- Each student is assigned one, at one faculty member per 20 students [1].
+- You need your Faculty Advisor/Mentor's approval, along with the Head of the Department's, to register online for your courses [1].
+- Prior approval of the Faculty Mentor/Advisor and Head of the Department is also mandatory before registering for the Honours Programme [3].
+
+### s049
+An Industry Oriented Mini-Project is a credit-based project aligned with industry or applied research [5]. Under R25:
+- It is carried out in collaboration with an industry relevant to the student's specialization [2].
+- It is an alternative to the Internship, pursued during the summer vacation following the VI Semester (III Year II Semester) [2].
+- You submit a detailed project report covering the problem statement, methodology, outcomes and learning reflections [2].
+- It is evaluated in the VII Semester (IV Year I Semester) through a Semester End Examination (SEE) only, for a total of 100 marks [2].
+Under R22 it is registered after the IV semester End Examinations and evaluated for 100 marks in the VI semester, with NO internal marks (NO CIE) [3].
+
+### s050 drop
+The only seminar passage is OCR text with the spaces between words lost ("Thecomponentshallcarry"), so neither validate.py nor rag/answer.attribute can verify an answer against it. Fix the extraction of 20th AC minutes, then re-run make_contexts.py s050.
+
+### s051
+Under the M.Tech. R22 regulations, you must maintain a minimum of 75% attendance in ALL THE COURSES, including mandatory audit courses [2].
+- Shortage of attendance up to a maximum of 10%, i.e. attendance between 65% to 75% in each course, may be condoned by the Institute Academic Committee, considering the days of attendance in sports, games, NCC, NSS activities and Medical grounds [2].
+- Shortage of attendance below 65% shall in NO CASE be condoned, and a stipulated fee is payable towards condonation [4].
+- A student whose shortage is not condoned in a course is 'DETAINED' in that course and is not eligible to write the SEE [4].
+- For promotion to the next semester, you must have put in a minimum of 75% attendance in at least 03 theory courses, excluding mandatory audit courses [3].

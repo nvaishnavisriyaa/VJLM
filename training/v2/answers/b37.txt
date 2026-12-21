@@ -1,0 +1,37 @@
+### f021
+The FDP is Developing Research Competencies: From Idea to Research Paper, held 05th – 09th October, 2026 [1].
+- Coordinator: Dr. G.L.N.Jayaprada, Sr.Asst.Professor, CSE-(CyS, DS) and AI&DS [1].
+- Co-Coordinators: Dr. V.Radhika and Mrs.K.Naga Sandhya, Assistant Professors [1].
+- Patrons include Dr. B.Chennakesava Rao, Principal, Dr.S.Rajendra Prasad, Dean Admin, and Dr.P.V.Siva Kumar, HoD [1].
+Participation rules [1]:
+- Register in advance through the google form, and attend all sessions [1].
+- Participation is offline, and participants can bring their own laptops for hands-on sessions [1].
+- There is no registration fee [1].
+
+### f022
+The Knowledge Asset 2015-16 instructions specify the faculty profile format [1]:
+- Font: Times New Roman, Font size-12, in a Single Column [1].
+- Margins: 1 inch on 4 sides [1].
+- Headings in Bold, Font 14, and Subheadings in Bold, Font 12, with single line spacing [1].
+- Content: a brief profile should be given, and no criteria should be deleted; mention them as Nil or Not Applicable instead [1].
+- Photographs: only the passport size photo [1].
+Completed profiles include sections for Sponsored research Projects, Consultancy Projects, Awards / Honors received, Membership and Patents [4]. Knowledge Asset is listed under Editorial & Communications among the institute committees [3].
+
+### f023
+The ECE department lists 51 funded projects worth Rs. 9.21 crores from DRDO, UGC, AICTE, DST and ITRA [2]. Examples from the department's project records:
+- 2012-13, total sanctioned Rs. 51.41 Lakhs: Design and Development of System for ECG waveform characterization and processing, AICTE/RPS, PI Dr.Y.PadmaSai, Rs. 8.25 lakh, 3 Years, Completed [4].
+- 2012-13: Advanced Digital Signal Processing and Processors Lab, AICTE / MODROBS, Dr.Y.PadmaSai, Rs. 9.00 lakh, Completed [4].
+- 2016-17: Development and Implementation of Automized System for the detection of Sleep Disorders using EEG Analysis, UGC Minor, Mr. Vijaya Kumar Gurrala, Rs. 4.40 lakh, 2 Years, Completed [5].
+
+### f024
+Completed consultancy projects listed in faculty profiles:
+- Design of industrial building at Narsapur for M/s Divyashakthi granites Ltd., 2005-06, Rs. 0.50 lakh, Completed [4].
+- Design & Testing of materials for M/s Maytas Infra Limited & others (2006-07), M/s Hi-rise Projects (2007-08), M/s SRR Projects PVt Ltd (2008-09) and M/s Abhaya homes (2009-10), all Completed [4].
+- Design of Industrial Shed for Velegonda Tunnel Project, Coastal Projects Hyderabad, 2008, Rs. 1,25,000/-, Completed [5].
+- In-house projects at VNRVJIET: Mezzanine Floor for the T&P cell, the Student Activity Centre, proof checking of D-Block and of the Hostel block, all Completed [5].
+- Third Party Quality Control works for GHMC, 2017-23, 2 Crores, listed as Ongoing [5].
+The Civil department page has a Consultancy Work Completed section with the full list [3]. Institute-wide consultancy totals are not given in these passages.
+
+### f025
+The NAAC SSR's teaching-learning content is not given in these passages, only its section headings. Section 2.3.2 covers the teaching-learning methods used by teachers: lecture method, interactive method, project-based learning, computer-assisted learning, experiential learning, seminars and others [3]. Section 2.6 covers Best Practices in Teaching-Learning, including 2.6.1 on significant innovations in teaching, learning and evaluation [5].
+The SSRs for the II and III Cycles are published under NAAC Reports on the IQAC page [1].

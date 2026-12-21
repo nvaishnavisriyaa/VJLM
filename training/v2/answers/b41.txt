@@ -1,0 +1,44 @@
+### t015
+Under the R25 Malpractice Rules (Table A1), copying in the examination hall from any paper, book, programmable device, smart device, palm computer or other relevant material attracts [5]:
+- Expulsion from the examination hall [5].
+- Cancellation of performance in that course and all other courses already appeared, including practicals and project work [5].
+- No permission to appear for the remaining examinations of that Semester/Year, and cancellation of the Hall Ticket [5].
+Related offences in the same table:
+- Unauthorized access to, copying, or circulation of question papers or confidential examination material before the examination, in physical or electronic form, is malpractice under A1.4 [1].
+- Leaving the hall with the answer script, or tearing or photographing it, leads to expulsion and cancellation of performance in that course and all others already appeared [4].
+- Impersonation leads to expulsion, debarment from the examination and forfeiture of the seat for the impersonating student [5].
+Under R22, copying detected on internal evidence during valuation or special scrutiny is also treated as malpractice [2].
+
+### t023
+Under R25 Clause 16.8, the Major Project runs from VII Semester into VIII Semester in two stages, Phase-I and Phase-II, each carrying one hundred (100) marks [1].
+Phase-I:
+- 16.8.3.2: CIE for forty (40) marks, based on two seminars evaluated as per the format approved by the Dean of Academics [4].
+- The Evaluation Committee is the Head of the Department, the Project Supervisor and a Senior Faculty Member [4].
+- 16.8.3.4: SEE for sixty (60) marks by the Head of the Department, the Project Supervisor and one Senior Faculty Member [4].
+Phase-II:
+- 16.8.4.1: CIE for forty (40) marks by the same Evaluation Committee, again based on two seminars [4][5].
+- 16.8.4.3: of the 40 CIE marks, twenty (20) are awarded by the Internal Evaluation Committee and twenty (20) by the Project Supervisor [5].
+- 16.8.4.4: SEE for sixty (60) marks in the form of a viva-voce examination [5].
+Under 16.8.5, Phase-I and Phase-II continue the same topic, which must be distinct from the Internship or Mini-Project topic [5]. Under R22, the project was likewise evaluated for 200 marks across stage-I and stage-II, each with CIE and SEE [3].
+
+### t025
+Under R25 Clause 29.3.1, students entering V Semester who have passed all courses in the first attempt up to III Semester with a CGPA ≥ 7.5 are eligible to apply for Honours [1].
+- 29.2.2: a minimum CGPA of 7.5 must be maintained in each semester from V to VIII, and at the completion of the regular B.Tech. [2].
+- 29.3.2: if more than 30% of students in a branch are eligible, seats are restricted to 30%, based on CGPA up to III Semester [1].
+- 29.2.1: the Honours Degree requires an additional 20 credits over the minimum 160 credits [2].
+- 29.2.8: prior approval of the Faculty Mentor/Advisor and Head of the Department is mandatory before registering [4].
+- 29.6.1: a student cannot pursue both Honours and Minor Programmes simultaneously [5].
+
+### t032
+The passages here do not set a maximum number of attempts for a failed course. The R25 provisions are:
+- 22.5.2: the internal marks obtained in the regular examination are retained for all supplementary attempts [1].
+- 22.5.3: a student who does not appear for the SEE in a course is awarded an 'Ab' grade and deemed to have failed [1].
+- 22.7.2: if a student clears all courses of a semester after subsequent attempts, the SGPA is displayed on the grade memorandum of the attempt in which the last pending course was cleared [1].
+- 16.8.6.3: a student who fails Major Project Phase-I or Phase-II may reappear once when the evaluation is next scheduled, and after a further failure reappears in the subsequent semester [2].
+
+### t040
+A separate R25 clause for sports duty is not given in these passages. Under Clause 14.2, a shortage of aggregate attendance between 65% and 75% may be condoned by the Institute Academic Committee on genuine and valid grounds, upon payment of the prescribed condonation fee [1].
+- The 20th Academic Council minutes (2025) record a rule under which a shortage of up to 10%, i.e. 65%-75%, may be condoned on genuine medical or approved valid grounds, including sports, games, NCC and NSS [4].
+- Under that rule, attendance is calculated separately for each registered course, and below 65% in any course leads to detention for that course [4].
+- 14.1: under R25, 75% aggregate attendance in all registered courses is required to appear for the SEE [1].
+- 14.3: attendance credit of two lecture periods per theory course is given for appearing in that course's Sessional Examination [1].

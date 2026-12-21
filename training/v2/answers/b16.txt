@@ -1,0 +1,31 @@
+### s094
+The sources here do not give an overall count of students who went for higher studies. They give year-wise lists for the Department of Information Technology:
+- 2017-2018: students were admitted to MS (Computer Science) at San Jose State University, California State University and the University of Buffalo, among others [2].
+- 2018-2019: admissions included M.Tech CSE at Manipal Academy of Higher Education, an MBA at Swinburne University of Technology, and MSIT at IIIT Hyderabad [4].
+The full yearly totals are not given in these passages.
+
+### s095
+The Training & Placement Cell aims to turn students into professionals through mentoring, training, and real industry connect that opens real doors [2].
+- For the 2026 Batch, it reports a ₹65 LPA highest package, 1,974 total offers and 153 companies, with the season in progress [2].
+- It publishes year-wise placement data, stating that every number comes directly from verified placement records [2].
+- It lists key recruiters each season, such as Infosys (SP), TCS Ninja and Capgemini (SSE) in 2025 [3].
+A formal list of the cell's duties is not given in these passages.
+
+### s096
+For the 2026 season, EIE had 110 placement offers, with recruiters including Infosys, TCS Digital, Medha Servo and Constelli [1].
+- The EIE department brochure lists high packages such as Amazon at Rs 45.7 Lakhs per Annum and Rs 23 Lakhs per Annum, Analog Devices at Rs 18 Lakhs per Annum and JPMC at Rs 14 Lakhs per Annum [4].
+- The brochure also states that core companies recruited a greater number of students this year compared to previous years [4].
+
+### s097 abstain
+I could not find this in the available VNRVJIET sources. The department page links to "2025 DS Placements", but the offer count itself is not in the retrieved passages.
+
+### s098
+M.Tech CSE (intake 12) placements are described as 100% Placements Opportunities, with pay packages between 3 LPA to 18 LPA [1].
+- PG students received offers from BOSCH Corporation, Accenture, Infosys, Tata Consultancy Services (TCS), Hyundai Mobis and GE Corporation, among others [1].
+- NCR offered 12 LPA to 2024 batch students [1].
+- In the consolidated PG list, NCR offers of 14L appear for the 2021-22 and 2022-23 batches, and the 2023-24 batch includes TCS at 7.8 LPA and FACE Prep at 6 LPA [4].
+
+### s099
+The Central Library is open from 8.00 a.m. to 8.00 p.m. on all working days [1].
+- During semester-end examinations, it is open from 9.00 a.m. to 4.00 p.m. [1].
+- The digital library has 20 computers with internet access from 8 a.m. to 8 p.m. [2].

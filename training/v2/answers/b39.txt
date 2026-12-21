@@ -1,0 +1,24 @@
+### t001
+Yes. Under R25 Clause 14.2, a shortage of aggregate attendance between 65% and 75% may be condoned by the Institute Academic Committee on genuine and valid grounds, upon payment of the prescribed condonation fee [1]. 68% is between 65% and 75%, so the shortage may be condoned, but only on genuine and valid grounds [1].
+Procedure:
+- The application for condonation of shortage of attendance records the period of absence, reasons, finalized attendance percentage and supporting documents enclosed [5].
+- The applicant signs an undertaking that, if any document is found false or incorrect, the application may be rejected [4].
+- The undertaking also commits the student to maintain at least 75% attendance during the remaining period of study [4].
+Related clauses:
+- 14.1: 75% aggregate attendance across all registered courses is required to appear for the SEE [1].
+- 14.4: attendance below 65% shall not be condoned under any circumstances [1].
+- 14.5: a student whose shortage is not condoned shall be detained [1].
+
+### t006
+Not simply. For R25 theory courses, Clause 16.2.2.7 takes the average of the best two scores from three assessments, the two Sessional Examinations and the CBT, together with the other internal components [4].
+- 16.2.2.6: the CBT marks are treated as equivalent to one Sessional Examination for computing internal marks [4].
+- The CBT has thirty (30) MCQs of one (1) mark each, with no negative marking [4].
+- 16.2.2.8: a student absent for a Sessional Examination is awarded zero (0) marks for that examination [4].
+Under Clause 16.2.1.8, the total CIE of forty (40) marks is the sum of the average of the Sessional Examinations, the average of the Class Assessment and the average of the Experiential Learning Assessment [1]. The two CA assessments average to five (5) marks, and the two ELAs to five (5) marks [1].
+For Drawing and Design courses, Clause 16.4.1.5 uses the plain average of the two Sessional Examinations, each for twenty (20) marks [2].
+
+### t012
+Yes, for theory courses: under R25 Clause 20.1, a student may apply for revaluation of the evaluated answer script of any Theory Course by paying the prescribed fee within the period notified by the Controller of Examinations [1].
+- 20.2: the CoE assigns the answer script to a qualified evaluator, and the result is declared within the stipulated timeline [1].
+- 20.3: revaluation is not permitted for Laboratory/Practical Courses, Project, Internship/Industry Oriented Mini-Project, or other non-theory components [1].
+- Applications for recounting/revaluation (RC/RV) are made through the online portal on the Examination Portal [3].

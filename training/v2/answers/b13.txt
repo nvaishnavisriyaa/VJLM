@@ -1,0 +1,34 @@
+### s076
+Diploma holders are admitted directly into the III Semester (II Year I Semester) of the B.Tech. Degree Programme under the Lateral Entry Scheme [1].
+- Admission is based on the rank secured in the Engineering Common Entrance Test [ECET (for Diploma Holders)] conducted by the Government of Telangana [1].
+- Candidates must also comply with the other admission criteria prescribed in the Government Orders in force [1].
+Department pages state the same in short: Diploma holders can join 2nd year via TS ECET lateral entry [2].
+
+### s077
+M.Tech admissions are made through PGECET / GATE [1].
+So GATE is one route and PGECET is the other; these passages do not say that GATE is compulsory.
+- The M.Tech programmes are 2 Years long [1].
+- Applications involve uploading the required documents and paying the application fee online [2].
+The eligibility marks and seat categories for M.Tech are not given in these passages.
+
+### s078
+The sources here do not mention a sponsored quota for MCA. What they do say:
+- MCA admissions are made through ICET [2].
+- Categories A and B are available, with TAFRC-notified fees [2].
+- M.Tech (CSE) and MCA additionally offer self-financed seats [1].
+
+### s079
+Yes. VNRVJIET welcomes Foreign Nationals, Overseas Citizen of India, Person of Indian Origin and Children of Indian Workers in Gulf Countries applicants under the supernumerary quota [5].
+- Foreign Nationals, OCI / PIO holders and Children of Indian Workers in Gulf countries (CIWG) are admitted under the supernumerary quota with USD-tier tuition [3].
+- NRI / NRI Sponsored / Foreign admissions pay branch-tier tuition of $ 5,000 PA (AID, BIO, CSB, CSC, CSD, CSE, CSM, CSO, ECE, EVL, IT, RAI) or $ 3,500 PA (AE, CE, EEE, EIE, ME) [4].
+- The International Student Application 2026-27 is for FN, OCI and CIWG applicants, and should not be used for NRI / NRI Sponsored / Management quota admissions [2].
+- International applicants need 10+2 equivalent with MPC (or BiPC for Biotechnology) [1].
+
+### s080 abstain
+I could not find this in the available VNRVJIET sources. The passages here cover ECET lateral entry and the admissions contacts, but not the list of documents for counselling verification. The admissions team can be reached for clarification on documents or counselling.
+
+### s081
+Yes. VNRVJIET offers Full-time and Part-time Ph.D programmes across engineering and allied disciplines [2].
+- Admissions are through UGC / GATE / JNTUH entrance and an institute-level Research Aptitude Test [2].
+- The programmes are AICTE Approved and take 3–6 Years [3].
+- Full-time scholars receive a stipend, and part-time options suit working professionals [2].

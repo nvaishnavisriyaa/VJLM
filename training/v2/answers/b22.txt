@@ -1,0 +1,30 @@
+### s130
+The passages do not list specific recent achievements by ECE students. The department notes active student participation in hackathons, technical fests, and national competitions [1].
+- The department offers two B.Tech programmes, ECE and Electronics Engineering (VLSI Design & Technology), plus M.Tech programmes in VLSI System Design and Embedded Systems [3].
+
+### s131
+The contents of the ECE newsletter are not given in these passages. The issues listed are:
+- Newsletter V3 I3 — April–June 2024 and V3 I4 — July–September 2024 [1].
+- Newsletter V4 I1 — October–December 2024 and V4 I2 — January–March 2025 [1].
+
+### s132
+The question does not name a department, and the passages cover several:
+- Information Technology: Workshops/FDP conducted were 1 in 2023-24, 4 in 2022-23 and 4 in 2021-22 [3].
+- Biotechnology and Mathematics & Management Sciences each list a Research Methodology FDP, on research methodology, publication, and grant writing [4][5].
+- The CSE department page links to its FDP Data 2025-26 [2].
+
+### s133
+Lab protocols are published department-wise, such as the VNR Lab Protocol for Physics and for Automobile Engineering [1]. The EAE lab protocol lists these general laboratory safety rules [2]:
+- Maintain discipline and be regular to the laboratory [2].
+- Carry the observation book and record to the laboratory [2].
+- Follow proper dress code, and tie back long hair or loose clothes [2].
+- Keep the work area clear of all materials except those needed for your work, and keep extra books and purses away from equipment [2].
+
+### s134 abstain
+I could not find this in the available VNRVJIET sources. The passages show that Data Structures (22ES1CS102) is a II Semester course in R22 CSE, but they do not include its unit-wise syllabus.
+
+### s135
+For Operating Systems in R22, the textbooks listed are:
+- Operating System Concepts, Abraham Silberchatz, Peter B. Galvin, Greg Gagne, 7th Edition, John Wiley [1][3].
+- UNIX: Concepts and Applications, Sumitabha Das, 4th Edition, Tata McGraw-Hill [1][3].
+Reference books include Operating Systems - A Concept Based Approach by D. M. Dhamdhere and Operating Systems: A Modern Perspective by Gary J. Nutt [1]. The lists vary by branch: the CSBS syllabus also lists Modern Operating Systems, Andrew S. Tanenbaum, 3rd Edition, Pearson Education [5].

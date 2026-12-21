@@ -1,0 +1,43 @@
+### s118
+The vision statement itself is not given in these passages. They give the institute's objectives, which include:
+- Enabling students to cultivate a well-rounded personality with a global vision and a strong sense of social responsibility [5].
+- Achieving academic excellence by continuously updating the curriculum on advanced frontiers of knowledge and facilitating experiential learning through ICT [5].
+- Promoting knowledge exploration through innovation and research, catering to the diverse needs of society [5].
+- Maintaining global standards in education, training and services [1].
+VNR VJIET was established by Vignana Jyothi in 1995 at Bachupally, Hyderabad, and its perspective is shaped by the vision of Vignana Jyothi Society [2][3].
+
+### s119
+Vignana Jyothi integrates Corporate Social Responsibility (CSR) and sustainability into its education through research, community outreach, and skill development [3]. Key initiatives:
+- Conversion of food waste into biogas (1 TPD), producing 1,500 kg of biogas monthly [3].
+- Partnering with Tata STRIVE to build skill-sets of students and unemployed youth, with 5,000+ rural youth trained across 50 villages [3].
+- Private scholarships for meritorious but economically disadvantaged students, and laptops & desktops support [3].
+- Sewerage Treatment Plants, a Solar Power Project, sustainable mobility solutions, and e-waste collection [1].
+- Regular blood-donation camps and social-welfare campaigns [2].
+
+### s120
+PAAC is the Planning, Approvals, Accreditation & Certification Cell [2]. It coordinates all accreditation, ranking, and quality benchmark activities of the institute, including NAAC, NBA, NIRF, UGC, and AICTE compliance [1].
+- It is described as the nerve centre of the institute, as it mobilizes, organizes and preserves information and data from all wings, departments and sections [4].
+- One of its functions is planning the course of action for the next five years, including a perspective plan for the institute's development [4].
+- It has coordinators for UGC & UG – NBA, JNTUH, AICTE and NIRF [1].
+
+### s121
+The Industry-Institute Interaction Cell (IIIC) bridges the gap between Industry & Institute and enhances the employability of students by exposing them to latest technologies and industrial practices [1].
+- It helps students and faculty interact with industry through internships, industrial visits, expert lectures, in-plant training, consultancy, and collaborative R&D projects [1].
+- Its objectives include promoting MoUs with industries and involving industry experts in curriculum development and review [1].
+- It also conducts STEM training programmes and testing and calibration of instruments for industries [3].
+- The committee Chairman is Dr. E Venkata Ramana of ME [3].
+
+### s122
+The privacy policy covers the collection, handling, disclosure, and protection of user and stakeholder data across the institute's platforms [1].
+- Personal data is processed to deliver, monitor and improve academic services, role-based administration, admissions processes, stakeholder communications, and website functionality [1].
+- Personal Data means any records or identifiers that relate to an identifiable natural person, such as names [2].
+- The institute may request personal data such as official email addresses when you use its portals, applications or correspond with departments [5].
+- It does not sell or lease user data to third-party commercial brokers [3].
+- It is not liable for the practices of external websites, payment gateways and partner applications linked from its platforms [3].
+By using the website, you agree to the use of data under this policy [1].
+
+### s123
+The Department of CSE was started in 1995, with an intake of 40 students [1].
+- The brochure states that the intake is now 240, with 2 PG programmes (SE, CSE) of 12 seats each [1].
+- B.Tech-CSE has NBA Accreditation for 2008, 2013, 2016, 2019 & 2022 [1].
+- The Computer Science Engineering Association (CSEA) was established in 1997 [2].

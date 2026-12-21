@@ -1,0 +1,46 @@
+### s034
+An Audit Course is a mandatory course of study carrying no credits [4].
+- Your performance in a Mandatory Audit Course is reported as "Satisfactory" or "Not Satisfactory"; no numerical marks or letter grades are awarded [3].
+- To obtain "Satisfactory" you must secure a minimum of 40 marks out of 100, and this status is a mandatory requirement for the award of the Degree [2].
+- The final sessional marks are the sum of marks obtained in SE-I and SE-II [3].
+
+### s035
+The passages here do not mention an exam to improve the grade of a course you have already passed.
+What they cover is reappearing after failure:
+- A student who secures an 'F' grade in any course is deemed to have failed and shall reappear for the supplementary examination, as and when conducted [1].
+- Advanced Supplementary Examinations may be conducted for VIII Semester (IV Year II Semester) courses, within one month from the declaration of the VIII Semester results [3].
+
+### s036
+For R25 practical (lab) courses the split is 40 marks internal (CIE) and 60 marks external (SEE) [3].
+CIE, forty (40) marks [3]:
+- Day-to-Day Performance: 10 marks [3]
+- Record Work: 10 marks [3]
+- Internal Practical Examination: 10 marks [3]
+- Course Project: 10 marks [3]
+SEE, sixty (60) marks, three (3) hours, conducted jointly by one External Examiner and one Internal Examiner [3]:
+- Initial Procedure and Write-Up: 10 marks; Conduct of Experiment/Program: 15 marks; Analysis and Evaluation of Results: 15 marks [3]
+- Viva-voce: 10 marks [3]
+If you ask for a change of experiment, five (5) marks are deducted for the first change and another five (5) for a second change; no third change is permitted [1].
+
+### s037
+Under R25, each theory course carries forty (40) marks for Continuous Internal Evaluation (CIE) [1].
+The CIE consists of:
+- Sessional Examinations (SE): 30 marks [1]
+- Class Assessment (CA): 5 marks [1]
+The remaining CIE component is not given in these passages.
+The Semester End Examination (SEE) carries the other 60 marks [1].
+
+### s038
+Under R25, course registration works as follows:
+- Students register online for the prescribed courses through the Campus Automation Management System (CAMS), within the dates specified in the Academic Calendar [1].
+- You need approval from your Faculty Advisor/Mentor and the Head of the Department [1].
+- Registration is valid only upon approval in the online system, fulfilment of prerequisites (if any) and payment of the prescribed tuition fees and all dues, including Institute and hostel dues [1].
+- Course choices made during online registration are final and cannot be changed thereafter [2].
+- No registration is permitted beyond the notified schedule, and in-absentia or proxy registration is not permitted [2].
+Each student is assigned a Faculty Advisor/Mentor (one faculty member per 20 students) to guide course selection [1].
+
+### s039
+Under R25, no course registration shall be permitted beyond the notified schedule [1].
+- Each student shall personally complete course registration using their own credentials [1].
+- In-absentia or proxy registration shall not be permitted [1].
+The passages here do not say what happens to a student who misses the schedule.

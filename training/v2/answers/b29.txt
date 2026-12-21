@@ -1,0 +1,37 @@
+### p006
+The In Charge-Librarian is D. Ranganayakulu, with qualifications M.L.I.Sc, P.G.D.L.A.N, UGC-NET and SET [1]. The librarian's phone number is not given in these passages.
+- Other library staff include M.V. Phani Kumar, Senior Assistant Librarian, and S. Peda Anjaiah, Junior Assistant Librarian [1].
+- The institute's general working hours are 9:00 AM – 5:00 PM, Monday to Saturday [4].
+
+### p007
+Yes. A Minor in Data Science is offered [2]. A Minor Degree is a four-semester program earned with 18 additional credits [1].
+Under R22, the Minor in Data Science courses are [3]:
+- V Semester: Fundamentals of Data Science, and Python Programming Laboratory [3].
+- VI Semester: Data Science Models and Applications [3].
+- VII Semester: Data Wrangling and Visualization Strategies, with its laboratory [3].
+- VIII Semester: Time Series Analysis and Forecasting, and a Mini – Project [3].
+The passages do not give the eligibility conditions for joining the minor.
+
+### p008
+Mechanical placement numbers are not given in these passages. Core placements have been in JSW, TechnipFMC, Hyundai, MRF, Mahindra, ZF India and Amara Raja [1].
+- Graduates work across Automotive (Tata Motors, Mahindra, Hyundai, Maruti), Aerospace (HAL, ISRO, Boeing, GE Aerospace) and Manufacturing (Larsen & Toubro, Bharat Forge, Cummins) [2].
+- The department has 120 seats [3].
+
+### r001
+The sources here do not include individual student records, so I cannot see your attendance percentage. The rules that apply to it under R25:
+- You need a minimum of 75% aggregate attendance in all registered courses of the semester to appear for the SEE [1].
+- A shortage between 65% and 75% may be condoned on genuine and valid grounds, on payment of the prescribed condonation fee [1].
+- Attendance below 65% is not condoned under any circumstances [1].
+The condonation application form asks for your finalized attendance percentage, so your department can confirm the figure [4].
+
+### r002
+The sources here do not include individual results, so I cannot tell whether you passed DBMS. The rule for passing under R25:
+- You pass a course if you secure a minimum of 'C' grade (Grade Point ≥ 5) and fulfil all minimum component requirements [1].
+- A 'C' grade means 40% to below 50% of marks, and below 40 is 'F' (Fail) [1].
+- A student who secures an 'F' grade is deemed to have failed in that course [1].
+
+### r003
+The sources here do not include individual fee accounts, so I cannot tell how much you owe. What they say about dues:
+- Tuition fees are paid through the EduPrime software, VNRVJIET's official fee collection portal, from A.Y. 2026-27 [1].
+- Results may be withheld if tuition fees or any other dues remain unpaid [5].
+- A student whose results are withheld cannot register for, or be promoted to, the next higher semester until all pending dues are cleared [5].

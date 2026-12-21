@@ -49,7 +49,9 @@ training/check_template.py verifies all of it and must pass before training.
 import argparse, glob, hashlib, inspect, json, os, random, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(ROOT, "training", "data")
+# VJLM_TRAIN_DATA=training\data_v2 selects the v2 dataset (training/v2/README.md);
+# unset keeps v1, so every recorded run stays reproducible.
+DATA = os.path.join(ROOT, os.environ.get("VJLM_TRAIN_DATA", os.path.join("training", "data")))
 ADAPTERS = os.path.join(ROOT, "training", "adapters")
 sys.path.insert(0, ROOT)
 

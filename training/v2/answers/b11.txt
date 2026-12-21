@@ -1,0 +1,35 @@
+### s064
+What to do depends on what the gateway reports:
+- If the amount is debited but the payment gateway reports the transaction as failed/unsettled, contact the concerned bank/payment service provider with the transaction reference number [2]. Refunds in such cases are generally processed by the bank/payment gateway within 10–20 working days [2].
+- If the amount is debited but not updated in the Institute ERP system, and the gateway confirms successful settlement, the payment is reconciled manually after confirmation from the bank/payment gateway [3]. Such reconciliation may normally take 7–10 working days [3].
+- The Institute is not responsible for delays at the banking/payment gateway level or for failed transactions on the last date of payment [2][3].
+Retain the receipt of every transaction for your records [1].
+
+### s065
+Yes. If multiple or excess payments are made against the same fee transaction and the excess amount is received by the Institute, it may be adjusted against future fee dues, or refunded after due verification and approval [1].
+- Refund processing may normally take 10–15 working days, subject to banking procedures [1].
+- For wrong payment, excess payment or adjustment requests, the student/parent/guardian must contact the Institute Accounts Section directly [5].
+- The decision of the Institute regarding fee reconciliation and adjustment is final and binding [5].
+
+### s066
+The B.Tech. (Minor) VII semester registration fee was Rs.4500/-, payable on or before 16.07.2025 [1].
+- With a late fee of Rs.1000, the extended last date was 19.07.2025 [1].
+- Students who did not pay by 19.07.2025 were to be removed from the rolls of the B.Tech. (Minor) program [1].
+These figures come from a 2025 circular; the sources do not give the fee for a later year.
+
+### s067 abstain
+I could not find this in the available VNRVJIET sources. The passages retrieved are about distinguished alumni and the alumni network, not scholarships. Please check with the Institute or the alumni portal.
+
+### s068
+For the academic year 2026-27, the hostel fee is Rs. 1,30,000/-, plus a Laundry Fee of Rs. 5,000/- [3].
+- The hostel fee/deposit as prescribed by Management is paid at the time of admission [5].
+- A student allotted hostel accommodation retains it for the full academic year and pays charges for the full academic year [5].
+- A Caution Deposit is not adjustable with hostel fees and is refunded at the time of vacating the Hostel, after deductions (if any) [5].
+- B.Tech and M.Tech students (except I Year) pay the hostel fee through the website only [2].
+
+### s069
+Submit the prescribed hostel application form to the Hostel warden, filled in and signed by you and countersigned by your parent/guardian [4].
+- Hostel accommodation is allotted by the Warden subject to availability, on condition that the student agrees to abide by all the rules and regulations of the hostel [4].
+- The hostel fee/deposit as prescribed by Management is paid at the time of admission [4].
+- Shared accommodation is provided for two or three students per room, based on availability [4].
+For queries, the contact page lists a Hostel Office for the Boys Hostel and the Girls Hostel [5].

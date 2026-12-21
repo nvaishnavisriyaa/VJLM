@@ -1,0 +1,42 @@
+### s112
+At VNRVJIET, SARC stands for the Student Alumni Relationship Cell, not a research and creativity association [1].
+- SARC bridges the gap between students and alumni, fostering lifelong professional and personal connections [2].
+- It empowers students with career guidance, industry insights and mentorship while celebrating alumni achievements [2].
+- The SARC team set up the YUGMA Reunion 1995–2025 corner, celebrating thirty years of VNRVJIET alumni [5].
+
+### s113
+The EEE department lists 6 labs [2]:
+- Electrical Machines Lab: DC and AC machines testing and performance analysis [2].
+- Power Electronics Lab: converters, inverters, and power semiconductor devices [2].
+- Control Systems Lab: analog and digital control system design and analysis [2].
+- Power Systems Lab: power system simulation and analysis tools [2].
+- Electrical Measurements Lab: precision measurement instruments and calibration [2].
+- Microprocessors Lab: embedded systems and microcontroller programming [2].
+
+### s114
+The Center for Sustainable and Smart Transportation Systems (CSSTS) is a research centre of the Department of Civil Engineering [1].
+- It conducts multi-disciplinary work with Engineers, Scientists, and Researchers on promoting the sustainability of transportation infrastructure [1].
+- It focuses on sustainable pavement materials and smart technologies in transportation systems engineering [1].
+- Its record includes a total funded project cost of Rs. 41 Lakhs, 25 research publications (SCI, WoS, Scopus) and one granted Industrial Design patent [1].
+- It has an MoU with CSIR – CRRI, New Delhi, and a pavement rehabilitation project supported by GHMC worth Rs. 20 Lakhs [3].
+
+### s115
+The Battery Technology Lab (BTL) of the Department of Physics does research on energy storage materials and devices [1].
+- Its thrust areas include development of cathode materials, computational study of battery materials, and Li-Ion and Na-Ion battery materials [3].
+- Facilities include a programmable high temperature furnace, programmable spin coater, hydraulic hot press and a CH-Instrument Electrochemical Workstation [3].
+- The Electrochemical Workstation (Model no: CHI6005E) is open for R&D use, for experiments such as Cyclic Voltammetry and Impedance Measurements; researchers contact the Faculty Coordinators to use it [4].
+- Its collaborators/sponsors include DRDO, UGC, University of Hyderabad, NIT Warangal and IIT Hyderabad [2].
+
+### s116
+The passages name these institute research and innovation facilities:
+- Design Centre for Engineers: a specialised design facility with CAD, simulation tools, and design-thinking workshops [4].
+- Weekend Project Labs: open weekend lab access for students to build, test and prototype projects [4].
+- A lab with electronics workbenches, 3D printers and rapid-prototyping resources [4].
+- The institute initiated in-house research funding in 2007–08 to encourage faculty research and consultancy [2].
+In the CSE department alone, there are 17 academic laboratories, 04 project laboratories and 02 research laboratories [5].
+
+### s117
+CNST is the Centre for Nano Science and Technology, listed as a Centre of Excellence with Advance Tools & Equipment in the institute's innovation and startup ecosystem [1].
+- Its area is listed as Research & Technology, for UG / PG / PhD [1].
+- It is run under the Department of Physics, which publishes the CNST Report cum Hand book (2025-26) [2][3].
+The passages do not describe its specific research work in more detail.

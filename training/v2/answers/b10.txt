@@ -1,0 +1,35 @@
+### s058
+Under R18, the B.Tech. degree programme totals 160 credits, as listed in the R18 category-wise distribution of credits [3].
+- The normal duration of the B.Tech. degree programme is four years [4].
+- Lateral entry students had to register for and secure 122 credits (Civil, Mechanical and Automobile Engineering) or 121 credits (EEE, ECE, CSE, EIE and IT) [2].
+
+### s059
+A19 is the Amended R19 academic regulations [2].
+- Under A19, the evaluation pattern is 30:70 (CIE:SEE) [1].
+- Students study four Open-Elective (OE) courses, one each in V, VI, VII and VIII semester [3].
+- The OE courses are grouped into 12 specialized tracks based on emerging technologies called "Mezzanine Technologies", such as Internet of Things, Artificial Intelligence, Cyber Security and Robotics [3].
+- A student completing all 4 open-elective courses (Level 1 to Level 4) from a single Mezzanine Technology track is awarded a separate PROFICIENCY CERTIFICATE in that specialized technology [4].
+
+### s060
+Yes, both require a minimum of 75% aggregate attendance, and both allow condonation between 65% and 75% [1][2].
+- R25: a minimum of 75% aggregate attendance in all registered courses of the semester is needed to appear for the SEE [1]. A shortage between 65% and 75% may be condoned on genuine and valid grounds and upon payment of the prescribed condonation fee [1].
+- R22: a minimum required attendance of 75% in AGGREGATE is needed to appear for the Semester End Examinations [2]. Shortage of attendance upto 10%, i.e. between 65% to 75% in aggregate, may be condoned [2].
+- In both, attendance below 65% is never condoned [1][2].
+One difference in wording: R22 also states that 75% attendance must be maintained in all the mandatory courses, such as Induction Programme, Environmental Science and Constitution of India [2].
+
+### s061
+The sources do not give a tuition fee due date for 2026-27.
+- The most recent date shown is from 2025: the revised due date for tuition fee payment was 28th July 2025 [3].
+- From A.Y. 2026-27, B.Tech tuition fees are paid through the EduPrime software, VNRVJIET's official fee collection portal [1].
+
+### s062
+In these sources, the tuition fee due date was extended from 08-07-2025 to 28-07-2025, with the revised due date of 28th July 2025 [1].
+The circulars list shows "Tuition Fee Due Date Extended (08 Jul → 28 Jul 2025)" posted on July 10, 2025 [2].
+The sources do not mention any extension for 2026-27.
+
+### s063
+Yes. The fee payment guidelines list Debit/Credit Card as an allowed payment type, along with Internet Banking and UPI [3].
+However, the same guidelines say Rupay Credit & Rupay Debit Cards are not allowed to pay the fee [3].
+The online payment terms and conditions list Credit Cards, Debit Cards and RuPay Cards among accepted modes [4], so the two documents differ on RuPay cards.
+- All payments are made only in Indian Rupees (INR) [4].
+- From A.Y. 2026-27, tuition and examination payments are made through the EduPrime software [1].

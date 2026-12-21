@@ -1,0 +1,29 @@
+### p001
+The hostel fee amount is not given in these passages, and they do not say whether it includes mess charges or whether AC rooms are offered. What they do say:
+- The hostel fee/deposit as prescribed by Management is paid at the time of admission, and charges are paid for the full academic year [3].
+- Boarders pay the hostel fees before the commencement of the academic year, and the Management decides the hostel fee structure [1].
+- Shared accommodation is provided for two or three students per room, based on availability [3].
+- Mess timings are Breakfast 7.30 AM to 9 AM, Lunch 12.30 PM to 2 PM, Snacks 4.30 PM to 6 PM and Dinner 7.30 PM to 9.30 PM [4].
+
+### p002
+The R25 regulations say when supplementary exams happen, but the fee amount is not given in these passages.
+- Supplementary Examinations are conducted along with the regular SEE for students having backlog courses [2].
+- During the SEE of an even semester, supplementary exams are held for odd semester courses, and during the SEE of an odd semester, for even semester courses [2].
+- Advanced Supplementary Examinations for VIII Semester courses may be held within one month from the declaration of the VIII Semester regular results [1].
+Supplementary examination fees are paid through the EduPrime examinations portal operated by the Examination Cell [3].
+
+### p003
+For the 2026 batch, the highest package was Atlassian at ₹65 LPA, for 1 student [3]. The passages here do not say which student got it.
+- The CSE brochure lists Google at 54 LPA and Microsoft at 51 LPA as the highest packages, and an international highest package from Juniper Networks of 97 LPA [1].
+- One named example: IV CSE student G.Pallavi Reddy was placed in Amazon for the SDE role with a pay package of 46.3LPA on 24th Nov 2024 [2].
+
+### p004
+The CSE department page says 300 seats are available for the 2026–27 batch [1], while the CSE brochure gives the intake as 240 [2].
+For the cutoff, the 2025 table in these passages is for the EWS category, not OC [3]. In it, CSE girls had a first rank of 1226 and a last rank of 1803 [3]. The OC girls cutoff for last year is not given in these passages.
+
+### p005
+Under R25, you need a minimum of 75% aggregate attendance across all registered courses of the semester to appear for the Semester End Examinations [2].
+- A shortage between 65% and 75% may be condoned by the Institute Academic Committee on genuine and valid grounds, on payment of the prescribed condonation fee [2].
+- Attendance below 65% is not condoned under any circumstances, and students whose shortage is not condoned are detained [2].
+- Attendance credit of two lecture periods per theory course is given if you appear for that course's Sessional Examination [2].
+The passages do not say whether parents get an SMS when attendance drops.

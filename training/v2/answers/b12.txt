@@ -1,0 +1,44 @@
+### s070
+According to the 2026-27 hostel brochure, the hostels offer:
+- Rooms: spacious rooms with individual cots, study tables, study chairs and a dedicated cabin for every student [2].
+- Food: nutritious and hygienically prepared food, with two types of breakfast daily and eggs served twice a week, and hot lunch served at the campus on working days [5].
+- Facilities: a well-equipped gym in each hostel, indoor games (table tennis, foosball, carrom, chess), outdoor courts for volleyball, badminton and basketball, and a dedicated space for YOGA [5][2].
+- Utilities: 24-hour power backup, high-speed internet, Geysers and Laundry facilities, and mineral drinking water dispensers on every floor [2][5].
+- Safety: security staff around the clock, 24/7 CCTV monitoring, resident supervisors, and biometric and facial recognition systems for attendance [5][2].
+- Health: dedicated medical facilities for boys and girls [2].
+Separate hostel buildings accommodate 1,116 boys and 1056 girls, within one kilometer of the campus [2].
+
+### s071
+Transportation charges are not common for all students; the fee depends on the route chosen [1]. For AY 2026-27, the yearly fares for II, III and IV year B.Tech students are [3]:
+- S1 PATANCHERU via BHEL: Rs.30,000 [3]
+- S2 LB NAGAR via KOTI: Rs.38,000 [3]
+- S3 YUSUFGUDA via JUBILEE C POST: Rs.35,000 [3]
+- S4 ECIL via KOMPALLY, S5 ATTAPUR via MEHDIPATNAM, S6 ANANDBAGH via MUSHEERABAD, S8 OLD ALWAL via GAJULARAMARAM and S12 NAGOLE via BALANAGAR: Rs.37,000 each [3]
+- S7 MOTHINAGAR via MOOSAPET: Rs.30,000 [3]
+- S9 KUKATPALLY via NIZAMPET: Rs.28,000 [3]
+- S10 MANIKONDA via HI TECH CITY and S11 MASJIDBANDA via NALLAGANDLA: Rs.32,000 each [3]
+I Year B.Tech students have the same twelve routes and fares, numbered 01 to 12 [2].
+
+### s072
+The sources here do not describe how to get a bus pass. What they do say about transport:
+- The Management decides the routes, pick up points and timings [2].
+- Students must report 5 minutes prior to the scheduled pick up time, and buses shall not wait for students who are late [2].
+- Misbehaviour in buses may lead to being disallowed from using the transport facility and disciplinary action [2].
+
+### s073
+B.Tech admission follows the eligibility rules prescribed by the Government of Telangana [1]. Under R25, unless otherwise notified:
+- You must be an Indian National or a Non-Resident Indian (NRI) [1].
+- You must have completed sixteen (16) years of age as on 31 December of the Academic Year of admission [1].
+- You must have passed the qualifying examination (10+2 or equivalent), as recognized by the Board of Intermediate Education (BIE), Telangana State [1].
+- Category-A seats are filled through the centralized admission counselling process, based on your rank in the Engineering, Agriculture and Pharmacy Common Entrance Test (EAPCET) [1].
+The admissions page has a B.Tech Admission Enquiry Register Form for the academic year 2027-28 [2], and applications involve uploading the required documents and paying the application fee online [4].
+
+### s074
+Category-B seats are filled by the Institute in accordance with the Government Orders issued by the Government of Telangana from time to time [1].
+- Category-A seats, by contrast, are filled through the centralized admission counselling process based on the EAPCET rank [1].
+- The general eligibility applies to all seats: Indian National or NRI, sixteen (16) years of age as on 31 December of the admission year, and 10+2 or equivalent passed [5].
+The specific eligibility conditions for Category-B are not given in these passages.
+
+### s075
+The sources here do not give the 2025 EAPCET closing ranks for CSE. The admissions page notes that the TG EAPCET 2025 Cutoff Ranks have been published [1].
+The 2026 EAPCET Convener Ranks are given instead [2][4].

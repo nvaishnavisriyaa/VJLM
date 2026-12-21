@@ -1,0 +1,32 @@
+### s142 abstain
+I could not find this in the available VNRVJIET sources. The DBMS syllabi in these passages give course objectives and outcomes, but not the prerequisites for the course. Under R25, course registration is valid only after prerequisites (if any) are fulfilled, so your Faculty Advisor/Mentor can confirm them.
+
+### s143
+In ECE R22, digital logic is taught in Switching Theory and Logic Design (22PC1EC202), a III Semester course [2]. The unit-wise syllabus is not given in these passages; its course outcomes are to:
+- Understand logic families and number systems [2].
+- Apply the concepts of Boolean algebra to minimize digital systems [2].
+- Design combinational circuits for various digital applications [2].
+- Analyse and design sequential circuits for digital applications [2].
+- Acquire the knowledge on FSM to implement digital systems [2].
+The matching Logic Design Laboratory (22PC2EC202) uses Verilog HDL to design and verify combinational and sequential circuits [3].
+
+### s144
+The content of the Environmental Science course is not given in these passages. What the R25 regulations say about it:
+- Environmental Science is a Mandatory Audit Course, along with Intellectual Property Rights, Happiness and Wellbeing and the Indian Constitution [3].
+- These courses are non-credit courses [3].
+- It is one of the mandatory courses introduced in line with the National Education Policy (NEP) 2020 [2].
+
+### s145 abstain
+I could not find this in the available VNRVJIET sources. The passages here give the R25 II year course structures, not the first year B.Tech course structure. The R25 I Year syllabus books on the Syllabus page have it branch-wise.
+
+### s146
+The list of approved NPTEL courses for ECE in 2025-26 is not given in these passages. What they show is the completion record:
+- In 2025-2026 I semester, 367 ECE students completed NPTEL courses [2].
+- Earlier years: 93 in 2024-2025, 258 in 2023-2024 and 83 in 2022-2023 [2].
+Courses completed in 2022-23 included Introduction to Machine Learning and Python for Data Science [5].
+
+### s147
+Under R25, any student found guilty of ragging is punished as per the UGC Regulations on Curbing the Menace of Ragging in Higher Educational Institutions, and the rules and procedures adopted by the Institute [1].
+- Ragging in any form, whether physical, verbal, psychological, written, or electronic, within or outside the campus, is strictly prohibited [3].
+- The competent authority of the Institute decides the nature and extent of disciplinary action, and its decision is final and binding [1].
+The specific list of punishments is not given in these passages. Any incident can be reported confidentially, including on the National Anti-Ragging Helpline 1800-180-5522 [2].

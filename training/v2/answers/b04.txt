@@ -1,0 +1,49 @@
+### s021
+Yes. Students can earn academic credits by completing certified MOOCs from SWAYAM-NPTEL, and these credits are integrated into the academic transcript [2].
+Under R25:
+- Credit transfer for approved MOOCs such as SWAYAM-NPTEL is permitted in accordance with guidelines issued by the Institute from time to time [4].
+- Only MOOCs that satisfy the eligibility criteria notified by the Academic Section and approved by the Board of Studies (BoS)/Academic Council are considered for credit transfer [4].
+- Students may register for approved equivalent Professional Elective MOOCs only through the SWAYAM-NPTEL platform [5].
+- Students may register for BoS-approved MOOCs one semester in advance of the scheduled Professional Elective, with prior approval of the Faculty Advisor [5].
+- You must follow the prescribed procedure for registration, approval, evaluation and submission of certificates to become eligible for credit transfer [4].
+
+### s022
+Yes. Under R25, each student shall undertake either an Internship or an Industry Oriented Mini-Project as a mandatory course requirement of the B.Tech. Programme [4].
+- The Internship shall be carried out in a reputed industry, research organization, or academic institution [1].
+- It is pursued during the summer vacation following the VI Semester (III Year II Semester), and you register immediately after the VI Semester End Examinations [1].
+- It is evaluated in the VII Semester (IV Year I Semester) through a Semester End Examination (SEE) only, for a total of 100 marks [1].
+
+### s023
+Under R25, the Major Project runs across the VII and VIII Semesters in two stages, Phase-I and Phase-II, and each phase carries one hundred (100) marks [1].
+- Phase-I CIE: forty (40) marks, by an Evaluation Committee of the Head of the Department, the Project Supervisor and a Senior Faculty Member [4]. It is based on two seminars evaluated as per the format approved by the Dean of Academics [4].
+- Phase-I SEE: sixty (60) marks, by a committee of the Head of the Department, the Project Supervisor and one Senior Faculty Member [4].
+- Phase-II CIE: forty (40) marks, again based on two seminars [5]. Of these, twenty (20) marks are awarded by the Internal Evaluation Committee and twenty (20) marks by the Project Supervisor [5].
+- Phase-II SEE: sixty (60) marks in the form of a viva-voce examination [5].
+The Major Project topic must be distinct from the Internship or Industry Oriented Mini-Project topic [5].
+
+### s024
+A Mandatory Audit Course is a compulsory requirement that does not carry any credits [1].
+- Examples are the Induction Programme, Environmental Science, Happiness and Wellbeing, Intellectual Property Rights and Indian Constitution [4].
+- Even without credits, a student must secure a minimum of 40 marks out of 100 to obtain a "Satisfactory" status, which is mandatory for the award of the Degree [1].
+- Two Sessional Examinations, SE-I and SE-II, are conducted for every Mandatory Audit Course [1].
+Separately, each student must also complete two mandatory non-credit certificate courses of at least 40 hours each, at least one through an approved MOOC platform such as SWAYAM-NPTEL [2].
+
+### s025
+Under R25, you need a CGPA ≥ 7.5 to apply for the Honours degree [1].
+- Only students entering V Semester (III Year I Semester) who have passed all courses in the first attempt up to III Semester (II Year I Semester) with a CGPA ≥ 7.5 are eligible [1].
+- If more than 30% of students in a branch satisfy the criteria, seats are restricted to 30%, based on CGPA up to III Semester [1].
+- A minimum CGPA of 7.5 must be maintained in each semester from V to VIII [2].
+- The Honours degree needs an additional 20 credits over the minimum 160 credits [2].
+- Prior approval of the Faculty Mentor/Advisor and Head of the Department is mandatory before registering [4].
+
+### s026
+The passages here do not say whether a backlog after joining cancels a Minor under R25. What they do say:
+- To apply, you must be entering IV Semester (II Year II Semester) with no active backlogs up to II Semester (I Year II Semester) [1].
+- The Minor Degree must be completed within twice the duration of the Minor curriculum; failing this, the Minor Degree is not awarded, but you remain eligible for the regular B.Tech. Degree [1].
+- Under R22, students should not have active backlogs till III semester while entering V semester [4].
+
+### s027
+A Minor Degree needs 18 additional credits, earned through a four-semester program [1].
+- Credits earned under a Minor Degree Programme are not counted towards the minimum 160 credits for the regular B.Tech. Degree [2].
+- No transfer of credits is permitted between the Minor Programme and the regular B.Tech [3].
+- For comparison, the Honors Degree needs 20 extra credits through advanced professional electives [1].

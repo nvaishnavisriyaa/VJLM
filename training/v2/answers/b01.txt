@@ -1,0 +1,38 @@
+### s001
+Yes, it can be. Under R25, a shortage of aggregate attendance between 65% and 75% may be condoned by the Institute Academic Committee on genuine and valid grounds and upon payment of the prescribed condonation fee [1]. 68% is between 65% and 75%, so your shortage may be condoned, but only on valid grounds [1].
+- Attendance below 65% shall not be condoned under any circumstances [1].
+- Students whose shortage of attendance is not condoned shall be detained [1].
+- You need 75% aggregate attendance in all registered courses to appear for the Semester End Examinations [1].
+The condonation application has an undertaking to submit supporting documents for verification [5].
+
+### s002
+The fee amount is not given in these sources. Under R25, condonation needs payment of the prescribed condonation fee as notified from time to time [1], and under R22 a stipulated fee, as fixed by the Institute, shall be payable towards condonation [2].
+- Students who have not paid the stipulated fee are not eligible to write the Semester End Examination (SEE) [2].
+The sources do not state the current amount, so check the latest notification from the Institute.
+
+### s003
+Condonation excuses a shortage of attendance; detention is what happens when the shortage is not condoned [1].
+- Condonation: a shortage of aggregate attendance between 65% and 75% may be condoned by the Institute Academic Committee on genuine and valid grounds and upon payment of the prescribed condonation fee [1].
+- Detention: students whose shortage of attendance is not condoned shall be detained, and attendance below 65% shall not be condoned under any circumstances [1].
+- What detention means: semester registration is cancelled, including CIE marks, and the student cannot appear for the SEE or be promoted to the next semester [4]. Detained students shall seek re-admission into the same semester when it is offered in the subsequent academic year [4].
+
+### s004
+The sources do not give a limit on how many times condonation can be granted during the B.Tech.
+What they do say:
+- Under R25, a shortage of aggregate attendance between 65% and 75% may be condoned by the Institute Academic Committee on genuine and valid grounds and upon payment of the prescribed condonation fee [1].
+- Attendance below 65% shall not be condoned under any circumstances [1].
+- Under R22, shortage of attendance upto 10%, i.e. attendance between 65% to 75% in aggregate, may be condoned based on the rules prescribed by the Institute Academic Committee from time to time [3].
+
+### s005
+Yes. A detained student seeks re-admission into the same semester in the following academic year [4].
+- Detained students shall seek re-admission into the same semester when it is offered in the subsequent academic year [1].
+- The detained semester's registration is cancelled, including CIE marks, and the student is not permitted to appear for the SEE or be promoted to the next semester [3].
+- The Academic Regulations in force at the time of re-admission shall apply [1].
+- If the prescribed Professional/Open Electives are not offered in the semester of re-admission, students shall register for approved alternative electives from the same category [1].
+- No SGPA or CGPA shall be computed for the semester in which the student was detained [4].
+
+### s006
+Partly. In R25, the Sessional Examination score is the average of SE-I and SE-II [1]. For courses that also have a Computer-Based Test (CBT), the average of the best two scores from the two Sessional Examinations and the CBT is considered [4].
+- The total CIE marks for Theory Courses are forty (40), the sum of the average of the Sessional Examinations, the average of the Class Assessment and the average of the Experiential Learning Assessment [1].
+- The average of the two Class Assessments constitutes five (5) marks for CA, and the average of the two ELAs constitutes five (5) marks for ELA [1].
+- A student who remains absent for a Sessional Examination shall be awarded zero (0) marks for that examination [4].

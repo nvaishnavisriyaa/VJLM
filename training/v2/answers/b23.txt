@@ -1,0 +1,32 @@
+### s136
+In the R25 II B.Tech syllabus (CYS and IoT), the Computer Networks course outcomes include the ability to [1][2]:
+- Analyze and implement error control and flow control protocols in computer networks [1].
+- Design, configure, and analyze computer networks using network simulation and configuration tools [1].
+- Implement and analyze routing and congestion control algorithms used in packet-switched networks [1].
+- Apply basic network security, packet analysis, and traffic monitoring techniques using networking tools [1].
+The full numbered list of course outcomes is not given in these passages.
+
+### s137 abstain
+I could not find this in the available VNRVJIET sources. The passages give the rules for open electives, but not the list of OE-I courses for 2025-26. The OE-I selection schedule is announced in an ACAD circular.
+
+### s138
+The list of PE-III courses is not given in these passages; it depends on your branch's Programme Structure. The rules for professional electives are:
+- Under R25, students register for six Professional Elective (PE) courses (PE-I to PE-VI) from the baskets specified in the Programme Structure [1].
+- Students may choose Professional Electives from their own discipline or interdisciplinary ones from other departments, subject to prerequisites or a waiver by the Dean of Academics [1].
+- One Professional Elective must be pursued through the SWAYAM-NPTEL MOOC platform [1].
+
+### s139
+The unit-wise syllabus is not given in these passages. Under R25, Engineering Chemistry (25BS1CH102) is a II Semester course common to CE, ME and AE [2]. Its objectives are:
+- To analyze the quality of water for sustainable living [2].
+- To imbibe the conceptual knowledge of electrochemical processes and corrosion science [2].
+- To outline the importance of non-conventional energy sources and portable electric devices [2].
+- To acquire knowledge about polymer science and its applications in various fields [2].
+- To recognize the significance of analytical techniques and materials in engineering, industrial, environmental, and biomedical applications [2].
+Its pre-requisites are General Chemistry and Basic Mathematics [2].
+
+### s140
+The Python Programming Laboratory (25ES2CY101) carries 1 credit, with 2 practical hours per week [2][3].
+The Foundations of Python Programming Laboratory (25ES2AD102) in Biotechnology also carries 1 credit [1].
+
+### s141 abstain
+I could not find this in the available VNRVJIET sources. The AIML department pages here mention a Machine Learning Laboratory, but not the unit-wise syllabus of the Machine Learning course.

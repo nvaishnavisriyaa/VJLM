@@ -1,0 +1,31 @@
+### t010
+Under R25, promotion from IV Semester to V Semester, that is from II year to III year, requires two conditions [2]:
+- Regular course of study of IV Semester (II Year II Semester) [2].
+- At least 25% of the total credits up to IV Semester, i.e. 21 credits out of 81 credits, from all relevant regular and supplementary examinations, whether the student appeared for those examinations or not [2].
+Consequences:
+- 24.3: a student who does not fulfill the promotion conditions shall not be permitted to register for the next higher semester [1].
+- 15.6.2: a student detained for shortage of credits is promoted only after acquiring the required credits, under the Regulations applicable at the time of promotion [5].
+For Lateral Entry students, Clause 37.1 (Table 11) likewise requires at least 25% of the total credits up to IV Semester for promotion to V Semester [4].
+
+### t014
+Under R25 Clause 27.3, grace marks may be awarded to students who have completed the entire course work of the B.Tech. Programme but have failed in not more than three (3) courses [3].
+- 27.3.1: the addition must enable the student to pass the concerned course(s) and qualify for the award of the Degree [3].
+- 27.3.2: total grace marks shall not exceed 0.15% of the total maximum marks of all eight semesters, excluding Value Added Courses and Skill Development Courses [3].
+- 27.3.3: grace marks are awarded strictly in accordance with the guidelines issued by the Institute from time to time [1].
+Earlier Academic Council decisions under R18 were batch-specific: grace marks of 0.5% of maximum marks for students passing out in 2021-2022, and later up to 0.50% of total marks for any number of theory subjects for R18 2021-2022 and 2022-2023 passed out students [2][4].
+
+### t022
+Yes. Under R25 Clause 16.7.1, each student shall undertake either an Internship or an Industry Oriented Mini-Project as a mandatory course requirement of the B.Tech. [4].
+- 16.7.2: the Internship is carried out in a reputed industry, research organization, or academic institution [1].
+- 16.7.3: registration is immediately after the VI Semester End Examinations, and the work may extend into IV Year I Semester if regular coursework is not affected [1].
+- 16.7.4: it is pursued during the summer vacation following the VI Semester [1].
+- 16.7.6: it is evaluated in the VII Semester through SEE only, for 100 marks [1].
+It is excluded from the credit exemption of up to 4 credits under Clause 26.2 [5]. Separately, under the MEME scheme, a minimum 8-week internship or apprenticeship is one pathway to the additional credits for an exit award [2].
+
+### t030
+Yes, subject to prior approval from the University through the Institute Principal, with valid justification and supporting documents [3].
+- R25 Clause 30.5.1 (MEME): a break of up to four years may be availed after completion of IV Semester [3].
+- 30.5.2: re-entry after a break must comply with Clause 30.4 and the maximum duration under Clauses 27.1 and 30.6 [2].
+- 30.6.1: the maximum duration, including any exit, break, or re-entry, is eight (8) years from the initial date of admission [2].
+- R22: a one year break may be permitted after II year II semester or III year II semester, with approval sought from the JNT University well in advance through the Institute Principal [1].
+For the startup itself, VJ Hub is the Institute's Section 8 not-for-profit incubator, offering mentors, seed funding and lab access [4].

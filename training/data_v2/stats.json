@@ -1,0 +1,34 @@
+{
+ "train": {
+  "answer": 161,
+  "augmented_rotation": 122,
+  "multi": 3,
+  "partial": 6,
+  "personal": 10,
+  "ood": 10,
+  "sensitive": 4,
+  "total": 316
+ },
+ "val": {
+  "answer": 20,
+  "partial": 1,
+  "personal": 1,
+  "ood": 1,
+  "sensitive": 1,
+  "total": 24
+ },
+ "test": {
+  "answer": 19,
+  "partial": 1,
+  "personal": 1,
+  "ood": 1,
+  "sensitive": 1,
+  "total": 23
+ },
+ "leakage": [],
+ "sha256": {
+  "train": "3bdfc2848acb7241b6a8e8f0462674f9fb033240104a330b8aedab848da86484",
+  "val": "015bb5f65c514d5f84fad05203a3685ec449090920a10f343a525e79baba7e6c",
+  "test": "33b1f5757622ab7e9864f760889f24ca2e3224c65e2011e89d6f9e69d7b7a190"
+ }
+}

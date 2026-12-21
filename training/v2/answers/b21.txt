@@ -1,0 +1,32 @@
+### s124
+CSE (AI & ML) has an intake of 180 [2][4].
+- B.Tech CSE (AIML) started in 2020 with an intake of 60 students, which increased to 180 in 2021 [3].
+- The department has 300 seats in all: AIML 180, IoT 60 and R&AI 60 [2].
+
+### s125 abstain
+I could not find this in the available VNRVJIET sources. The ECE pages here give the department mission and key features, but not its Programme Educational Objectives (PEOs).
+
+### s126
+The list of B.Tech Programme Outcomes is not given in these passages. What the R22 regulations define:
+- Programme Outcomes (PO) are statements describing the essential skill sets that each and every student needs to possess at the time of graduation [4].
+- They are based on the graduate attributes defined by the National Board of Accreditation (NBA), in the areas of employability, entrepreneurial, social, and behavioral aspects [4].
+- They are 12 in number for a specific programme, and may be modified from time to time as defined by the NBA [4].
+- Programme Specific Outcomes (PSO) describe what graduates of a specific programme should be able to do [4].
+
+### s127
+The Civil Engineering department page lists Ramujee as Professor & HOD [1].
+- The department was established in 2001, with an initial intake of 60 students and 120 seats now [5].
+- It is a JNTUH recognized Research Centre in Civil Engineering [3].
+
+### s128
+CSBS is a B.Tech branch run by the Department of Computer Science and Engineering & CSBS, headed by Vadlana Baby [5].
+- The department emphasizes strong foundations in computing, programming, and system design along with business-oriented skills [5].
+- CSBS is one of the branches with an R25 I Year syllabus [1].
+- CSBS students of the 2021-25 batch were placed at companies such as JPMC, DELOITTE- CONSULTING, TCS-Digital and LTIMINDTREE [2].
+The passages do not spell out the full curriculum of the branch.
+
+### s129
+The passages here do not describe the Robotics and AI department in full. What they show:
+- The Department of CSE – RAI has a Robotics & AI Laboratory in Room E-233, with 36 computers running Python, Arduino IDE, ROS (Humble) and Gazebo [1].
+- The lab uses development boards (Arduino UNO, Raspberry Pi), ultrasonic sensors, accelerometers and motors [1].
+- The institute also offers open elective tracks in emerging domains including Robotics and Autonomous Vehicles [4].

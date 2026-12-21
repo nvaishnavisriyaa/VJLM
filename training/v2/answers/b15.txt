@@ -1,0 +1,32 @@
+### s088
+The sources here do not give the length of the current summer vacation. Under R25, the summer vacation is also used for academic work:
+- The Field Based Research Project is pursued during the summer vacation after the IV Semester (II Year II Semester), as notified in the Academic Calendar [2].
+- The Internship or Industry Oriented Mini-Project is pursued during the summer vacation following the VI Semester (III Year II Semester) [1].
+
+### s089
+The sources here do not give dates for the 4th year B.Tech project reviews. What the R25 regulations say:
+- The Major Project begins in the VII Semester (IV Year I Semester) and continues into the VIII Semester (IV Year II Semester) [1].
+- It is carried out in two stages, Phase-I and Phase-II, each carrying one hundred (100) marks [1].
+- The CIE for Major Project Phase-I is conducted for forty (40) marks by an Evaluation Committee comprising the Head of the Department and the Project Supervisor [1].
+The review dates in these passages are for M.Tech II year, not B.Tech [3].
+
+### s090 abstain
+I could not find this in the available VNRVJIET sources. The placement pages give company-wise offers for whole batches, but not a breakdown of which companies hired IT students in 2024-25.
+
+### s091
+These passages do not give a total count of CSE students placed in the 2021-25 batch. The 2021-25 BATCH CSE STUDENTS PLACEMENTS list gives individual students and their offers [2].
+- For example, it lists offers from GOOGLE (54.00 LPA), MICROSOFT (51.00 LPA), DELOITTE- CONSULTING, TCS-Digital and INFOSYS (SYS.ENG) [2].
+For the 2022-26 batch, 217 of 259 eligible CSE students were placed (83.78%), with 360 total offers [3].
+
+### s092
+The highest ECE package depends on the year:
+- 2021-22: the highest package was 44.15L, with 238 students placed [3].
+- 2022-23: the highest package was 21L, with 219 students placed [2].
+The ECE department page also states that students have been placed in Google, Amazon, Synopsys and Qualcomm, with a highest package of 40 LPA [1].
+
+### s093
+Yes. In 2025-26, 107 companies offered internships to CSE students, and 301 students got internships, 168 of them paid [2].
+- Stipends included Amazon at 1,10,000, JPMorgan Chase & Co. at 75,000 and Oracle at 60,000 [2].
+- Microsoft offered 125000 and Hartford 40000 for CSBS internships [4].
+- For the 2026 batch, internship offers included Google at ₹1,15,000/mo and Microsoft at ₹1,25,000/mo [3].
+These figures are for CSE, CSBS and institute-level placements; the passages do not give internship data for other branches.

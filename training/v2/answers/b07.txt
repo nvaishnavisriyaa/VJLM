@@ -1,0 +1,44 @@
+### s040
+The passages here do not say how attendance is counted for students on sports duty. The general R25 attendance rules are:
+- You need a minimum of 75% aggregate attendance in all registered courses of the semester to appear for the Semester End Examinations (SEE) [1].
+- A shortage between 65% and 75% may be condoned by the Institute Academic Committee on genuine and valid grounds and upon payment of the prescribed condonation fee [1].
+- Attendance credit equivalent to two lecture periods per theory course is given if you appear for the Sessional Examination of that course [1].
+
+### s041
+Yes. Under R25, results may be withheld if any disciplinary case is pending against the student [2].
+- A student whose results are withheld shall not be permitted to register for, or be promoted to, the next higher semester until disciplinary issues are fully resolved [2].
+- The award or issue of the Provisional Certificate is also withheld until disciplinary proceedings are concluded to the satisfaction of the competent authority [2].
+- Under R22, the issue of the provisional certificate and the B.Tech. degree is liable to be withheld in such cases, and a student who exhibits indiscipline or indulges in malpractice is liable for punitive action [1].
+Results can also be withheld if tuition fees or other dues to the Institute remain unpaid [2].
+
+### s042
+The regular R22 B.Tech. degree requires 160 credits [2].
+- An Honors degree needs an additional 20 credits over and above 160 credits for the regular B.Tech. degree [2].
+- A Minor degree needs an additional 18 credits over and above 160 credits for the regular B.Tech. degree [5].
+- For students readmitted into R22, there is NO EXEMPTION OF CREDITS in any case [1].
+
+### s043
+Yes. The R25 B.Tech. takes not less than four (4) academic years and not more than eight (8) academic years from the date of commencement of the first academic year [3].
+- A student who fails to fulfil all the academic requirements within eight (8) academic years from admission shall forfeit the seat [3].
+- The eight-year maximum includes any exit, break, or re-entry under the MEME scheme [4].
+- Lateral Entry students: not less than three (3) and not more than six (6) academic years from admission into II Year [2].
+- To get the degree you register for 164 credits and earn a minimum of 160 credits with a final CGPA of not less than 5.0 [3].
+
+### s044
+Under R25, you pass a course with a minimum of 'C' grade, i.e. Grade Point ≥ 5 [1].
+- A 'C' grade means ≥ 40 and < 50 percent of marks [1].
+- You must also fulfil all minimum component requirements specified in Clause 15.2.1 [1].
+- Below 40% is an 'F' grade with 0 grade points [1].
+- To pass a whole semester, you need a 'C' grade or above in every course registered in that semester [2].
+
+### s045
+SGPA is the grade point average of one semester; CGPA is the cumulative grade point average of all semesters so far [1].
+SGPA (Semester Grade Point Average):
+- SGPA = total earned weighted grade points in a semester / total credits in a semester [1].
+- It is computed only when a student has cleared all the courses registered in that semester, and rounded off to two decimal places [1].
+- Example: 139 credit points over 20 credits gives SGPA = 6.95 [4].
+CGPA (Cumulative Grade Point Average):
+- The CGPA is computed after the completion of each semester from II semester onwards [1].
+- Only the best 160 credits earned are considered, and a grade lower than 'C' is not considered [4].
+- The CGPA is awarded only after the student earns the required 160 credits [4].
+- For merit ranking, comparison, awards or listing, only the rounded-off CGPA is considered [3].
