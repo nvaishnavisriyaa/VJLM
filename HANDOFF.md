@@ -236,8 +236,8 @@ Pinned and load-bearing: `torch 2.5.1+cu121`, `transformers 4.56.2`,
 `trl 0.23.0`, `peft 0.17.1`, `bitsandbytes 0.47.0`, `datasets 3.6.0`,
 `accelerate 1.10.1`. Do not let these float — see the `--resume` trap below.
 
-**2. llama.cpp** (~5 min). Pinned at **b11050 / commit `60b06ab9a`**, recorded
-in `runtime/llama/PINNED_TAG.txt`. Download `llama-b11050-bin-win-cpu-x64.zip`
+**2. llama.cpp** (~5 min). Pinned at **b11050 / commit `60b06ab9a`**.
+(The pin file lived on the old machine and is not in git; the tag and commit here are the record). Download `llama-b11050-bin-win-cpu-x64.zip`
 into `runtime/llama/cpu/` and the CUDA build into `runtime/llama/cuda/`, plus
 `cudart-llama-bin-win-cuda-12.4-x64.zip`. Also copy `convert_hf_to_gguf.py`,
 `gguf-py/` and **`conversion/`** from the same commit into
