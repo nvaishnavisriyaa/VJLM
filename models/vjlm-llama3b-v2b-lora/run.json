@@ -1,0 +1,103 @@
+{
+  "base_model": "meta-llama/Llama-3.2-3B-Instruct",
+  "method": "lora",
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "epochs": 3.0,
+  "max_steps": -1,
+  "batch": 1,
+  "accum": 16,
+  "effective_batch": 16,
+  "lr": 0.0002,
+  "max_length": 3072,
+  "seed": 42,
+  "precision": "bf16",
+  "fp32_head": false,
+  "pad_token": "<|finetune_right_pad_id|>",
+  "pad_source": "selected",
+  "chat_template_variant": "native",
+  "add_special_tokens": false,
+  "train_stats": {
+    "n": 339,
+    "truncated": 0,
+    "variant": "native",
+    "max_tokens": 2658,
+    "mean_tokens": 1429,
+    "mean_completion": 133
+  },
+  "val_stats": {
+    "n": 24,
+    "truncated": 0,
+    "variant": "native",
+    "max_tokens": 1871,
+    "mean_tokens": 1405,
+    "mean_completion": 127
+  },
+  "dataset_sha256": {
+    "train": "670740bd4ea7a161",
+    "val": "015bb5f65c514d5f",
+    "test": "33b1f5757622ab7e"
+  },
+  "peak_vram_gb": 6.73,
+  "peak_vram_reserved_gb": 12.34,
+  "train_minutes": 53.1,
+  "eval_curve": [
+    {
+      "step": 10,
+      "epoch": 0.472,
+      "eval_loss": 0.7937
+    },
+    {
+      "step": 20,
+      "epoch": 0.944,
+      "eval_loss": 0.717
+    },
+    {
+      "step": 30,
+      "epoch": 1.378,
+      "eval_loss": 0.7054
+    },
+    {
+      "step": 40,
+      "epoch": 1.85,
+      "eval_loss": 0.6901
+    },
+    {
+      "step": 50,
+      "epoch": 2.283,
+      "eval_loss": 0.718
+    },
+    {
+      "step": 60,
+      "epoch": 2.755,
+      "eval_loss": 0.7474
+    }
+  ],
+  "best_eval": {
+    "step": 40,
+    "eval_loss": 0.6901
+  },
+  "final_is_best": false,
+  "resumed_from_step": null,
+  "git_sha": "4c6e137",
+  "pkg_versions": {
+    "torch": "2.5.1+cu121",
+    "transformers": "4.56.2",
+    "trl": "0.23.0",
+    "peft": "0.17.1",
+    "datasets": "3.6.0",
+    "accelerate": "1.10.1",
+    "bitsandbytes": "0.47.0"
+  },
+  "ts": "2026-12-21 23:27"
+}
