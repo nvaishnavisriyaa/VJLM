@@ -30,7 +30,16 @@ gates stay comparable):
      reordered, [n] renumbered) like the answerable rows already have.
 
 All rows stay meta.reviewed=false and written by Claude.
+
+--personal-refuses (writes training/data_v2c instead)
+-----------------------------------------------------
+Project-owner decision, 2026-12-22: personal-data questions ("how much fee do I
+still owe") also answer with the refusal sentence, as the v1 147-item test
+expects. This replaces rule 2: kind=personal rows get the sentence prepended in
+train and val. test.jsonl is STILL copied unchanged; the same rule applied to it
+is written separately as test_policy.jsonl, so both scores can be reported.
 """
+import argparse
 import json
 import os
 import random
@@ -51,7 +60,35 @@ def load(p):
     return [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
 
 
+def with_answer(r, answer, meta):
+    return {"messages": r["messages"][:-1] + [{"role": "assistant", "content": answer}],
+            "meta": meta}
+
+
+def personal_refusal(r):
+    """The --personal-refuses rule for one row; other rows come back unchanged."""
+    a = r["messages"][-1]["content"]
+    m = dict(r["meta"])
+    if m["kind"] == "personal" and a.startswith(NEG):
+        a = PHRASE + " " + a
+        m["abstain"] = True
+        m["relabeled"] = "personal -> refusal sentence"
+    return with_answer(r, a, m)
+
+
+def write(p, rows):
+    with open(p, "w", encoding="utf-8", newline="\n") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+
+
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--personal-refuses", action="store_true")
+    args = ap.parse_args()
+    global OUT
+    if args.personal_refuses:
+        OUT = os.path.join(ROOT, "training", "data_v2c")
     os.makedirs(OUT, exist_ok=True)
     rows = load(os.path.join(SRC, "train.jsonl"))
     rng = random.Random(23)
@@ -81,17 +118,26 @@ def main():
                         "meta": dict(r["meta"], augmented="rotated")})
             rotated_new += 1
     rng.shuffle(out)
-    with open(os.path.join(OUT, "train.jsonl"), "w", encoding="utf-8", newline="\n") as f:
-        for r in out:
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    if args.personal_refuses:
+        out = [personal_refusal(r) for r in out]
+    write(os.path.join(OUT, "train.jsonl"), out)
     for sp in ("val", "test"):
         with open(os.path.join(SRC, sp + ".jsonl"), encoding="utf-8", newline="") as s, \
              open(os.path.join(OUT, sp + ".jsonl"), "w", encoding="utf-8", newline="") as d:
             d.write(s.read())
+    if args.personal_refuses:
+        write(os.path.join(OUT, "val.jsonl"),
+              [personal_refusal(r) for r in load(os.path.join(SRC, "val.jsonl"))])
+        write(os.path.join(OUT, "test_policy.jsonl"),
+              [personal_refusal(r) for r in load(os.path.join(SRC, "test.jsonl"))])
     n_ref = sum(r["messages"][-1]["content"].startswith(PHRASE) for r in out)
     stats = {"source": "training/data_v2", "train_rows": len(out),
              "relabeled_to_refusal": relabeled, "new_rotated_refusal_copies": rotated_new,
              "refusal_rows": n_ref, "val_test": "copied unchanged from data_v2"}
+    if args.personal_refuses:
+        stats["personal_refuses"] = True
+        stats["val_test"] = ("val: personal rows relabeled; test: unchanged; "
+                             "test_policy: test with personal rows relabeled")
     json.dump(stats, open(os.path.join(OUT, "stats.json"), "w"), indent=1)
     print(json.dumps(stats, indent=1))
 

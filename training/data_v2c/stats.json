@@ -1,0 +1,9 @@
+{
+ "source": "training/data_v2",
+ "train_rows": 339,
+ "relabeled_to_refusal": 41,
+ "new_rotated_refusal_copies": 23,
+ "refusal_rows": 97,
+ "val_test": "val: personal rows relabeled; test: unchanged; test_policy: test with personal rows relabeled",
+ "personal_refuses": true
+}
